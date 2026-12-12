@@ -4,74 +4,84 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-Monorepo for the Espacio Diseno website (espaciodiseno.com.ph), a design and interior fit-out company based in the Philippines. One package:
+Monorepo for the Espacio Diseño website (espaciodiseno.com.ph), a design and interior fit-out company based in the Philippines. Two independent packages, each with its own `package.json`, lockfile and `node_modules` (there are no workspaces — install and run commands inside each folder):
 
-- **`espacio-diseno/`** — Next.js 15 App Router frontend, fully static export to `out/`
+- **`frontend/`** — Next.js 15 App Router site (React 19), fully static export to `out/`
+- **`cms/`** — Sanity v3 Studio (React 18), the content editor for the site
+- **`scripts/upload-to-sanity.mjs`** — one-off bulk uploader that pushes local images into Sanity and patches documents to reference them
+
+There is no root `package.json`. The site was migrated from Gatsby; the old standalone repo `andrew-vicencio/espacio-diseno` is kept on GitHub for history only.
 
 ## Commands
 
-### espacio-diseno (frontend)
-
 ```bash
-cd espacio-diseno
+# frontend
+cd frontend
+npm install        # .npmrc sets legacy-peer-deps=true (needed for React 19 peer conflicts)
 npm run dev        # next dev → localhost:3000
-npm run build      # next build → static output to out/
-npm run start      # next start (preview production build)
+npm run build      # static export → out/ (fetches all Sanity content at build time)
 npm run typecheck  # tsc --noEmit
+
+# cms
+cd cms
+npm run dev        # sanity dev → local Studio
+npm run deploy     # sanity deploy (hosted Studio)
+
+# image upload (from repo root; needs frontend/node_modules installed)
+node --env-file=.env scripts/upload-to-sanity.mjs
 ```
+
+There is no test suite and no linter configured; `npm run typecheck` is the only automated check.
 
 ## Architecture
 
-### Data Flow
+### Content sources: Sanity + local JSON (migration in progress)
 
-All content is baked into the build from local data files — there is no CMS or runtime data fetching.
+Content comes from two places, and which one a page uses matters:
 
-- **`src/data/posts.json`** — Blog/insights posts (title, slug, excerpt, image path, HTML body)
-- **`src/data/jobs.json`** — Open job listings (title, url, department)
-- **`src/data/products.json`** — Product items keyed by category slug
-- **`src/data/projects.json`** — Portfolio project videos
-- **`src/data/types.ts`** — TypeScript interfaces for all data shapes
+- **Sanity** (project `lcurog0l`, dataset `production`): home page images (`homePage` singleton), clients, product categories, services, portfolio projects.
+- **Local JSON in `frontend/src/data/`** (typed by `data/types.ts`): insights/blog posts (`posts.json`), product detail pages (`products.json`, keyed by category slug), careers (`jobs.json`). The sitemap also reads these files.
 
-Static assets (images, videos) live in `public/` and are referenced by path strings in components and data files.
+The CMS already has `post`, `product` and `testimonial` schemas, but the frontend does not read them yet — moving the remaining JSON-backed pages to Sanity is the unfinished part of the migration.
 
-### Frontend Structure (`espacio-diseno/src/`)
+Note that home-page `ProductGrid` links come from Sanity `productCategory` slugs, while `/products/[product]` pages are generated from the keys of `products.json`; a category slug that is not also a key in `products.json` will link to a 404.
 
-- **`app/`** — Next.js App Router. `layout.tsx` wraps all routes with NavBar + Footer. Dynamic routes (`[product]/`, `[insight]/`) use `generateStaticParams()` keyed from the data files.
-- **`components/General/`** — Shared layout: `Layout/`, `nav/`, `footer/`, `cards/`, `CTA/`, `breadcrumbs/`, `contact-form/`.
-- **`components/home/`** — Home page sections: hero, testimonials, carousels (Swiper), product grid.
-- **`components/about/`** — Careers ag-grid table, company values.
-- **`components/ui/`** — shadcn/ui base components.
-- **`components/animations/`** — Framer Motion variant definitions (FadeIn, SlideUp, SlideDown, SlideLeft, SlideRight, StaggeredFadeIn). Use these with `whileInView` for scroll-triggered effects; don't create one-off configs.
+### Server page → client View pattern
 
-### Routing & Static Generation
+Each route's `page.tsx` is an async Server Component that owns `metadata` and fetches from Sanity at build time via helpers in `frontend/src/lib/queries.ts` (GROQ strings + `getX()` functions). It passes the results as props to a sibling `"use client"` `*View.tsx` component (e.g. `HomeView`, `ServicesView`, `PortfolioView`) that handles rendering and Framer Motion animations.
 
-Next.js builds all pages statically (`output: 'export'` in `next.config.ts`). Dynamic routes derive params from the local data files at build time via `generateStaticParams()`. There is no server-side rendering.
+Sanity-backed components accept their data as props **with static fallbacks** (e.g. `staticCategories` in `ProductGrid`), so the site still builds and renders if a document is missing or Sanity is empty. Keep this behaviour when wiring new content. Render Sanity images with `urlFor()` from `lib/sanityImage.ts`.
 
-### Styling System
+Because the site is a static export, content edited in Sanity Studio only appears on the live site after a new build/deploy.
 
-Tailwind CSS with these custom tokens (defined in `tailwind.config.js`):
-- `espacio-red: #ec2027` — Primary brand color (CTAs, accents)
-- `espacio-green: #68be5e` — Secondary brand color
-- `iced-green: #edf5eb` — Light background sections
-- `light-grey: #999`, `dark-grey: #666`
-- Fonts: **Montserrat** (headings, `font-montserrat`), **Source Sans 3** (body/buttons, `font-source-sans`) — loaded via Google Fonts in `global.css`
-- SASS is available but Tailwind is the primary approach
-- shadcn/ui components use HSL CSS variables for theming (defined in `global.css`)
+### Static export constraints
 
-When implementing Figma designs, use the project's custom color tokens and font names rather than raw hex values.
+`next.config.ts` sets `output: "export"`, `images.unoptimized: true` (plain `<img>`, no Image Optimization) and `trailingSlash: true`. There is no SSR and there are no API routes. Dynamic routes (`products/[product]`, `insights/[insight]`) must define `generateStaticParams()`. Metadata routes (`robots.ts`, `sitemap.ts`) need `export const dynamic = "force-static"` or the export build fails.
 
-### Path Aliases
+The contact form posts directly from the browser to Formspree. The hero video is hosted on Cloudflare R2, not in `public/`.
 
-Use `@/` to import from `src/`:
-```ts
-import { cn } from '@/lib/utils'
-import posts from '@/data/posts.json'
-```
+### Sanity Studio (`cms/`)
+
+Schemas live in `cms/schemaTypes/` and must be registered in `schemaTypes/index.ts`. The desk structure in `sanity.config.ts` groups types into Editorial / Catalogue / Site sections; a new document type also needs a list item there to show up in Studio. `homePage` is a singleton pinned to `documentId('homePage')` — its list item id must stay different from that document id (`homePageSingleton`) or it disappears from the Site section.
+
+### Frontend conventions
+
+- `@/` maps to `frontend/src/`.
+- `components/animations/animations.ts` holds the shared Framer Motion variants (FadeIn, SlideUp, SlideDown, SlideLeft, SlideRight, StaggeredFadeIn). Use these with `whileInView` for scroll effects rather than one-off configs.
+- `components/General/` holds shared layout pieces (nav, footer, CTA, cards, breadcrumbs, contact form); `layout.tsx` wraps every route with NavBar + Footer.
+- Styling is Tailwind first (SASS is available). Use the custom tokens from `tailwind.config.js` instead of raw hex: `espacio-red` (#ec2027, primary/CTAs), `espacio-green` (#68be5e), `iced-green` (#edf5eb, light section backgrounds), `espacio-black`, `light-grey`, `dark-grey`. Fonts: `font-montserrat` for headings, `font-source-sans` for body/buttons (loaded from Google Fonts in `styles/global.css`). shadcn/ui components use the HSL CSS variables in `global.css`.
 
 ## Environment Variables
 
-No environment variables are required. The site is fully static with no runtime secrets.
+None are committed; the root `.gitignore` ignores `.env*` everywhere (except `.env.example`).
 
+| Where | Variable | Purpose |
+|---|---|---|
+| `frontend/` | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` | Sanity client (`lib/sanity.ts`) |
+| `frontend/` | `SANITY_API_READ_TOKEN` | Build-time read token; intentionally not `NEXT_PUBLIC_` so it never reaches the browser |
+| `frontend/` | `NEXT_PUBLIC_FORMSPREE_ID` | Contact form endpoint |
+| `cms/` | `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET` | See `cms/.env.example` |
+| repo root `.env` | `SANITY_TOKEN` | Editor token for `scripts/upload-to-sanity.mjs` |
 ## Deployment
 
-- **Frontend**: Netlify, static build. Build command: `npm run build` (from `espacio-diseno/`), publish dir: `out/`.
+The frontend deploys to **Cloudflare Pages** as a static build: build command `npm run build` in `frontend/`, output directory `out/`. Build settings and env vars live in the Cloudflare dashboard (there is no deploy config file in the repo). Cloudflare builds with Node 22 / npm 10, which is why `frontend/.npmrc` needs `legacy-peer-deps=true`. The Sanity Studio is deployed separately with `npm run deploy` in `cms/`.
