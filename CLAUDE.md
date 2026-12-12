@@ -10,11 +10,18 @@ Monorepo for the Espacio Diseño website (espaciodiseno.com.ph), a design and in
 - **`cms/`** — Sanity v3 Studio (React 18), the content editor for the site
 - **`scripts/upload-to-sanity.mjs`** — one-off bulk uploader that pushes local images into Sanity and patches documents to reference them
 
-There is no root `package.json`. The site was migrated from Gatsby; the old standalone repo `andrew-vicencio/espacio-diseno` is kept on GitHub for history only.
+The root `package.json` only exists to run both dev servers together with `concurrently`; it is not a workspace and does not install the packages. Because of its lockfile, `frontend/next.config.ts` pins `outputFileTracingRoot` to `frontend/` so Next doesn't treat the repo root as its project root. The site was migrated from Gatsby; the old standalone repo `andrew-vicencio/espacio-diseno` is kept on GitHub for history only.
 
 ## Commands
 
+Use **Node 22** (pinned in `.node-version`, matching Cloudflare's build image). The Sanity v3 CLI crashes on Node 26 (`require is not defined in ES module scope` from `yargs/yargs`), because newer Node loads yargs 17's extensionless CJS file as ESM.
+
 ```bash
+# repo root (after installing in root, frontend/ and cms/ separately)
+npm install        # installs only concurrently
+npm run dev        # frontend (localhost:3000) + cms Studio, prefixed output
+npm run dev:frontend / npm run dev:cms   # just one of them
+
 # frontend
 cd frontend
 npm install        # .npmrc sets legacy-peer-deps=true (needed for React 19 peer conflicts)
@@ -24,8 +31,11 @@ npm run typecheck  # tsc --noEmit
 
 # cms
 cd cms
-npm run dev        # sanity dev → local Studio
-npm run deploy     # sanity deploy (hosted Studio)
+npm install
+npm run dev        # sanity dev → local Studio (localhost:3333)
+npm run deploy     # sanity deploy (hosted Studio; not deployed yet, no studio URL set)
+npx sanity schema validate   # check schemas
+npx sanity schema deploy     # push schemas to the dataset; rerun after any schema change so the Sanity MCP server/agents see it
 
 # image upload (from repo root; needs frontend/node_modules installed)
 node --env-file=.env scripts/upload-to-sanity.mjs

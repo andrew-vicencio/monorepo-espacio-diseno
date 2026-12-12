@@ -1,0 +1,13 @@
+{
+  "name": "monorepo-espacio-diseno",
+  "private": true,
+  "description": "Runs the frontend and cms dev servers together. Install each package separately (npm i inside frontend/ and cms/).",
+  "scripts": {
+    "dev": "concurrently -n frontend,cms -c red,green \"npm:dev:frontend\" \"npm:dev:cms\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:cms": "npm --prefix cms run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
