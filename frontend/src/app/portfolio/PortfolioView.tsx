@@ -95,46 +95,35 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
     return (
         <>
             <main>
-                {/* Hero banner */}
-                <div className="flex flex-col md:flex-row min-h-[50vh]">
-                    <div className="lg:max-w-[55vw] bg-espacio-red flex-shrink-0">
-                        <div className="flex flex-col px-6 py-8 md:p-12 xl:pl-24 2xl:pl-36 gap-8 text-white h-full justify-center">
-                            <div>
-                                <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
-                                    Our Work
-                                </p>
-                                <h1 className="font-montserrat font-light tracking-wide text-4xl md:text-5xl">
-                                    Projects
-                                </h1>
-                            </div>
-                            <div className="font-source-sans leading-7 tracking-wide text-white/90 flex flex-col gap-4 max-w-xl">
-                                <p>
-                                    At Espacio Diseño, we take great pride in our impressive track
-                                    record, with a remarkable{" "}
-                                    <strong className="text-white font-bold">
-                                        80% rate of repeat clients
-                                    </strong>
-                                    . This has also led to numerous referrals, as satisfied clients
-                                    recommend us to other companies, further expanding our network
-                                    and reinforcing our standing as a trusted fit-out and furniture
-                                    contractor within the industry.
-                                </p>
-                                <p>
-                                    This enduring trust has established us as a reliable partner for
-                                    our clients during every milestone, whether it be expansion,
-                                    relocation, or renovation.
-                                </p>
-                            </div>
-                        </div>
+                <img
+                    src="/images/projects/intro.webp"
+                    alt="Espacio Diseño completed office fit-out project Philippines"
+                    className="w-full h-32 md:h-44 lg:h-52 object-cover object-bottom"
+                />
+
+                <section className="flex flex-col items-center text-center gap-5 pt-8 md:pt-10 px-6 md:px-12 xl:px-24 2xl:px-36">
+                    <h1 className="font-source-sans text-espacio-red uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal">
+                        Our Portfolio
+                    </h1>
+                    <div className="font-source-sans text-dark-grey text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl">
+                        <p>
+                            At Espacio Diseño, we take great pride in our impressive track record,
+                            with a remarkable{" "}
+                            <strong className="text-espacio-black font-medium">
+                                80% rate of repeat clients
+                            </strong>
+                            . This has also led to numerous referrals, as satisfied clients
+                            recommend us to other companies, further expanding our network and
+                            reinforcing our standing as a trusted fit-out and furniture contractor
+                            within the industry.
+                        </p>
+                        <p className="italic">
+                            This enduring trust has established us as a reliable partner for our
+                            clients during every milestone, whether it be expansion, relocation, or
+                            renovation.
+                        </p>
                     </div>
-                    <div className="flex-1 min-h-[40vh] md:min-h-full">
-                        <img
-                            src="/images/projects/intro.png"
-                            alt="Espacio Diseño completed office fit-out project Philippines"
-                            className="h-full w-full object-cover object-bottom"
-                        />
-                    </div>
-                </div>
+                </section>
 
                 {/* Featured projects */}
                 {featured.length > 0 && (
