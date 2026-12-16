@@ -109,21 +109,22 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
     return (
         <>
             <main>
-                <img
-                    src="/images/projects/intro.webp"
-                    alt="Espacio Diseño completed office fit-out project Philippines"
-                    className="w-full h-32 md:h-44 lg:h-52 object-cover object-bottom"
-                />
+                <section className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36">
+                    <img
+                        src="/images/projects/intro.webp"
+                        alt=""
+                        className="absolute inset-0 -z-10 w-full h-full object-cover object-bottom"
+                    />
+                    <div className="absolute inset-0 -z-10 bg-black/60" />
 
-                <section className="flex flex-col items-center text-center gap-5 pt-8 md:pt-10 px-6 md:px-12 xl:px-24 2xl:px-36">
-                    <h1 className="font-source-sans text-espacio-red uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal">
+                    <h1 className="font-source-sans text-white uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal">
                         Our Portfolio
                     </h1>
-                    <div className="font-source-sans text-dark-grey text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl">
+                    <div className="font-source-sans text-white/85 text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl">
                         <p>
                             At Espacio Diseño, we take great pride in our impressive track record,
                             with a remarkable{" "}
-                            <strong className="text-espacio-black font-medium">
+                            <strong className="text-white font-semibold">
                                 80% rate of repeat clients
                             </strong>
                             . This has also led to numerous referrals, as satisfied clients
