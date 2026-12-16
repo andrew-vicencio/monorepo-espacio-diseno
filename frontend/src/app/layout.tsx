@@ -1,7 +1,23 @@
 import type { Metadata } from "next";
+import { Montserrat, Source_Sans_3 } from "next/font/google";
 import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
 import "@/styles/global.css";
+
+// Self-hosted at build time; exposed as CSS variables for the Tailwind font families.
+const montserrat = Montserrat({
+    subsets: ["latin"],
+    style: ["normal", "italic"],
+    display: "swap",
+    variable: "--font-montserrat",
+});
+
+const sourceSans = Source_Sans_3({
+    subsets: ["latin"],
+    style: ["normal", "italic"],
+    display: "swap",
+    variable: "--font-source-sans",
+});
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://espaciodiseno.com.ph"),
@@ -93,12 +109,8 @@ const localBusinessJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en-PH">
+        <html lang="en-PH" className={`${montserrat.variable} ${sourceSans.variable}`}>
             <head>
-                {/* Resource hints — establish early connections to key origins */}
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}

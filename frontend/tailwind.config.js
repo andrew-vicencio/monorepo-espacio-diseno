@@ -5,8 +5,8 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                montserrat: ["Montserrat", "sans"],
-                "source-sans": ["Source Sans 3"],
+                montserrat: ["var(--font-montserrat)", "sans-serif"],
+                "source-sans": ["var(--font-source-sans)", "sans-serif"],
             },
             colors: {
                 "espacio-red": "#ec2027",
