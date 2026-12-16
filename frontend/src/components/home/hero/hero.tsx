@@ -9,10 +9,10 @@ const HeroComponent = () => {
     const vid = "https://pub-61f3ed2bee1d4cb4a3d805820ec2d524.r2.dev/hero.webm";
 
     return (
-        <div className="relative [container-type:inline-size] [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]">
+        <div className="relative [container-type:inline-size] [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] [--hero-min:calc(100svh_-_var(--nav-h))] md:[--hero-min:60vh] -mt-[var(--nav-h)]">
             <div
                 className="relative w-full overflow-hidden"
-                style={{ height: "calc(clamp(60vh, 56.25cqw, 88vh) + var(--nav-h))" }}
+                style={{ height: "calc(clamp(var(--hero-min), 56.25cqw, 88vh) + var(--nav-h))" }}
             >
                 <video loop autoPlay muted playsInline className="w-full h-full object-cover">
                     <source src={vid} type="video/webm" />
