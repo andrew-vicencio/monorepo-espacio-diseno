@@ -60,3 +60,10 @@ export const SlideLeft: Variants = {
     hidden: { opacity: 0, x: 40 },
     visible: { opacity: 1, x: 0, transition: slideTransition },
 };
+
+export const Stagger: Variants = {
+    visible: { transition: { staggerChildren: 0.1 } },
+};
+
+// Default scroll trigger for reveal sections.
+export const revealViewport = { once: true, margin: "0px 0px -25% 0px" };

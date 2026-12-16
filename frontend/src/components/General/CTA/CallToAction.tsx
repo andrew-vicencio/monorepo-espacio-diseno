@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { revealViewport, SlideLeft, SlideRight, Stagger } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 
@@ -20,12 +22,19 @@ const CallToAction = ({ ctaImage }: CallToActionProps) => {
 
     return (
         <>
-            <section
+            <motion.section
                 className="bg-espacio-red py-16 px-6 md:py-20 md:px-12 xl:px-24 2xl:px-36 lg:py-20"
                 aria-label="Book a consultation"
+                initial="hidden"
+                whileInView="visible"
+                viewport={revealViewport}
+                variants={Stagger}
             >
                 <div className="flex flex-col lg:flex-row text-slate-50 gap-10 lg:gap-16 items-center">
-                    <div className="w-full lg:w-2/5 flex flex-col gap-6">
+                    <motion.div
+                        variants={SlideRight}
+                        className="w-full lg:w-2/5 flex flex-col gap-6"
+                    >
                         <div>
                             <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
                                 Ready to Start?
@@ -46,17 +55,20 @@ const CallToAction = ({ ctaImage }: CallToActionProps) => {
                                 Book a Consultation
                             </button>
                         </div>
-                    </div>
-                    <div className="flex-1 max-h-[40vh] w-full rounded-tl-xl rounded-tr-[90px] rounded-br-xl rounded-bl-[90px] overflow-hidden shadow-2xl border-2 border-white/20">
+                    </motion.div>
+                    <motion.div
+                        variants={SlideLeft}
+                        className="flex-1 max-h-[40vh] w-full rounded-tl-xl rounded-tr-[90px] rounded-br-xl rounded-bl-[90px] overflow-hidden shadow-2xl border-2 border-white/20"
+                    >
                         <img
                             src={imageSrc}
                             alt={imageAlt}
                             className="w-full max-h-[40vh] object-cover object-[50%_80%]"
                             loading="lazy"
                         />
-                    </div>
+                    </motion.div>
                 </div>
-            </section>
+            </motion.section>
 
             <Dialog open={open} onClose={() => setIsOpen(false)} className="relative z-50">
                 <div className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/60 backdrop-blur-sm">

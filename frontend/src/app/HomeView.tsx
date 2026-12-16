@@ -8,6 +8,7 @@ import {
     SlideRight,
     SlideLeft,
     SlideDown,
+    revealViewport,
 } from "@/components/animations/animations";
 import Link from "next/link";
 import { urlFor } from "@/lib/sanityImage";
@@ -182,13 +183,21 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                 </section>
 
                 {/* Products tagline */}
-                <div className="px-6 md:px-12 xl:px-24 2xl:px-36 pb-8">
-                    <p className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-green pl-6">
+                <motion.div
+                    className="px-6 md:px-12 xl:px-24 2xl:px-36 pb-8"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={revealViewport}
+                >
+                    <motion.p
+                        variants={SlideRight}
+                        className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-green pl-6"
+                    >
                         Investing in our ergonomic &amp; office systems furniture means investing in
                         productivity and well-being, as our thoughtfully designed pieces help create
                         a healthier work environment.
-                    </p>
-                </div>
+                    </motion.p>
+                </motion.div>
 
                 {/* Client logos */}
                 <ClientCarousel clients={clients} />
@@ -199,14 +208,22 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                 </div>
 
                 {/* Closing tagline */}
-                <div className="px-6 md:px-12 xl:px-24 2xl:px-36 py-16">
-                    <p className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-red pl-6">
+                <motion.div
+                    className="px-6 md:px-12 xl:px-24 2xl:px-36 py-16"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={revealViewport}
+                >
+                    <motion.p
+                        variants={SlideRight}
+                        className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-red pl-6"
+                    >
                         What sets us apart is our unwavering commitment to customer satisfaction. We
                         believe that our success lies in the success of our clients. That&apos;s why
                         we go above and beyond to ensure that every project is delivered on time,
                         and to the highest standards of quality.
-                    </p>
-                </div>
+                    </motion.p>
+                </motion.div>
             </main>
             <CallToAction ctaImage={homePageData?.ctaImage} />
         </>

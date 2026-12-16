@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
+import { revealViewport, SlideLeft, SlideUp, Stagger } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 
@@ -36,20 +38,24 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
             : staticClients;
 
     return (
-        <section
+        <motion.section
             className="mt-24 md:px-12 xl:px-24 2xl:px-36 overflow-hidden"
             aria-label="Our clients"
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
+            variants={Stagger}
         >
-            <div className="flex flex-col gap-6">
-                <div className="px-6 md:px-0">
+            <div className="flex flex-col gap-10">
+                <motion.div variants={SlideUp} className="px-6 md:px-0">
                     <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
                         Our Clients
                     </p>
                     <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
                         Trusted by Leading Brands
                     </h2>
-                </div>
-                <div className="relative overflow-hidden py-8">
+                </motion.div>
+                <motion.div variants={SlideLeft} className="relative overflow-hidden">
                     <div
                         className="pointer-events-none absolute inset-y-0 left-0 w-16 z-10"
                         style={{ background: "linear-gradient(to right, white, transparent)" }}
@@ -75,9 +81,9 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
                             )),
                         )}
                     </div>
-                </div>
+                </motion.div>
             </div>
-        </section>
+        </motion.section>
     );
 };
 

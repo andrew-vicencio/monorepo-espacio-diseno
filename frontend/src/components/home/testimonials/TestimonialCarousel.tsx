@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
+import { revealViewport, SlideUp, Stagger } from "@/components/animations/animations";
 import Testimonial from "./Testimonial";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Navigation } from "swiper/modules";
@@ -45,32 +47,41 @@ const TestimonialCarousel = () => {
     ];
 
     return (
-        <section className="w-full bg-iced-green py-10 lg:py-12" aria-label="Client testimonials">
-            <div className="px-6 md:px-12 xl:px-24 2xl:px-36 mb-10">
+        <motion.section
+            className="w-full bg-iced-green py-10 lg:py-12"
+            aria-label="Client testimonials"
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
+            variants={Stagger}
+        >
+            <motion.div variants={SlideUp} className="px-6 md:px-12 xl:px-24 2xl:px-36 mb-10">
                 <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
                     Testimonials
                 </p>
                 <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
                     What Our Clients Say
                 </h2>
-            </div>
-            <Swiper
-                modules={[A11y, Autoplay, Navigation]}
-                slidesPerView={1}
-                autoplay={{
-                    delay: 6000,
-                    disableOnInteraction: true,
-                }}
-                navigation
-                className="testimonial-swiper"
-            >
-                {quotes.map((quote, i) => (
-                    <SwiperSlide key={i}>
-                        <Testimonial testimonial={quote} />
-                    </SwiperSlide>
-                ))}
-            </Swiper>
-        </section>
+            </motion.div>
+            <motion.div variants={SlideUp}>
+                <Swiper
+                    modules={[A11y, Autoplay, Navigation]}
+                    slidesPerView={1}
+                    autoplay={{
+                        delay: 6000,
+                        disableOnInteraction: true,
+                    }}
+                    navigation
+                    className="testimonial-swiper"
+                >
+                    {quotes.map((quote, i) => (
+                        <SwiperSlide key={i}>
+                            <Testimonial testimonial={quote} />
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+            </motion.div>
+        </motion.section>
     );
 };
 

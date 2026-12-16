@@ -4,10 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import LongRoundedCard, { ServiceType } from "@/components/General/cards/LongRoundedCard";
-import { SlideUp, slideTransition } from "@/components/animations/animations";
+import { revealViewport, SlideUp, slideTransition } from "@/components/animations/animations";
 import { useColumnCount } from "@/utils/useColumnCount";
-
-const revealViewport = { once: true, margin: "0px 0px -25% 0px" };
 
 const ServicesCarousel = () => {
     // Matches the grid's md:grid-cols-2 lg:grid-cols-4.
