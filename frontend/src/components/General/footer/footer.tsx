@@ -112,7 +112,7 @@ const Footer = () => {
                         <h3 className="font-montserrat text-white text-sm font-semibold uppercase tracking-widest">
                             Contact
                         </h3>
-                        <address className="not-italic flex flex-col gap-3">
+                        <address className="not-italic grid grid-cols-2 md:grid-cols-1 gap-x-6 gap-y-3">
                             <p className="font-source-sans text-slate-400 text-sm font-light leading-relaxed">
                                 22nd Floor, Mega Tower,
                                 <br />
@@ -120,18 +120,23 @@ const Footer = () => {
                                 <br />
                                 Mandaluyong City
                             </p>
-                            <a
-                                href="tel:09568673872"
-                                className="font-source-sans text-espacio-green text-sm hover:text-espacio-green/75 transition-colors"
-                            >
-                                09568673872
-                            </a>
-                            <a
-                                href="mailto:info@espaciodiseno.com.ph"
-                                className="font-source-sans text-espacio-green text-sm hover:text-espacio-green/75 transition-colors"
-                            >
-                                info@espaciodiseno.com.ph
-                            </a>
+                            <div className="flex flex-col gap-3">
+                                <a
+                                    href="tel:09568673872"
+                                    className="font-source-sans text-espacio-green text-sm hover:text-espacio-green/75 transition-colors"
+                                >
+                                    09568673872
+                                </a>
+                                {/* Lets the address wrap after the @ on narrow phones. */}
+                                <a
+                                    href="mailto:info@espaciodiseno.com.ph"
+                                    className="font-source-sans text-espacio-green text-sm hover:text-espacio-green/75 transition-colors"
+                                >
+                                    info@
+                                    <wbr />
+                                    espaciodiseno.com.ph
+                                </a>
+                            </div>
                         </address>
                     </div>
 
