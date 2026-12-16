@@ -28,11 +28,8 @@ const renderImages: string[] = [
   '/3d-render/26.png',
 ];
 
-// The collage reveals as one piece: every image starts together, delayed only by
-// how far down the masonry it sits, so it washes in roughly row by row.
-// (DOM order runs down each CSS column, so a plain staggerChildren would reveal
-// column by column instead.)
-const ROW_DELAY = 0.12; // seconds between "rows" (one column-width of height)
+// Delay by vertical position so the masonry reveals in rows, not column by column.
+const ROW_DELAY = 0.12; // seconds
 
 const itemVariant = {
   hidden: { opacity: 0, y: 24 },
@@ -45,19 +42,21 @@ const itemVariant = {
 
 const RenderSection = () => {
   const containerRef = React.useRef<HTMLDivElement>(null);
+
   const [delays, setDelays] = React.useState<number[]>([]);
   const [revealed, setRevealed] = React.useState(false);
 
-  // Measure positions at the moment the collage enters view (images are laid out
-  // by then; every item carries the same hidden y-offset, so it cancels out),
-  // then start the reveal.
+  // Measure on entering view, once the images are laid out.
   const reveal = () => {
     const container = containerRef.current;
     if (!container || revealed) return;
+
     const items = Array.from(container.children) as HTMLElement[];
     const tops = items.map((el) => el.getBoundingClientRect().top);
+
     const firstTop = Math.min(...tops);
     const rowHeight = items[0]?.offsetWidth || 1;
+
     setDelays(tops.map((top) => ((top - firstTop) / rowHeight) * ROW_DELAY));
     setRevealed(true);
   };

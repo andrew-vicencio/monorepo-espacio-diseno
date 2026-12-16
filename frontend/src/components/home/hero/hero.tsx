@@ -7,22 +7,24 @@ import Link from 'next/link';
 
 const HeroComponent = () => {
   const vid = "https://pub-61f3ed2bee1d4cb4a3d805820ec2d524.r2.dev/hero.webm";
+
   return (
     <motion.div
-      className="relative"
+      className="relative [container-type:inline-size] [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
-      {/* Video container */}
-      <div className="relative w-full overflow-hidden" style={{ maxHeight: '88vh', minHeight: '60vh' }}>
+      <div
+        className="relative w-full overflow-hidden"
+        style={{ height: 'calc(clamp(60vh, 56.25cqw, 88vh) + var(--nav-h))' }}
+      >
         <video
           loop
           autoPlay
           muted
           playsInline
           className="w-full h-full object-cover"
-          style={{ minHeight: '60vh', maxHeight: '88vh' }}
         >
           <source src={vid} type="video/webm" />
         </video>

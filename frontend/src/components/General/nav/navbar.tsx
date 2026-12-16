@@ -19,9 +19,10 @@ const NavBar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    // Sync immediately: on reload the browser may restore a scrolled position
-    // without firing a scroll event.
+
+    // Restored scroll position on reload fires no scroll event.
     handleScroll();
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -92,9 +93,7 @@ const NavBar = () => {
   return (
     <motion.header
       className={clsx(
-        // Only transition the scroll-state properties: a blanket transition-all
-        // also eases the transform/opacity Framer Motion animates on load, so the
-        // two fight each other and the entrance stutters.
+        // Not transition-all: it fights Framer Motion's entrance animation.
         'sticky top-0 z-50 w-full transition-[background-color,box-shadow,padding] duration-300',
         'flex flex-col md:flex-row gap-4 md:gap-14 items-center justify-between',
         'px-6 md:px-12 lg:px-36',
