@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import CallToAction from "@/components/General/CTA/CallToAction";
 import { motion } from "framer-motion";
 import {
     FadeIn,
@@ -140,174 +139,169 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
     const rest = projects.filter((p) => !p.featured);
 
     return (
-        <>
-            <main>
-                <section className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36">
-                    <img
-                        src="/images/projects/intro.webp"
-                        alt=""
-                        className="absolute inset-0 -z-10 w-full h-full object-cover object-bottom"
-                    />
-                    <div className="absolute inset-0 -z-10 bg-black/60" />
+        <main>
+            <section className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36">
+                <img
+                    src="/images/projects/intro.webp"
+                    alt=""
+                    className="absolute inset-0 -z-10 w-full h-full object-cover object-bottom"
+                />
+                <div className="absolute inset-0 -z-10 bg-black/60" />
 
-                    <h1 className="font-source-sans text-white uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal">
-                        Our Portfolio
-                    </h1>
-                    <div className="font-source-sans text-white/85 text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl">
-                        <p>
-                            At Espacio Diseño, we take great pride in our impressive track record,
-                            with a remarkable{" "}
-                            <strong className="text-white font-semibold">
-                                80% rate of repeat clients
-                            </strong>
-                            . This has also led to numerous referrals, as satisfied clients
-                            recommend us to other companies, further expanding our network and
-                            reinforcing our standing as a trusted fit-out and furniture contractor
-                            within the industry.
-                        </p>
-                        <p className="italic">
-                            This enduring trust has established us as a reliable partner for our
-                            clients during every milestone, whether it be expansion, relocation, or
-                            renovation.
-                        </p>
+                <h1 className="font-source-sans text-white uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal">
+                    Our Portfolio
+                </h1>
+                <div className="font-source-sans text-white/85 text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl">
+                    <p>
+                        At Espacio Diseño, we take great pride in our impressive track record, with
+                        a remarkable{" "}
+                        <strong className="text-white font-semibold">
+                            80% rate of repeat clients
+                        </strong>
+                        . This has also led to numerous referrals, as satisfied clients recommend us
+                        to other companies, further expanding our network and reinforcing our
+                        standing as a trusted fit-out and furniture contractor within the industry.
+                    </p>
+                    <p className="italic">
+                        This enduring trust has established us as a reliable partner for our clients
+                        during every milestone, whether it be expansion, relocation, or renovation.
+                    </p>
+                </div>
+            </section>
+
+            {/* Featured projects */}
+            {featured.length > 0 && (
+                <section
+                    className="flex flex-col gap-10 pt-12 pb-16 md:pt-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
+                    aria-label="Featured projects"
+                >
+                    <h2 className="font-montserrat font-light text-3xl md:text-4xl">
+                        Featured Projects
+                    </h2>
+                    <div className="flex flex-col gap-16">
+                        {featured.map((project, i) => {
+                            const mediaSrc = project.videoUrl ?? null;
+                            const imgSrc = project.coverImage
+                                ? urlFor(project.coverImage)
+                                      .width(960)
+                                      .format("webp")
+                                      .quality(80)
+                                      .url()
+                                : (project.coverSrc ?? null);
+                            const imgAlt = project.coverImage?.alt ?? project.title;
+                            const paragraphs = bodyParagraphs(project.body);
+
+                            return (
+                                <motion.div
+                                    key={project._id}
+                                    className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
+                                    variants={FadeIn}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true }}
+                                >
+                                    <motion.div
+                                        className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
+                                        variants={i % 2 ? SlideLeft : SlideRight}
+                                    >
+                                        {mediaSrc ? (
+                                            <video
+                                                loop
+                                                autoPlay
+                                                muted
+                                                playsInline
+                                                className="w-full h-full object-cover"
+                                            >
+                                                <source src={mediaSrc} />
+                                            </video>
+                                        ) : imgSrc ? (
+                                            <img
+                                                src={imgSrc}
+                                                alt={imgAlt}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        ) : null}
+                                    </motion.div>
+                                    <motion.div className="flex-1 flex flex-col gap-6">
+                                        <div>
+                                            {project.client && (
+                                                <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
+                                                    {project.client}
+                                                </p>
+                                            )}
+                                            <motion.h3
+                                                className="font-montserrat text-lg md:text-xl font-light"
+                                                variants={SlideDown}
+                                            >
+                                                {project.title}
+                                            </motion.h3>
+                                        </div>
+                                        {paragraphs.length > 0 && (
+                                            <div className="font-source-sans text-dark-grey leading-7 tracking-wide flex flex-col gap-4">
+                                                {paragraphs.map((text, j) => (
+                                                    <p key={j}>{text}</p>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </motion.div>
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </section>
+            )}
 
-                {/* Featured projects */}
-                {featured.length > 0 && (
-                    <section
-                        className="flex flex-col gap-10 pt-12 pb-16 md:pt-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
-                        aria-label="Featured projects"
-                    >
+            {/* Project gallery */}
+            {rest.length > 0 && (
+                <section
+                    className="pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
+                    aria-label="Project gallery"
+                >
+                    <div className="mb-10">
+                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-3">
+                            Project Gallery
+                        </p>
                         <h2 className="font-montserrat font-light text-3xl md:text-4xl">
-                            Featured Projects
+                            More Projects
                         </h2>
-                        <div className="flex flex-col gap-16">
-                            {featured.map((project, i) => {
-                                const mediaSrc = project.videoUrl ?? null;
-                                const imgSrc = project.coverImage
-                                    ? urlFor(project.coverImage)
-                                          .width(960)
-                                          .format("webp")
-                                          .quality(80)
-                                          .url()
-                                    : (project.coverSrc ?? null);
-                                const imgAlt = project.coverImage?.alt ?? project.title;
-                                const paragraphs = bodyParagraphs(project.body);
-
-                                return (
-                                    <motion.div
-                                        key={project._id}
-                                        className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
-                                        variants={FadeIn}
-                                        initial="hidden"
-                                        whileInView="visible"
-                                        viewport={{ once: true }}
-                                    >
-                                        <motion.div
-                                            className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
-                                            variants={i % 2 ? SlideLeft : SlideRight}
-                                        >
-                                            {mediaSrc ? (
-                                                <video
-                                                    loop
-                                                    autoPlay
-                                                    muted
-                                                    playsInline
-                                                    className="w-full h-full object-cover"
-                                                >
-                                                    <source src={mediaSrc} />
-                                                </video>
-                                            ) : imgSrc ? (
-                                                <img
-                                                    src={imgSrc}
-                                                    alt={imgAlt}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            ) : null}
-                                        </motion.div>
-                                        <motion.div className="flex-1 flex flex-col gap-6">
-                                            <div>
-                                                {project.client && (
-                                                    <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
-                                                        {project.client}
-                                                    </p>
-                                                )}
-                                                <motion.h3
-                                                    className="font-montserrat text-lg md:text-xl font-light"
-                                                    variants={SlideDown}
-                                                >
-                                                    {project.title}
-                                                </motion.h3>
-                                            </div>
-                                            {paragraphs.length > 0 && (
-                                                <div className="font-source-sans text-dark-grey leading-7 tracking-wide flex flex-col gap-4">
-                                                    {paragraphs.map((text, j) => (
-                                                        <p key={j}>{text}</p>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </motion.div>
-                                    </motion.div>
-                                );
-                            })}
-                        </div>
-                    </section>
-                )}
-
-                {/* Project gallery */}
-                {rest.length > 0 && (
-                    <section
-                        className="pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
-                        aria-label="Project gallery"
-                    >
-                        <div className="mb-10">
-                            <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-3">
-                                Project Gallery
-                            </p>
-                            <h2 className="font-montserrat font-light text-3xl md:text-4xl">
-                                More Projects
-                            </h2>
-                        </div>
-                        <motion.ul
-                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-                            variants={StaggeredFadeIn}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                        >
-                            {rest.map((proj) => (
-                                <motion.li
-                                    key={proj._id}
-                                    className="flex flex-col gap-3"
-                                    variants={SlideUp}
-                                >
-                                    <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md">
-                                        {proj.videoUrl ? (
-                                            <video className="w-full h-full object-cover" controls>
-                                                <source src={proj.videoUrl} />
-                                            </video>
-                                        ) : (
-                                            <ProjectSlideshow slides={projectSlides(proj, 800)} />
-                                        )}
-                                    </div>
-                                    <h3 className="font-montserrat text-sm md:text-base font-light">
-                                        {proj.title}
-                                    </h3>
-                                </motion.li>
-                            ))}
-                        </motion.ul>
-                    </section>
-                )}
-
-                {projects.length === 0 && (
-                    <div className="py-32 text-center text-dark-grey font-source-sans">
-                        Projects coming soon.
                     </div>
-                )}
-            </main>
-            <CallToAction />
-        </>
+                    <motion.ul
+                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+                        variants={StaggeredFadeIn}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true }}
+                    >
+                        {rest.map((proj) => (
+                            <motion.li
+                                key={proj._id}
+                                className="flex flex-col gap-3"
+                                variants={SlideUp}
+                            >
+                                <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md">
+                                    {proj.videoUrl ? (
+                                        <video className="w-full h-full object-cover" controls>
+                                            <source src={proj.videoUrl} />
+                                        </video>
+                                    ) : (
+                                        <ProjectSlideshow slides={projectSlides(proj, 800)} />
+                                    )}
+                                </div>
+                                <h3 className="font-montserrat text-sm md:text-base font-light">
+                                    {proj.title}
+                                </h3>
+                            </motion.li>
+                        ))}
+                    </motion.ul>
+                </section>
+            )}
+
+            {projects.length === 0 && (
+                <div className="py-32 text-center text-dark-grey font-source-sans">
+                    Projects coming soon.
+                </div>
+            )}
+        </main>
     );
 };
 
