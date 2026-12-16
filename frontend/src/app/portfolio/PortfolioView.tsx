@@ -13,6 +13,7 @@ import {
 } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
+import ProjectSlideshow, { type Slide } from "@/components/portfolio/ProjectSlideshow";
 
 type BodyBlock = {
     _type: string;
@@ -37,11 +38,31 @@ export type SanityProject = {
     client?: string;
     featured?: boolean;
     coverImage?: SanityImageSource & { alt?: string };
-    // Local image path, used by the placeholders.
-    coverSrc?: string;
     images?: Array<SanityImageSource & { alt?: string }>;
+    // Local image paths, used by the placeholders.
+    coverSrc?: string;
+    imageSrcs?: string[];
     videoUrl?: string;
     body?: BodyBlock[];
+};
+
+// Cover first, then the rest of the project's images.
+const projectSlides = (project: SanityProject, width: number): Slide[] => {
+    const sanityImages = [project.coverImage, ...(project.images ?? [])].flatMap((image) =>
+        image
+            ? [
+                  {
+                      src: urlFor(image).width(width).format("webp").quality(80).url(),
+                      alt: image.alt ?? project.title,
+                  },
+              ]
+            : [],
+    );
+    const localImages = [project.coverSrc, ...(project.imageSrcs ?? [])].flatMap((src) =>
+        src ? [{ src, alt: project.title }] : [],
+    );
+
+    return [...sanityImages, ...localImages];
 };
 
 // Development-only stand-ins until real projects are in Sanity.
@@ -86,17 +107,29 @@ const placeholderProjects: SanityProject[] = [
         _id: "placeholder-3",
         title: "Elevator Lobby & Reception",
         coverSrc: "/images/home/break-1.jpg",
+        imageSrcs: ["/images/lounge.jpg", "/images/CTA.jpg"],
     },
-    { _id: "placeholder-4", title: "Breakout Zone", coverSrc: "/images/home/break-3.jpg" },
+    {
+        _id: "placeholder-4",
+        title: "Breakout Zone",
+        coverSrc: "/images/home/break-3.jpg",
+        imageSrcs: ["/images/Products/Seating.jpg"],
+    },
     {
         _id: "placeholder-5",
         title: "Boardroom Refresh",
         coverSrc: "/images/services/Photo Intro Services.jpg",
+        imageSrcs: ["/images/home/break-2.jpg", "/images/Products/Panels.jpg"],
     },
     {
         _id: "placeholder-6",
         title: "Satellite Office Layout",
         coverSrc: "/images/services/Service Page/Service 1.jpeg",
+        imageSrcs: [
+            "/images/Products/Desking.jpg",
+            "/images/Products/Storage.jpeg",
+            "/images/home/break-1.jpg",
+        ],
     },
 ];
 
@@ -237,48 +270,32 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                             </h2>
                         </div>
                         <motion.ul
-                            className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
                             variants={StaggeredFadeIn}
                             initial="hidden"
                             whileInView="visible"
                             viewport={{ once: true }}
                         >
-                            {rest.map((proj) => {
-                                const videoSrc = proj.videoUrl;
-                                const imgSrc = proj.coverImage
-                                    ? urlFor(proj.coverImage)
-                                          .width(800)
-                                          .format("webp")
-                                          .quality(80)
-                                          .url()
-                                    : (proj.coverSrc ?? null);
-                                const imgAlt = proj.coverImage?.alt ?? proj.title;
-
-                                return (
-                                    <motion.li
-                                        key={proj._id}
-                                        className="rounded-xl overflow-hidden shadow-md bg-slate-900"
-                                        variants={SlideUp}
-                                    >
-                                        <div className="px-4 py-3 bg-slate-800">
-                                            <h3 className="font-montserrat text-white text-sm font-medium">
-                                                {proj.title}
-                                            </h3>
-                                        </div>
-                                        {videoSrc ? (
-                                            <video className="w-full" controls>
-                                                <source src={videoSrc} />
+                            {rest.map((proj) => (
+                                <motion.li
+                                    key={proj._id}
+                                    className="flex flex-col gap-3"
+                                    variants={SlideUp}
+                                >
+                                    <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md">
+                                        {proj.videoUrl ? (
+                                            <video className="w-full h-full object-cover" controls>
+                                                <source src={proj.videoUrl} />
                                             </video>
-                                        ) : imgSrc ? (
-                                            <img
-                                                src={imgSrc}
-                                                alt={imgAlt}
-                                                className="w-full object-cover"
-                                            />
-                                        ) : null}
-                                    </motion.li>
-                                );
-                            })}
+                                        ) : (
+                                            <ProjectSlideshow slides={projectSlides(proj, 800)} />
+                                        )}
+                                    </div>
+                                    <h3 className="font-montserrat text-sm md:text-base font-light">
+                                        {proj.title}
+                                    </h3>
+                                </motion.li>
+                            ))}
                         </motion.ul>
                     </section>
                 )}
