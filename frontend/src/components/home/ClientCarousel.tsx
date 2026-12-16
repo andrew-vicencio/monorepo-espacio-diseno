@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 
@@ -59,11 +58,8 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
                         className="pointer-events-none absolute inset-y-0 right-0 w-16 z-10"
                         style={{ background: "linear-gradient(to left, white, transparent)" }}
                     />
-                    <motion.div
-                        className="flex items-center"
-                        animate={{ x: ["0%", "-50%"] }}
-                        transition={{ duration: 30, ease: "linear", repeat: Infinity }}
-                    >
+                    {/* Two copies of the logos; the loop scrolls by one copy (-50%) */}
+                    <div className="flex w-max items-center animate-marquee md:[animation-duration:60s] motion-reduce:animate-none">
                         {[0, 1].map((copy) =>
                             items.map(({ img, name }, j) => (
                                 <div
@@ -81,7 +77,7 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
                                 </div>
                             )),
                         )}
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

@@ -61,6 +61,15 @@ module.exports = {
                 md: "calc(var(--radius) - 2px)",
                 sm: "calc(var(--radius) - 4px)",
             },
+            keyframes: {
+                marquee: {
+                    from: { transform: "translateX(0)" },
+                    to: { transform: "translateX(-50%)" },
+                },
+            },
+            animation: {
+                marquee: "marquee 40s linear infinite",
+            },
         },
     },
     plugins: [require("@tailwindcss/typography"), require("tailwindcss-animate")],
