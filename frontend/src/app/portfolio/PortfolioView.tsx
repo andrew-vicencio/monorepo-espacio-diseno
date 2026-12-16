@@ -128,85 +128,82 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                 {/* Featured projects */}
                 {featured.length > 0 && (
                     <section
-                        className="flex flex-col gap-16 py-16 px-6 md:px-12 xl:px-24 2xl:px-36 md:py-20"
+                        className="flex flex-col gap-10 pt-12 pb-16 md:pt-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
                         aria-label="Featured projects"
                     >
-                        <div>
-                            <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-3">
-                                Case Studies
-                            </p>
-                            <h2 className="font-montserrat font-light text-3xl md:text-4xl">
-                                Featured Projects
-                            </h2>
-                        </div>
-                        {featured.map((project, i) => {
-                            const mediaSrc = project.videoUrl ?? null;
-                            const imgSrc = project.coverImage
-                                ? urlFor(project.coverImage)
-                                      .width(960)
-                                      .format("webp")
-                                      .quality(80)
-                                      .url()
-                                : (project.coverSrc ?? null);
-                            const imgAlt = project.coverImage?.alt ?? project.title;
-                            const paragraphs = bodyParagraphs(project.body);
+                        <h2 className="font-montserrat font-light text-3xl md:text-4xl">
+                            Featured Projects
+                        </h2>
+                        <div className="flex flex-col gap-16">
+                            {featured.map((project, i) => {
+                                const mediaSrc = project.videoUrl ?? null;
+                                const imgSrc = project.coverImage
+                                    ? urlFor(project.coverImage)
+                                          .width(960)
+                                          .format("webp")
+                                          .quality(80)
+                                          .url()
+                                    : (project.coverSrc ?? null);
+                                const imgAlt = project.coverImage?.alt ?? project.title;
+                                const paragraphs = bodyParagraphs(project.body);
 
-                            return (
-                                <motion.div
-                                    key={project._id}
-                                    className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
-                                    variants={FadeIn}
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true }}
-                                >
+                                return (
                                     <motion.div
-                                        className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
-                                        variants={i % 2 ? SlideLeft : SlideRight}
+                                        key={project._id}
+                                        className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
+                                        variants={FadeIn}
+                                        initial="hidden"
+                                        whileInView="visible"
+                                        viewport={{ once: true }}
                                     >
-                                        {mediaSrc ? (
-                                            <video
-                                                loop
-                                                autoPlay
-                                                muted
-                                                playsInline
-                                                className="w-full h-full object-cover"
-                                            >
-                                                <source src={mediaSrc} />
-                                            </video>
-                                        ) : imgSrc ? (
-                                            <img
-                                                src={imgSrc}
-                                                alt={imgAlt}
-                                                className="w-full h-full object-cover"
-                                            />
-                                        ) : null}
-                                    </motion.div>
-                                    <motion.div className="flex-1 flex flex-col gap-6">
-                                        <div>
-                                            {project.client && (
-                                                <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
-                                                    {project.client}
-                                                </p>
-                                            )}
-                                            <motion.h3
-                                                className="font-montserrat text-lg md:text-xl font-light"
-                                                variants={SlideDown}
-                                            >
-                                                {project.title}
-                                            </motion.h3>
-                                        </div>
-                                        {paragraphs.length > 0 && (
-                                            <div className="font-source-sans text-dark-grey leading-7 tracking-wide flex flex-col gap-4">
-                                                {paragraphs.map((text, j) => (
-                                                    <p key={j}>{text}</p>
-                                                ))}
+                                        <motion.div
+                                            className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
+                                            variants={i % 2 ? SlideLeft : SlideRight}
+                                        >
+                                            {mediaSrc ? (
+                                                <video
+                                                    loop
+                                                    autoPlay
+                                                    muted
+                                                    playsInline
+                                                    className="w-full h-full object-cover"
+                                                >
+                                                    <source src={mediaSrc} />
+                                                </video>
+                                            ) : imgSrc ? (
+                                                <img
+                                                    src={imgSrc}
+                                                    alt={imgAlt}
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            ) : null}
+                                        </motion.div>
+                                        <motion.div className="flex-1 flex flex-col gap-6">
+                                            <div>
+                                                {project.client && (
+                                                    <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
+                                                        {project.client}
+                                                    </p>
+                                                )}
+                                                <motion.h3
+                                                    className="font-montserrat text-lg md:text-xl font-light"
+                                                    variants={SlideDown}
+                                                >
+                                                    {project.title}
+                                                </motion.h3>
                                             </div>
-                                        )}
+                                            {paragraphs.length > 0 && (
+                                                <div className="font-source-sans text-dark-grey leading-7 tracking-wide flex flex-col gap-4">
+                                                    {paragraphs.map((text, j) => (
+                                                        <p key={j}>{text}</p>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </motion.div>
                                     </motion.div>
-                                </motion.div>
-                            );
-                        })}
+                                );
+                            })}
+                        </div>
                     </section>
                 )}
 
