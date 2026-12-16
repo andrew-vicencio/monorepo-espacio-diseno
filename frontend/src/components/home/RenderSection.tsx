@@ -28,55 +28,24 @@ const renderImages: string[] = [
     "/3d-render/26.png",
 ];
 
-// Delay by vertical position so the masonry reveals in rows, not column by column.
-const ROW_DELAY = 0.12; // seconds
-
+// Each image triggers itself, so rows reveal as they scroll into view.
 const itemVariant = {
     hidden: { opacity: 0, y: 24 },
-    visible: (delay: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: { delay, duration: 0.5, ease: "easeOut" as const },
-    }),
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 
 const RenderSection = () => {
-    const containerRef = React.useRef<HTMLDivElement>(null);
-
-    const [delays, setDelays] = React.useState<number[]>([]);
-    const [revealed, setRevealed] = React.useState(false);
-
-    // Measure on entering view, once the images are laid out.
-    const reveal = () => {
-        const container = containerRef.current;
-        if (!container || revealed) return;
-
-        const items = Array.from(container.children) as HTMLElement[];
-        const tops = items.map((el) => el.getBoundingClientRect().top);
-
-        const firstTop = Math.min(...tops);
-        const rowHeight = items[0]?.offsetWidth || 1;
-
-        setDelays(tops.map((top) => ((top - firstTop) / rowHeight) * ROW_DELAY));
-        setRevealed(true);
-    };
-
     return (
         <div className="flex justify-center items-center overflow-hidden max-h-screen">
-            <motion.div
-                ref={containerRef}
-                className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 2xl:columns-6 [mask-image:linear-gradient(rgba(0,0,0,0)_0%,#000_50%,rgba(0,0,0,0)_100%)] xl:[mask-image:linear-gradient(#000_0%,rgba(0,0,0,0)_100%)]"
-                onViewportEnter={reveal}
-                viewport={{ once: true, margin: "0px 0px -20% 0px" }}
-            >
+            <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 2xl:columns-6 [mask-image:linear-gradient(rgba(0,0,0,0)_0%,#000_50%,rgba(0,0,0,0)_100%)] xl:[mask-image:linear-gradient(#000_0%,rgba(0,0,0,0)_100%)]">
                 {renderImages.map((src, i) => (
                     <motion.div
                         key={i}
                         className="mb-4 bg-espacio-red"
                         variants={itemVariant}
-                        custom={delays[i] ?? 0}
                         initial="hidden"
-                        animate={revealed ? "visible" : "hidden"}
+                        whileInView="visible"
+                        viewport={{ once: true, margin: "0px 0px -5% 0px" }}
                     >
                         <img
                             src={src}
@@ -85,7 +54,7 @@ const RenderSection = () => {
                         />
                     </motion.div>
                 ))}
-            </motion.div>
+            </div>
         </div>
     );
 };
