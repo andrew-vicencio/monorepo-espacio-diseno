@@ -46,23 +46,23 @@ const Footer = () => {
     return (
         <footer className="bg-black text-slate-300">
             {/* Main footer grid */}
-            <div className="px-6 py-14 md:px-12 xl:px-24 2xl:px-36 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12">
+            <div className="px-6 py-10 md:px-12 xl:px-24 2xl:px-36 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10">
                 {/* Logo + tagline */}
-                <div className="flex flex-col gap-6 xl:col-span-1">
-                    <Link href="/" aria-label="Espacio Diseño home">
+                <div className="flex flex-col gap-4 xl:col-span-1">
+                    <Link href="/" aria-label="Espacio Diseño home" className="self-center">
                         <img
                             src="/logo.png"
                             alt="Espacio Diseño"
-                            className="h-12 w-auto object-contain brightness-0 invert"
+                            className="h-10 w-auto object-contain"
                         />
                     </Link>
-                    <p className="font-source-sans text-slate-400 text-sm leading-relaxed font-light">
+                    <p className="font-source-sans text-slate-400 text-sm leading-relaxed font-light text-center">
                         A proudly homegrown Filipino interior design and fit-out contractor,
                         specializing in corporate offices and commercial environments across the
                         Philippines.
                     </p>
                     {/* Social icons */}
-                    <div className="flex gap-5 mt-2">
+                    <div className="flex gap-5 justify-center">
                         {socialLinks.map(({ icon, label, href }) => (
                             <a
                                 key={label}
@@ -83,7 +83,7 @@ const Footer = () => {
                     <h3 className="font-montserrat text-white text-sm font-semibold uppercase tracking-widest">
                         Navigation
                     </h3>
-                    <ul className="flex flex-col gap-3">
+                    <ul className="grid grid-cols-2 gap-x-8 gap-y-2">
                         {navLinks.map(({ label, href }) => (
                             <li key={label}>
                                 <Link
@@ -102,7 +102,7 @@ const Footer = () => {
                     <h3 className="font-montserrat text-white text-sm font-semibold uppercase tracking-widest">
                         Contact
                     </h3>
-                    <address className="not-italic flex flex-col gap-4">
+                    <address className="not-italic flex flex-col gap-3">
                         <p className="font-source-sans text-slate-400 text-sm font-light leading-relaxed">
                             22nd Floor, Mega Tower,
                             <br />
@@ -130,7 +130,7 @@ const Footer = () => {
                     <h3 className="font-montserrat text-white text-sm font-semibold uppercase tracking-widest">
                         Find Us
                     </h3>
-                    <div className="w-full h-44 rounded-lg overflow-hidden bg-slate-800">
+                    <div className="w-full h-36 rounded-lg overflow-hidden bg-slate-800">
                         <iframe
                             className="border-0 h-full w-full"
                             src="https://www.google.com/maps/embed/v1/place?q=22nd+Floor,+Mega+Tower,+Edsa,+corner+Julia+Vargas,+Mandaluyong+City&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
