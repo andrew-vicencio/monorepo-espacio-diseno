@@ -35,7 +35,7 @@ const PortfolioView = ({ projects }: { projects: SanityProject[] }) => {
                 {/* Hero banner */}
                 <div className="flex flex-col md:flex-row min-h-[50vh]">
                     <div className="lg:max-w-[55vw] bg-espacio-red flex-shrink-0">
-                        <div className="flex flex-col p-8 md:p-12 md:pl-24 lg:pl-36 gap-8 text-white h-full justify-center">
+                        <div className="flex flex-col px-6 py-8 md:p-12 xl:pl-24 2xl:pl-36 gap-8 text-white h-full justify-center">
                             <div>
                                 <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
                                     Our Work
@@ -76,7 +76,7 @@ const PortfolioView = ({ projects }: { projects: SanityProject[] }) => {
                 {/* Featured projects */}
                 {featured.length > 0 && (
                     <section
-                        className="flex flex-col gap-20 py-20 px-6 md:px-24 lg:px-36 md:py-28"
+                        className="flex flex-col gap-20 py-20 px-6 md:px-12 xl:px-24 2xl:px-36 md:py-28"
                         aria-label="Featured projects"
                     >
                         <div>
@@ -152,7 +152,10 @@ const PortfolioView = ({ projects }: { projects: SanityProject[] }) => {
 
                 {/* Project gallery */}
                 {rest.length > 0 && (
-                    <section className="pb-20 px-6 md:px-24 lg:px-36" aria-label="Project gallery">
+                    <section
+                        className="pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
+                        aria-label="Project gallery"
+                    >
                         <div className="mb-10">
                             <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-3">
                                 Project Gallery
