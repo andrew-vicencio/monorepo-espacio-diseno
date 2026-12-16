@@ -5,33 +5,13 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import LongRoundedCard, { ServiceType } from "@/components/General/cards/LongRoundedCard";
 import { SlideUp, slideTransition } from "@/components/animations/animations";
+import { useColumnCount } from "@/utils/useColumnCount";
 
 const revealViewport = { once: true, margin: "0px 0px -25% 0px" };
 
-// Matches the grid's md:grid-cols-2 lg:grid-cols-4.
-const useGridColumns = () => {
-    const [columns, setColumns] = React.useState(1);
-
-    React.useEffect(() => {
-        const md = window.matchMedia("(min-width: 768px)");
-        const lg = window.matchMedia("(min-width: 1024px)");
-        const update = () => setColumns(lg.matches ? 4 : md.matches ? 2 : 1);
-
-        update();
-        md.addEventListener("change", update);
-        lg.addEventListener("change", update);
-
-        return () => {
-            md.removeEventListener("change", update);
-            lg.removeEventListener("change", update);
-        };
-    }, []);
-
-    return columns;
-};
-
 const ServicesCarousel = () => {
-    const columns = useGridColumns();
+    // Matches the grid's md:grid-cols-2 lg:grid-cols-4.
+    const columns = useColumnCount({ base: 1, md: 2, lg: 4 });
 
     const ServicesArr: ServiceType[] = [
         {
