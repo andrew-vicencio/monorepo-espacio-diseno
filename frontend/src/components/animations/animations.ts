@@ -1,4 +1,4 @@
-import { easeIn, Variants } from "framer-motion";
+import { easeIn, easeOut, Variants } from "framer-motion";
 
 export const StaggeredFadeIn: Variants = {
     hidden: {
@@ -28,29 +28,35 @@ export const FadeIn: Variants = {
     visible: {
         opacity: 1,
         transition: {
-            when: "beforeChildren",
-            duration: 0.3,
-            ease: easeIn,
+            duration: 0.8,
+            ease: easeOut,
         },
     },
 };
 
+// Snappy movement with a slower, gentler fade.
+export const slideTransition = {
+    duration: 0.35,
+    ease: easeOut,
+    opacity: { duration: 0.8, ease: easeOut },
+};
+
 export const SlideUp: Variants = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: easeIn } },
+    visible: { opacity: 1, y: 0, transition: slideTransition },
 };
 
 export const SlideDown: Variants = {
     hidden: { opacity: 0, y: -40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: easeIn } },
+    visible: { opacity: 1, y: 0, transition: slideTransition },
 };
 
 export const SlideRight: Variants = {
     hidden: { opacity: 0, x: -40 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.35, ease: easeIn } },
+    visible: { opacity: 1, x: 0, transition: slideTransition },
 };
 
 export const SlideLeft: Variants = {
     hidden: { opacity: 0, x: 40 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.35, ease: easeIn } },
+    visible: { opacity: 1, x: 0, transition: slideTransition },
 };

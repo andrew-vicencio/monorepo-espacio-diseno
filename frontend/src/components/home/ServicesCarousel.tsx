@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import LongRoundedCard, { ServiceType } from "@/components/General/cards/LongRoundedCard";
-import { SlideUp } from "@/components/animations/animations";
+import { SlideUp, slideTransition } from "@/components/animations/animations";
 
 const revealViewport = { once: true, margin: "0px 0px -20% 0px" };
 
@@ -87,7 +87,7 @@ const ServicesCarousel = () => {
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={revealViewport}
-                        transition={{ duration: 0.35, ease: "easeIn", delay: (i % columns) * 0.1 }}
+                        transition={{ ...slideTransition, delay: (i % columns) * 0.1 }}
                     >
                         <LongRoundedCard title={title} subtitle={subtitle} url={url} />
                     </motion.div>
