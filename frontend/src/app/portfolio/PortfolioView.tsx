@@ -154,14 +154,14 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                             return (
                                 <motion.div
                                     key={project._id}
-                                    className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16"
+                                    className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
                                     variants={FadeIn}
                                     initial="hidden"
                                     whileInView="visible"
                                     viewport={{ once: true }}
                                 >
                                     <motion.div
-                                        className={`w-full lg:w-auto lg:max-w-[480px] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
+                                        className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
                                         variants={i % 2 ? SlideLeft : SlideRight}
                                     >
                                         {mediaSrc ? (
@@ -170,7 +170,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                                 autoPlay
                                                 muted
                                                 playsInline
-                                                className="w-full object-cover"
+                                                className="w-full h-full object-cover"
                                             >
                                                 <source src={mediaSrc} />
                                             </video>
@@ -178,7 +178,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                             <img
                                                 src={imgSrc}
                                                 alt={imgAlt}
-                                                className="w-full object-cover"
+                                                className="w-full h-full object-cover"
                                             />
                                         ) : null}
                                     </motion.div>
@@ -190,7 +190,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                                 </p>
                                             )}
                                             <motion.h3
-                                                className="font-montserrat text-xl md:text-2xl font-light"
+                                                className="font-montserrat text-lg md:text-xl font-light"
                                                 variants={SlideDown}
                                             >
                                                 {project.title}
