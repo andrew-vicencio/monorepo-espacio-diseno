@@ -9,12 +9,7 @@ const HeroComponent = () => {
     const vid = "https://pub-61f3ed2bee1d4cb4a3d805820ec2d524.r2.dev/hero.webm";
 
     return (
-        <motion.div
-            className="relative [container-type:inline-size] [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-        >
+        <div className="relative [container-type:inline-size] [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]">
             <div
                 className="relative w-full overflow-hidden"
                 style={{ height: "calc(clamp(60vh, 56.25cqw, 88vh) + var(--nav-h))" }}
@@ -37,7 +32,7 @@ const HeroComponent = () => {
                     className="absolute inset-0 flex flex-col justify-end pb-12 px-8 md:px-16 lg:px-36 lg:pb-20"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+                    transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
                 >
                     <div className="max-w-2xl">
                         <p className="font-source-sans text-espacio-green uppercase tracking-[0.25em] text-sm md:text-base font-semibold mb-3">
@@ -75,7 +70,7 @@ const HeroComponent = () => {
                     </div>
                 </motion.div>
             </div>
-        </motion.div>
+        </div>
     );
 };
 
