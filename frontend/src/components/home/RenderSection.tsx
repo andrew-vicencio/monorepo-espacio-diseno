@@ -28,27 +28,47 @@ const renderImages: string[] = [
   '/3d-render/26.png',
 ];
 
-// Each item takes 0.16s. staggerChildren = 0.08s (half) so the next item starts
-// when the current one is halfway through — creating visible overlap.
-const containerVariant = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.05, when: "beforeChildren" } },
-};
+// The collage reveals as one piece: every image starts together, delayed only by
+// how far down the masonry it sits, so it washes in roughly row by row.
+// (DOM order runs down each CSS column, so a plain staggerChildren would reveal
+// column by column instead.)
+const ROW_DELAY = 0.12; // seconds between "rows" (one column-width of height)
 
 const itemVariant = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.16, ease: "easeIn" as const } },
+  hidden: { opacity: 0, y: 24 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay, duration: 0.5, ease: "easeOut" as const },
+  }),
 };
 
 const RenderSection = () => {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [delays, setDelays] = React.useState<number[]>([]);
+  const [revealed, setRevealed] = React.useState(false);
+
+  // Measure positions at the moment the collage enters view (images are laid out
+  // by then; every item carries the same hidden y-offset, so it cancels out),
+  // then start the reveal.
+  const reveal = () => {
+    const container = containerRef.current;
+    if (!container || revealed) return;
+    const items = Array.from(container.children) as HTMLElement[];
+    const tops = items.map((el) => el.getBoundingClientRect().top);
+    const firstTop = Math.min(...tops);
+    const rowHeight = items[0]?.offsetWidth || 1;
+    setDelays(tops.map((top) => ((top - firstTop) / rowHeight) * ROW_DELAY));
+    setRevealed(true);
+  };
+
   return (
     <div className="flex justify-center items-center overflow-hidden max-h-screen">
       <motion.div
+        ref={containerRef}
         className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 2xl:columns-6 [mask-image:linear-gradient(rgba(0,0,0,0)_0%,#000_50%,rgba(0,0,0,0)_100%)] xl:[mask-image:linear-gradient(#000_0%,rgba(0,0,0,0)_100%)]"
-        variants={containerVariant}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
+        onViewportEnter={reveal}
+        viewport={{ once: true, amount: 0.2 }}
       >
         {
           renderImages.map((src, i) => (
@@ -56,6 +76,9 @@ const RenderSection = () => {
               key={i}
               className="mb-4 bg-espacio-red"
               variants={itemVariant}
+              custom={delays[i] ?? 0}
+              initial="hidden"
+              animate={revealed ? "visible" : "hidden"}
             >
               <img src={src} alt={`Espacio Diseño 3D interior design render ${i + 1}`} className="opacity-95" />
             </motion.div>
