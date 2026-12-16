@@ -13,6 +13,7 @@ import {
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 import ProjectSlideshow, { type Slide } from "@/components/portfolio/ProjectSlideshow";
+import ProjectDescription from "@/components/portfolio/ProjectDescription";
 
 type BodyBlock = {
     _type: string;
@@ -237,11 +238,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                             </motion.h3>
                                         </div>
                                         {paragraphs.length > 0 && (
-                                            <div className="font-source-sans text-dark-grey leading-7 tracking-wide flex flex-col gap-4">
-                                                {paragraphs.map((text, j) => (
-                                                    <p key={j}>{text}</p>
-                                                ))}
-                                            </div>
+                                            <ProjectDescription paragraphs={paragraphs} />
                                         )}
                                     </motion.div>
                                 </motion.div>
