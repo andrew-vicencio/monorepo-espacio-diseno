@@ -14,6 +14,23 @@ import {
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 
+type BodyBlock = {
+    _type: string;
+    _key: string;
+    style?: string;
+    children?: Array<{ text?: string }>;
+};
+
+// Plain-text paragraphs from the body; headings and images are skipped.
+const bodyParagraphs = (body?: BodyBlock[]) =>
+    (body ?? [])
+        .filter((block) => block._type === "block" && (block.style ?? "normal") === "normal")
+        .map((block) => block.children?.map((child) => child.text ?? "").join("") ?? "")
+        .filter(Boolean);
+
+const textBlocks = (...paragraphs: string[]): BodyBlock[] =>
+    paragraphs.map((text, i) => ({ _type: "block", _key: `p${i}`, children: [{ text }] }));
+
 export type SanityProject = {
     _id: string;
     title: string;
@@ -24,7 +41,7 @@ export type SanityProject = {
     coverSrc?: string;
     images?: Array<SanityImageSource & { alt?: string }>;
     videoUrl?: string;
-    body?: unknown;
+    body?: BodyBlock[];
 };
 
 // Development-only stand-ins until real projects are in Sanity.
@@ -35,6 +52,10 @@ const placeholderProjects: SanityProject[] = [
         client: "Real Estate",
         featured: true,
         coverSrc: "/images/lounge.jpg",
+        body: textBlocks(
+            "A double-height lobby reworked into a bright, welcoming arrival space. Floor-to-ceiling glazing brings the garden indoors, while layered seating zones give visitors and staff places to wait, meet and unwind.",
+            "We handled the design, furniture selection and fit-out, phasing the works so the building stayed open throughout.",
+        ),
     },
     {
         _id: "placeholder-2",
@@ -42,6 +63,10 @@ const placeholderProjects: SanityProject[] = [
         client: "Shared Services",
         featured: true,
         coverSrc: "/images/home/break-2.jpg",
+        body: textBlocks(
+            "A full-floor fit-out for a growing operations team, built around long benching runs that make the most of the natural light.",
+            "Feature ceiling bands and planter dividers break up the floor plate, giving each team a sense of place without closing anything off. Ergonomic seating and pedestal storage were specified and supplied in-house.",
+        ),
     },
     {
         _id: "placeholder-3",
@@ -135,6 +160,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                       .url()
                                 : (project.coverSrc ?? null);
                             const imgAlt = project.coverImage?.alt ?? project.title;
+                            const paragraphs = bodyParagraphs(project.body);
 
                             return (
                                 <motion.div
@@ -181,6 +207,13 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                                 {project.title}
                                             </motion.h3>
                                         </div>
+                                        {paragraphs.length > 0 && (
+                                            <div className="font-source-sans text-dark-grey leading-7 tracking-wide flex flex-col gap-4">
+                                                {paragraphs.map((text, j) => (
+                                                    <p key={j}>{text}</p>
+                                                ))}
+                                            </div>
+                                        )}
                                     </motion.div>
                                 </motion.div>
                             );
