@@ -2,13 +2,37 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import LongRoundedCard, { ServiceType } from "@/components/General/cards/LongRoundedCard";
 import { SlideUp } from "@/components/animations/animations";
 
-const stagger: Variants = { visible: { transition: { staggerChildren: 0.1 } } };
+const revealViewport = { once: true, margin: "0px 0px -20% 0px" };
+
+// Matches the grid's md:grid-cols-2 lg:grid-cols-4.
+const useGridColumns = () => {
+    const [columns, setColumns] = React.useState(1);
+
+    React.useEffect(() => {
+        const md = window.matchMedia("(min-width: 768px)");
+        const lg = window.matchMedia("(min-width: 1024px)");
+        const update = () => setColumns(lg.matches ? 4 : md.matches ? 2 : 1);
+
+        update();
+        md.addEventListener("change", update);
+        lg.addEventListener("change", update);
+
+        return () => {
+            md.removeEventListener("change", update);
+            lg.removeEventListener("change", update);
+        };
+    }, []);
+
+    return columns;
+};
 
 const ServicesCarousel = () => {
+    const columns = useGridColumns();
+
     const ServicesArr: ServiceType[] = [
         {
             title: "Design & Planning",
@@ -34,8 +58,7 @@ const ServicesCarousel = () => {
             aria-label="Our Services"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "0px 0px -20% 0px" }}
-            variants={stagger}
+            viewport={revealViewport}
         >
             <motion.div
                 variants={SlideUp}
@@ -56,16 +79,20 @@ const ServicesCarousel = () => {
                     View All Services →
                 </Link>
             </motion.div>
-            <motion.div
-                variants={stagger}
-                className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8"
-            >
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                 {ServicesArr.map(({ title, subtitle, url }, i) => (
-                    <motion.div key={i} variants={SlideUp}>
+                    // Own trigger per card; cards in the same row stagger left to right.
+                    <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={revealViewport}
+                        transition={{ duration: 0.35, ease: "easeIn", delay: (i % columns) * 0.1 }}
+                    >
                         <LongRoundedCard title={title} subtitle={subtitle} url={url} />
                     </motion.div>
                 ))}
-            </motion.div>
+            </div>
         </motion.section>
     );
 };
