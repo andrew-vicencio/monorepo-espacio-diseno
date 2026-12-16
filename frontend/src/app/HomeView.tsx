@@ -75,7 +75,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                     initial="hidden"
                     whileInView="visible"
                     variants={FadeIn}
-                    viewport={{ once: true, margin: "0px 0px -20% 0px" }}
+                    viewport={{ once: true, margin: "0px 0px -35% 0px" }}
                 >
                     <motion.div className="flex flex-col justify-center gap-8 px-6 md:px-12 lg:px-0 lg:w-1/2 lg:gap-12">
                         <motion.div variants={SlideDown}>
@@ -138,7 +138,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                     aria-label="Our commitment"
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px -35% 0px" }}
                     variants={FadeIn}
                 >
                     <motion.div

@@ -70,7 +70,7 @@ const ProductGrid = ({ categories }: ProductGridProps) => {
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         whileHover={{ y: -4, transition: { duration: 0.15 } }}
                         transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.05 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
                     >
                         <Link
                             href={item.url}
