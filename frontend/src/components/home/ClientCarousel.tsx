@@ -30,7 +30,7 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
     const items =
         clients && clients.length > 0
             ? clients.map((c) => ({
-                  img: c.logo ? urlFor(c.logo).height(64).format("webp").url() : "",
+                  img: c.logo ? urlFor(c.logo).height(80).format("webp").url() : "",
                   name: c.name,
               }))
             : staticClients;
@@ -62,16 +62,13 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
                     <div className="flex w-max items-center animate-marquee md:[animation-duration:60s] motion-reduce:animate-none">
                         {[0, 1].map((copy) =>
                             items.map(({ img, name }, j) => (
-                                <div
-                                    key={`${copy}-${j}`}
-                                    className="flex-shrink-0 w-36 h-16 flex items-center justify-center px-4"
-                                >
+                                <div key={`${copy}-${j}`} className="flex-shrink-0 px-6 md:px-8">
                                     {img && (
                                         <img
                                             src={img}
                                             alt={name}
                                             loading="lazy"
-                                            className="max-w-full max-h-full object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+                                            className="h-8 md:h-10 w-auto grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
                                         />
                                     )}
                                 </div>
