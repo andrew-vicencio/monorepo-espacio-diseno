@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
+import { useColumnCount } from "@/utils/useColumnCount";
 
 type SanityProductCategory = {
     _id: string;
@@ -26,6 +27,9 @@ interface ProductGridProps {
 }
 
 const ProductGrid = ({ categories }: ProductGridProps) => {
+    // Matches the tile widths below: 2, then 3 from sm, then 5 from lg.
+    const columns = useColumnCount({ base: 2, sm: 3, lg: 5 });
+
     const items =
         categories && categories.length > 0
             ? categories.map((c) => ({
@@ -62,15 +66,17 @@ const ProductGrid = ({ categories }: ProductGridProps) => {
                     Browse All Products →
                 </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+            {/* Flex-wrap instead of grid so a short last row is centered */}
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6">
                 {items.map((item, i) => (
                     <motion.div
                         key={i}
+                        className="w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_2rem)/3)] md:w-[calc((100%_-_3rem)/3)] lg:w-[calc((100%_-_6rem)/5)]"
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         whileHover={{ y: -4, transition: { duration: 0.15 } }}
-                        transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.05 }}
-                        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
+                        transition={{ duration: 0.5, ease: "easeOut", delay: (i % columns) * 0.05 }}
+                        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                     >
                         <Link
                             href={item.url}
