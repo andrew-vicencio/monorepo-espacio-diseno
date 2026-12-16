@@ -29,7 +29,6 @@ export const FadeIn: Variants = {
         opacity: 1,
         transition: {
             when: "beforeChildren",
-            delayChildren: 0.4,
             duration: 0.3,
             ease: easeIn,
         },
