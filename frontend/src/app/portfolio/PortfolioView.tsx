@@ -4,11 +4,11 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import {
     FadeIn,
-    SlideDown,
+    revealViewport,
     SlideLeft,
     SlideRight,
     SlideUp,
-    StaggeredFadeIn,
+    Stagger,
 } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
@@ -141,18 +141,34 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
 
     return (
         <main>
-            <section className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36">
-                <img
+            <motion.section
+                className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36"
+                initial="hidden"
+                animate="visible"
+                variants={{
+                    visible: { transition: { delayChildren: 0.2, staggerChildren: 0.15 } },
+                }}
+            >
+                <motion.img
                     src="/images/projects/intro.webp"
                     alt=""
                     className="absolute inset-0 -z-10 w-full h-full object-cover object-bottom"
+                    initial={{ scale: 1.1 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 1.6, ease: "easeOut" }}
                 />
                 <div className="absolute inset-0 -z-10 bg-black/60" />
 
-                <h1 className="font-source-sans text-white uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal">
+                <motion.h1
+                    variants={SlideUp}
+                    className="font-source-sans text-white uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal"
+                >
                     Our Portfolio
-                </h1>
-                <div className="font-source-sans text-white/85 text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl">
+                </motion.h1>
+                <motion.div
+                    variants={SlideUp}
+                    className="font-source-sans text-white/85 text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl"
+                >
                     <p>
                         At Espacio Diseño, we take great pride in our impressive track record, with
                         a remarkable{" "}
@@ -167,8 +183,8 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                         This enduring trust has established us as a reliable partner for our clients
                         during every milestone, whether it be expansion, relocation, or renovation.
                     </p>
-                </div>
-            </section>
+                </motion.div>
+            </motion.section>
 
             {/* Featured projects */}
             {featured.length > 0 && (
@@ -176,9 +192,15 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                     className="flex flex-col gap-10 pt-12 pb-16 md:pt-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
                     aria-label="Featured projects"
                 >
-                    <h2 className="font-montserrat font-light text-3xl md:text-4xl">
+                    <motion.h2
+                        className="font-montserrat font-light text-3xl md:text-4xl"
+                        variants={SlideUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={revealViewport}
+                    >
                         Featured Projects
-                    </h2>
+                    </motion.h2>
                     <div className="flex flex-col gap-16">
                         {featured.map((project, i) => {
                             const mediaSrc = project.videoUrl ?? null;
@@ -196,10 +218,10 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                 <motion.div
                                     key={project._id}
                                     className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
-                                    variants={FadeIn}
+                                    variants={Stagger}
                                     initial="hidden"
                                     whileInView="visible"
-                                    viewport={{ once: true }}
+                                    viewport={revealViewport}
                                 >
                                     <motion.div
                                         className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
@@ -223,19 +245,19 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                             />
                                         ) : null}
                                     </motion.div>
-                                    <motion.div className="flex-1 flex flex-col gap-6">
+                                    <motion.div
+                                        className="flex-1 flex flex-col gap-6"
+                                        variants={i % 2 ? SlideRight : SlideLeft}
+                                    >
                                         <div>
                                             {project.client && (
                                                 <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
                                                     {project.client}
                                                 </p>
                                             )}
-                                            <motion.h3
-                                                className="font-montserrat text-lg md:text-xl font-light"
-                                                variants={SlideDown}
-                                            >
+                                            <h3 className="font-montserrat text-lg md:text-xl font-light">
                                                 {project.title}
-                                            </motion.h3>
+                                            </h3>
                                         </div>
                                         {paragraphs.length > 0 && (
                                             <ProjectDescription paragraphs={paragraphs} />
@@ -254,21 +276,25 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                     className="flex flex-col gap-10 pb-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
                     aria-label="Project gallery"
                 >
-                    <h2 className="font-montserrat font-light text-3xl md:text-4xl">
-                        Project Gallery
-                    </h2>
-                    <motion.ul
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-                        variants={StaggeredFadeIn}
+                    <motion.h2
+                        className="font-montserrat font-light text-3xl md:text-4xl"
+                        variants={SlideUp}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={{ once: true }}
+                        viewport={revealViewport}
                     >
+                        Project Gallery
+                    </motion.h2>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {rest.map((proj) => (
+                            // Own trigger per card, so each row fades in together.
                             <motion.li
                                 key={proj._id}
                                 className="flex flex-col gap-3"
-                                variants={SlideUp}
+                                variants={FadeIn}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={revealViewport}
                             >
                                 <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md">
                                     {proj.videoUrl ? (
@@ -284,7 +310,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                 </h3>
                             </motion.li>
                         ))}
-                    </motion.ul>
+                    </ul>
                 </section>
             )}
 
