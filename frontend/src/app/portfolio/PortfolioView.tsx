@@ -69,6 +69,20 @@ const placeholderProjects: SanityProject[] = [
         ),
     },
     {
+        _id: "placeholder-long",
+        title: "Regional Office Workstation Rollout",
+        client: "Financial Services",
+        featured: true,
+        coverSrc: "/images/services/Service Page/service 3.jpg",
+        body: textBlocks(
+            "A multi-site workstation programme for a financial services firm consolidating its regional offices. The brief called for a single, consistent desking standard that could flex across very different floor plates, from compact provincial branches to a large central operations hub.",
+            "We began with a series of workshops with department heads to understand how each team actually works: how often they collaborate, how much storage they need at the desk, and which roles spend most of the day on calls. Those findings shaped a small family of workstation types rather than a one-size-fits-all layout.",
+            "The final specification pairs L-shaped desks with mid-height screens in the client's colours, mobile pedestals for personal storage, and shared lockers at the end of each run. Frosted upper panels keep sightlines open across the floor while still giving each seat a degree of privacy.",
+            "Installation was phased branch by branch over six months, with most of the work carried out over weekends so that teams could leave on Friday and return on Monday to a finished space. Our facilities team handled the decommissioning and removal of the old furniture at each site.",
+            "Since completion the client has adopted the same standard for two further offices, and we continue to supply additional workstations as their teams grow.",
+        ),
+    },
+    {
         _id: "placeholder-3",
         title: "Elevator Lobby & Reception",
         coverSrc: "/images/home/break-1.jpg",
