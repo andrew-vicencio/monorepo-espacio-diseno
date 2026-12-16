@@ -67,7 +67,7 @@ const RenderSection = () => {
                 ref={containerRef}
                 className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 2xl:columns-6 [mask-image:linear-gradient(rgba(0,0,0,0)_0%,#000_50%,rgba(0,0,0,0)_100%)] xl:[mask-image:linear-gradient(#000_0%,rgba(0,0,0,0)_100%)]"
                 onViewportEnter={reveal}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, margin: "0px 0px -20% 0px" }}
             >
                 {renderImages.map((src, i) => (
                     <motion.div

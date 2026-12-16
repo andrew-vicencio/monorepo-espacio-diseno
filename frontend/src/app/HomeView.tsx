@@ -120,7 +120,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                 <ServicesCarousel />
 
                 {/* 3D Render gallery */}
-                <section className="py-20 bg-white" aria-label="Design renders">
+                <section className="pb-20 bg-white" aria-label="Design renders">
                     <div className="px-6 md:px-12 lg:px-36 mb-10">
                         <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
                             Design Vision
