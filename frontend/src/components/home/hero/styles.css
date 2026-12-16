@@ -24,3 +24,37 @@
         border-radius: 100px;
     }
 }
+
+.hero-scrim {
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(0, 0, 0, 0.3) 50%,
+            rgba(0, 0, 0, 0) 85%
+        ),
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.65) 0%,
+            rgba(0, 0, 0, 0.35) 55%,
+            rgba(0, 0, 0, 0.1) 100%
+        );
+}
+
+@media (min-width: 768px) {
+    .hero-scrim {
+        background:
+            linear-gradient(
+                to top right,
+                rgba(0, 0, 0, 0.45) 0%,
+                rgba(0, 0, 0, 0.2) 40%,
+                rgba(0, 0, 0, 0) 70%
+            ),
+            linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0.65) 0%,
+                rgba(0, 0, 0, 0.35) 55%,
+                rgba(0, 0, 0, 0.1) 100%
+            );
+    }
+}

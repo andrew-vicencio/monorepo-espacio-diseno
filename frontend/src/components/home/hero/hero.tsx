@@ -19,13 +19,7 @@ const HeroComponent = () => {
                 </video>
 
                 {/* Dark gradient overlay for text contrast */}
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(to right, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.1) 100%)",
-                    }}
-                />
+                <div className="hero-scrim absolute inset-0" />
 
                 {/* Hero content */}
                 <motion.div
