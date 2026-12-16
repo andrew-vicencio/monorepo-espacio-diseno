@@ -1,6 +1,12 @@
+"use client";
+
 import * as React from "react";
 import Link from "next/link";
+import { motion, Variants } from "framer-motion";
 import LongRoundedCard, { ServiceType } from "@/components/General/cards/LongRoundedCard";
+import { SlideUp } from "@/components/animations/animations";
+
+const stagger: Variants = { visible: { transition: { staggerChildren: 0.1 } } };
 
 const ServicesCarousel = () => {
     const ServicesArr: ServiceType[] = [
@@ -23,8 +29,18 @@ const ServicesCarousel = () => {
     ];
 
     return (
-        <section className="py-16 md:px-12 xl:px-24 2xl:px-36" aria-label="Our Services">
-            <div className="px-6 md:px-0 mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <motion.section
+            className="py-16 md:px-12 xl:px-24 2xl:px-36"
+            aria-label="Our Services"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "0px 0px -20% 0px" }}
+            variants={stagger}
+        >
+            <motion.div
+                variants={SlideUp}
+                className="px-6 md:px-0 mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+            >
                 <div>
                     <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
                         What We Do
@@ -39,13 +55,18 @@ const ServicesCarousel = () => {
                 >
                     View All Services →
                 </Link>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            </motion.div>
+            <motion.div
+                variants={stagger}
+                className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+            >
                 {ServicesArr.map(({ title, subtitle, url }, i) => (
-                    <LongRoundedCard key={i} title={title} subtitle={subtitle} url={url} />
+                    <motion.div key={i} variants={SlideUp}>
+                        <LongRoundedCard title={title} subtitle={subtitle} url={url} />
+                    </motion.div>
                 ))}
-            </div>
-        </section>
+            </motion.div>
+        </motion.section>
     );
 };
 

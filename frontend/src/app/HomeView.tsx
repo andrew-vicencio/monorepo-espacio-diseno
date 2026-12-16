@@ -117,14 +117,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                 </motion.section>
 
                 {/* Services */}
-                <motion.section
-                    initial={{ opacity: 0, x: 60 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
-                    viewport={{ once: true }}
-                >
-                    <ServicesCarousel />
-                </motion.section>
+                <ServicesCarousel />
 
                 {/* 3D Render gallery */}
                 <section className="py-20 bg-white" aria-label="Design renders">
