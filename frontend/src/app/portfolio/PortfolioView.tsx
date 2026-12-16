@@ -251,17 +251,12 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
             {/* Project gallery */}
             {rest.length > 0 && (
                 <section
-                    className="pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
+                    className="flex flex-col gap-10 pb-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
                     aria-label="Project gallery"
                 >
-                    <div className="mb-10">
-                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-3">
-                            Project Gallery
-                        </p>
-                        <h2 className="font-montserrat font-light text-3xl md:text-4xl">
-                            More Projects
-                        </h2>
-                    </div>
+                    <h2 className="font-montserrat font-light text-3xl md:text-4xl">
+                        Project Gallery
+                    </h2>
                     <motion.ul
                         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
                         variants={StaggeredFadeIn}
