@@ -18,9 +18,11 @@ Use **Node 22** (pinned in `.node-version`, matching Cloudflare's build image). 
 
 ```bash
 # repo root (after installing in root, frontend/ and cms/ separately)
-npm install        # installs only concurrently
+npm install        # installs only concurrently and prettier
 npm run dev        # frontend (localhost:3000) + cms Studio, prefixed output
 npm run dev:frontend / npm run dev:cms   # just one of them
+npm run format         # Prettier: 4 spaces, double quotes, 100 cols (2-space Markdown)
+npm run format:check   # fails if any file isn't formatted
 
 # frontend
 cd frontend
@@ -41,7 +43,7 @@ npx sanity schema deploy     # push schemas to the dataset; rerun after any sche
 node --env-file=.env scripts/upload-to-sanity.mjs
 ```
 
-There is no test suite and no linter configured; `npm run typecheck` is the only automated check.
+There is no test suite and no linter. Prettier (root `.prettierrc.json`, installed at the repo root) handles formatting, and `npm run typecheck` is the only correctness check.
 
 ## Architecture
 
