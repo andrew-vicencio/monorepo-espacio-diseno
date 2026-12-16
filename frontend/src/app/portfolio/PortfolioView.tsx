@@ -143,13 +143,13 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                 {/* Featured projects */}
                 {featured.length > 0 && (
                     <section
-                        className="flex flex-col gap-10 my-12 md:my-16 py-12 md:py-16 px-6 md:px-12 xl:px-24 2xl:px-36 bg-nude shadow-[0_0_32px_-4px_rgba(236,32,39,0.15)]"
+                        className="flex flex-col gap-10 pt-12 pb-16 md:pt-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
                         aria-label="Featured projects"
                     >
                         <h2 className="font-montserrat font-light text-3xl md:text-4xl">
                             Featured Projects
                         </h2>
-                        <div className="flex flex-col gap-12 md:gap-16">
+                        <div className="flex flex-col gap-16">
                             {featured.map((project, i) => {
                                 const mediaSrc = project.videoUrl ?? null;
                                 const imgSrc = project.coverImage
@@ -172,7 +172,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                         viewport={{ once: true }}
                                     >
                                         <motion.div
-                                            className={`w-full lg:w-[340px] aspect-[3/2] rounded-lg overflow-hidden flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
+                                            className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
                                             variants={i % 2 ? SlideLeft : SlideRight}
                                         >
                                             {mediaSrc ? (
