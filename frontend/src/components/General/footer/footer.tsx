@@ -46,7 +46,7 @@ const Footer = () => {
     return (
         <footer className="bg-black text-slate-300">
             {/* Main footer grid */}
-            <div className="px-6 py-14 md:px-12 lg:px-36 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12">
+            <div className="px-6 py-14 md:px-12 xl:px-24 2xl:px-36 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12">
                 {/* Logo + tagline */}
                 <div className="flex flex-col gap-6 xl:col-span-1">
                     <Link href="/" aria-label="Espacio Diseño home">
@@ -142,7 +142,7 @@ const Footer = () => {
             </div>
 
             {/* Bottom bar */}
-            <div className="border-t border-white/10 px-6 py-5 md:px-12 lg:px-36 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div className="border-t border-white/10 px-6 py-5 md:px-12 xl:px-24 2xl:px-36 flex flex-col sm:flex-row justify-between items-center gap-2">
                 <p className="font-source-sans text-slate-500 text-xs">
                     © {new Date().getFullYear()} Espacio Diseño, Inc. All rights reserved.
                 </p>

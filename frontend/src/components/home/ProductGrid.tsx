@@ -43,7 +43,7 @@ const ProductGrid = ({ categories }: ProductGridProps) => {
 
     return (
         <section
-            className="flex flex-col gap-8 px-6 md:px-12 lg:px-36"
+            className="flex flex-col gap-8 px-6 md:px-12 xl:px-24 2xl:px-36"
             aria-label="Product categories"
         >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

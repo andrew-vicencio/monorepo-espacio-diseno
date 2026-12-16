@@ -70,7 +70,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
 
                 {/* Intro / Value prop break section */}
                 <motion.section
-                    className="py-16 lg:py-24 lg:flex lg:flex-row lg:items-stretch lg:bg-iced-green lg:px-12 2xl:px-36 lg:gap-10"
+                    className="py-16 lg:py-24 lg:flex lg:flex-row lg:items-stretch lg:bg-iced-green lg:px-12 xl:px-24 2xl:px-36 lg:gap-10"
                     aria-label="About Espacio Diseño"
                     initial="hidden"
                     whileInView="visible"
@@ -121,7 +121,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
 
                 {/* 3D Render gallery */}
                 <section className="pb-20 bg-white" aria-label="Design renders">
-                    <div className="px-6 md:px-12 lg:px-36 mb-10">
+                    <div className="px-6 md:px-12 xl:px-24 2xl:px-36 mb-10">
                         <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
                             Design Vision
                         </p>
@@ -134,7 +134,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
 
                 {/* Second break section */}
                 <motion.section
-                    className="py-16 lg:py-24 lg:flex lg:flex-row lg:items-stretch lg:bg-iced-green lg:px-12 2xl:px-36 lg:gap-10"
+                    className="py-16 lg:py-24 lg:flex lg:flex-row lg:items-stretch lg:bg-iced-green lg:px-12 xl:px-24 2xl:px-36 lg:gap-10"
                     aria-label="Our commitment"
                     initial="hidden"
                     whileInView="visible"
@@ -182,7 +182,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                 </section>
 
                 {/* Products tagline */}
-                <div className="px-6 md:px-12 lg:px-36 pb-8">
+                <div className="px-6 md:px-12 xl:px-24 2xl:px-36 pb-8">
                     <p className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-green pl-6">
                         Investing in our ergonomic &amp; office systems furniture means investing in
                         productivity and well-being, as our thoughtfully designed pieces help create
@@ -199,7 +199,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                 </div>
 
                 {/* Closing tagline */}
-                <div className="px-6 md:px-12 lg:px-36 py-16">
+                <div className="px-6 md:px-12 xl:px-24 2xl:px-36 py-16">
                     <p className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-red pl-6">
                         What sets us apart is our unwavering commitment to customer satisfaction. We
                         believe that our success lies in the success of our clients. That&apos;s why

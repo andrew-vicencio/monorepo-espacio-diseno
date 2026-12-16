@@ -20,7 +20,7 @@ const HeroComponent = () => {
 
                 {/* Hero content */}
                 <motion.div
-                    className="absolute inset-0 flex flex-col justify-end pb-12 px-8 md:px-16 lg:px-36 lg:pb-20"
+                    className="absolute inset-0 flex flex-col justify-end pb-12 px-6 md:px-12 xl:px-24 2xl:px-36 lg:pb-20"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}

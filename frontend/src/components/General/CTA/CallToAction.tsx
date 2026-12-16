@@ -21,7 +21,7 @@ const CallToAction = ({ ctaImage }: CallToActionProps) => {
     return (
         <>
             <section
-                className="bg-espacio-red py-16 px-6 md:py-20 md:px-12 lg:px-36 lg:py-20"
+                className="bg-espacio-red py-16 px-6 md:py-20 md:px-12 xl:px-24 2xl:px-36 lg:py-20"
                 aria-label="Book a consultation"
             >
                 <div className="flex flex-col lg:flex-row text-slate-50 gap-10 lg:gap-16 items-center">

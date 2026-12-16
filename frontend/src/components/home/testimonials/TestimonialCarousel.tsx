@@ -46,7 +46,7 @@ const TestimonialCarousel = () => {
 
     return (
         <section className="w-full bg-iced-green py-16 lg:py-20" aria-label="Client testimonials">
-            <div className="px-6 md:px-12 lg:px-36 mb-8">
+            <div className="px-6 md:px-12 xl:px-24 2xl:px-36 mb-8">
                 <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
                     Testimonials
                 </p>

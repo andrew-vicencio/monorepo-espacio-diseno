@@ -96,7 +96,7 @@ const NavBar = () => {
                 // Not transition-all: it fights Framer Motion's entrance animation.
                 "sticky top-0 z-50 w-full transition-[background-color,box-shadow,padding] duration-300",
                 "flex flex-col md:flex-row gap-4 md:gap-14 items-center justify-between",
-                "px-6 md:px-12 lg:px-36",
+                "px-6 md:px-12 xl:px-24 2xl:px-36",
                 scrolled ? "bg-white shadow-md py-3 md:py-4" : "bg-slate-100 py-4 md:py-5 lg:py-6",
             )}
             initial={{ opacity: 0, y: -40 }}

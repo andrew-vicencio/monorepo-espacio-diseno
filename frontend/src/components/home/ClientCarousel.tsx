@@ -38,7 +38,7 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
 
     return (
         <section
-            className="mt-24 md:px-12 lg:px-24 xl:px-36 overflow-hidden"
+            className="mt-24 md:px-12 xl:px-24 2xl:px-36 overflow-hidden"
             aria-label="Our clients"
         >
             <div className="flex flex-col gap-6">
