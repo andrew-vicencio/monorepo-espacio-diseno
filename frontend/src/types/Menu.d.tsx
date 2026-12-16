@@ -1,5 +1,4 @@
-
 export type Menu = {
-  name: string;
-  url: string;
+    name: string;
+    url: string;
 };

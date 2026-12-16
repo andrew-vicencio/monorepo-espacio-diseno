@@ -85,13 +85,14 @@ Schemas live in `cms/schemaTypes/` and must be registered in `schemaTypes/index.
 
 None are committed; the root `.gitignore` ignores `.env*` everywhere (except `.env.example`).
 
-| Where | Variable | Purpose |
-|---|---|---|
-| `frontend/` | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` | Sanity client (`lib/sanity.ts`) |
-| `frontend/` | `SANITY_API_READ_TOKEN` | Build-time read token; intentionally not `NEXT_PUBLIC_` so it never reaches the browser |
-| `frontend/` | `NEXT_PUBLIC_FORMSPREE_ID` | Contact form endpoint |
-| `cms/` | `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET` | See `cms/.env.example` |
-| repo root `.env` | `SANITY_TOKEN` | Editor token for `scripts/upload-to-sanity.mjs` |
+| Where            | Variable                                                      | Purpose                                                                                 |
+| ---------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `frontend/`      | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` | Sanity client (`lib/sanity.ts`)                                                         |
+| `frontend/`      | `SANITY_API_READ_TOKEN`                                       | Build-time read token; intentionally not `NEXT_PUBLIC_` so it never reaches the browser |
+| `frontend/`      | `NEXT_PUBLIC_FORMSPREE_ID`                                    | Contact form endpoint                                                                   |
+| `cms/`           | `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET`           | See `cms/.env.example`                                                                  |
+| repo root `.env` | `SANITY_TOKEN`                                                | Editor token for `scripts/upload-to-sanity.mjs`                                         |
+
 ## Deployment
 
 The frontend deploys to **Cloudflare Pages** as a static build: build command `npm run build` in `frontend/`, output directory `out/`. Build settings and env vars live in the Cloudflare dashboard (there is no deploy config file in the repo). Cloudflare builds with Node 22 / npm 10, which is why `frontend/.npmrc` needs `legacy-peer-deps=true`. The Sanity Studio is deployed separately with `npm run deploy` in `cms/`.

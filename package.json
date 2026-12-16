@@ -1,16 +1,16 @@
 {
-  "name": "monorepo-espacio-diseno",
-  "private": true,
-  "description": "Runs the frontend and cms dev servers together. Install each package separately (npm i inside frontend/ and cms/).",
-  "scripts": {
-    "dev": "concurrently -n frontend,cms -c red,green \"npm:dev:frontend\" \"npm:dev:cms\"",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "dev:cms": "npm --prefix cms run dev",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "devDependencies": {
-    "concurrently": "^10.1.0",
-    "prettier": "^3.10.3"
-  }
+    "name": "monorepo-espacio-diseno",
+    "private": true,
+    "description": "Runs the frontend and cms dev servers together. Install each package separately (npm i inside frontend/ and cms/).",
+    "scripts": {
+        "dev": "concurrently -n frontend,cms -c red,green \"npm:dev:frontend\" \"npm:dev:cms\"",
+        "dev:frontend": "npm --prefix frontend run dev",
+        "dev:cms": "npm --prefix cms run dev",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "devDependencies": {
+        "concurrently": "^10.1.0",
+        "prettier": "^3.10.3"
+    }
 }
