@@ -103,7 +103,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                 <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
                                     Our Work
                                 </p>
-                                <h1 className="font-montserrat font-bold text-5xl md:text-6xl">
+                                <h1 className="font-montserrat font-light tracking-wide text-4xl md:text-5xl">
                                     Projects
                                 </h1>
                             </div>
@@ -139,7 +139,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                 {/* Featured projects */}
                 {featured.length > 0 && (
                     <section
-                        className="flex flex-col gap-20 py-20 px-6 md:px-12 xl:px-24 2xl:px-36 md:py-28"
+                        className="flex flex-col gap-16 py-16 px-6 md:px-12 xl:px-24 2xl:px-36 md:py-20"
                         aria-label="Featured projects"
                     >
                         <div>
@@ -201,7 +201,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                                 </p>
                                             )}
                                             <motion.h3
-                                                className="font-montserrat text-3xl font-light tracking-tight"
+                                                className="font-montserrat text-xl md:text-2xl font-light"
                                                 variants={SlideDown}
                                             >
                                                 {project.title}

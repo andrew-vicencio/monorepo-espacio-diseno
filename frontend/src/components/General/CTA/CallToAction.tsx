@@ -39,7 +39,7 @@ const CallToAction = ({ ctaImage }: CallToActionProps) => {
                             <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
                                 Ready to Start?
                             </p>
-                            <h2 className="font-montserrat font-bold leading-none text-5xl md:text-6xl xl:text-7xl">
+                            <h2 className="font-montserrat font-light leading-tight text-4xl xl:text-5xl">
                                 Let&apos;s discuss your space.
                             </h2>
                         </div>
