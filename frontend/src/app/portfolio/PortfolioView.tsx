@@ -20,12 +20,50 @@ export type SanityProject = {
     client?: string;
     featured?: boolean;
     coverImage?: SanityImageSource & { alt?: string };
+    // Local image path, used by the placeholders.
+    coverSrc?: string;
     images?: Array<SanityImageSource & { alt?: string }>;
     videoUrl?: string;
     body?: unknown;
 };
 
-const PortfolioView = ({ projects }: { projects: SanityProject[] }) => {
+// Development-only stand-ins until real projects are in Sanity.
+const placeholderProjects: SanityProject[] = [
+    {
+        _id: "placeholder-1",
+        title: "Headquarters Lobby",
+        client: "Real Estate",
+        featured: true,
+        coverSrc: "/images/lounge.jpg",
+    },
+    {
+        _id: "placeholder-2",
+        title: "Open-Plan Office Fit-Out",
+        client: "Shared Services",
+        featured: true,
+        coverSrc: "/images/home/break-2.jpg",
+    },
+    {
+        _id: "placeholder-3",
+        title: "Elevator Lobby & Reception",
+        coverSrc: "/images/home/break-1.jpg",
+    },
+    { _id: "placeholder-4", title: "Breakout Zone", coverSrc: "/images/home/break-3.jpg" },
+    {
+        _id: "placeholder-5",
+        title: "Boardroom Refresh",
+        coverSrc: "/images/services/Photo Intro Services.jpg",
+    },
+    {
+        _id: "placeholder-6",
+        title: "Satellite Office Layout",
+        coverSrc: "/images/services/Service Page/Service 1.jpeg",
+    },
+];
+
+const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[] }) => {
+    const projects = process.env.NODE_ENV === "development" ? placeholderProjects : sanityProjects;
+
     const featured = projects.filter((p) => p.featured);
     const rest = projects.filter((p) => !p.featured);
 
@@ -95,7 +133,7 @@ const PortfolioView = ({ projects }: { projects: SanityProject[] }) => {
                                       .format("webp")
                                       .quality(80)
                                       .url()
-                                : null;
+                                : (project.coverSrc ?? null);
                             const imgAlt = project.coverImage?.alt ?? project.title;
 
                             return (
@@ -179,7 +217,7 @@ const PortfolioView = ({ projects }: { projects: SanityProject[] }) => {
                                           .format("webp")
                                           .quality(80)
                                           .url()
-                                    : null;
+                                    : (proj.coverSrc ?? null);
                                 const imgAlt = proj.coverImage?.alt ?? proj.title;
 
                                 return (
