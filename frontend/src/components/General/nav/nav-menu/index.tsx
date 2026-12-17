@@ -12,9 +12,14 @@ import clsx from "clsx";
 const NavMenu = ({ menu }: { menu: IMenu }) => {
     const { name, submenus, url } = menu;
     const router = useRouter();
-    const pathname = usePathname();
+    // Pages are served with a trailing slash; compare paths without it.
+    const pathname = usePathname().replace(/(.)\/$/, "$1");
+    const isCurrent = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
-    const isActive = url ? pathname === url : submenus?.some((sub) => pathname.startsWith(sub.url));
+    // Active on its own page, any of its submenu pages, or a page beneath them.
+    const isActive = [url, ...(submenus ?? []).map((sub) => sub.url)].some(
+        (path) => path !== undefined && isCurrent(path),
+    );
 
     return (
         <Popover className="relative">
@@ -49,23 +54,27 @@ const NavMenu = ({ menu }: { menu: IMenu }) => {
                             "text-dark-grey capitalize font-montserrat font-light tracking-widest",
                         )}
                     >
-                        <ul className="flex flex-col gap-3">
-                            {submenus.map((sub, i) => (
-                                <li key={i}>
-                                    <Link
-                                        className={clsx(
-                                            "block py-0.5 transition-colors duration-150",
-                                            pathname === sub.url
-                                                ? "text-espacio-red font-medium"
-                                                : "hover:text-espacio-red",
-                                        )}
-                                        href={sub.url}
-                                    >
-                                        {sub.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                        {({ close }) => (
+                            <ul className="flex flex-col gap-3">
+                                {submenus.map((sub, i) => (
+                                    <li key={i}>
+                                        {/* Closes the dropdown too, since moving between pages doesn't. */}
+                                        <Link
+                                            className={clsx(
+                                                "block py-0.5 transition-colors duration-150",
+                                                isCurrent(sub.url)
+                                                    ? "text-espacio-red font-medium"
+                                                    : "hover:text-espacio-red",
+                                            )}
+                                            href={sub.url}
+                                            onClick={() => close()}
+                                        >
+                                            {sub.name}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </PopoverPanel>
                 </>
             ) : url ? (
