@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -10,6 +9,7 @@ import {
     faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
 import { FadeIn, revealViewport, SlideUp } from "@/components/animations/animations";
+import ProductModal from "./ProductModal";
 
 export type ProductCard = {
     id: string;
@@ -18,8 +18,11 @@ export type ProductCard = {
     categorySlug: string;
     url: string;
     image?: string;
+    // Uncropped, for the modal.
+    fullImage?: string;
     alt: string;
     tags: string[];
+    description?: string;
 };
 
 export type FilterGroup = { slug: string; title: string; tags: string[] };
@@ -229,6 +232,9 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
     const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
     const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
+    const [modalProduct, setModalProduct] = useState<ProductCard | null>(null);
+    const [modalOpen, setModalOpen] = useState(false);
+
     const [paged, setPaged] = useState(true);
     const [page, setPage] = useState(1);
     const [shownCount, setShownCount] = useState(PAGE_SIZE);
@@ -384,9 +390,14 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
                                     variants={FadeIn}
                                     exit={{ opacity: 0, transition: { duration: 0.15 } }}
                                 >
-                                    <Link
-                                        href={product.url}
-                                        className="group flex flex-col gap-1 md:h-full"
+                                    <button
+                                        type="button"
+                                        className="group w-full flex flex-col gap-1 md:h-full text-left"
+                                        aria-haspopup="dialog"
+                                        onClick={() => {
+                                            setModalProduct(product);
+                                            setModalOpen(true);
+                                        }}
                                     >
                                         <ProductImage src={product.image} alt={product.alt} />
                                         <p className="font-source-sans text-xs uppercase tracking-[0.2em] text-espacio-red">
@@ -396,7 +407,7 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
                                         <h3 className="font-montserrat text-sm md:text-base font-light md:truncate">
                                             {product.name}
                                         </h3>
-                                    </Link>
+                                    </button>
                                 </motion.li>
                             ))}
                         </AnimatePresence>
@@ -408,6 +419,12 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
                     )}
                 </div>
             </div>
+
+            <ProductModal
+                product={modalProduct}
+                open={modalOpen}
+                onClose={() => setModalOpen(false)}
+            />
         </section>
     );
 };

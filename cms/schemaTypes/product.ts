@@ -34,6 +34,13 @@ export const product = defineType({
                 "Filters on the products page, listed under this product's category, e.g. Task, Executive.",
         }),
         defineField({
+            name: "description",
+            title: "Description",
+            type: "text",
+            rows: 4,
+            description: "Shown with the full photo when someone opens this product.",
+        }),
+        defineField({
             name: "image",
             title: "Image",
             type: "image",

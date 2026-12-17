@@ -10,6 +10,7 @@ type SanityProduct = {
     _id: string;
     name: string;
     tags?: string[];
+    description?: string;
     image?: SanityImageSource & { alt?: string };
     category?: { title: string; slug: { current: string } };
 };
@@ -32,8 +33,10 @@ function interleavedLocalProducts(): ProductCard[] {
                           categorySlug: slug,
                           url: `/products/${slug}`,
                           image: items[i].image,
+                          fullImage: items[i].image,
                           alt: items[i].name,
                           tags: items[i].tags ?? [],
+                          description: items[i].description,
                       },
                   ]
                 : [],
@@ -68,8 +71,12 @@ export async function getProductCatalogue() {
               image: p.image
                   ? urlFor(p.image).width(600).height(600).format("webp").quality(80).url()
                   : undefined,
+              fullImage: p.image
+                  ? urlFor(p.image).width(1600).fit("max").format("webp").quality(80).url()
+                  : undefined,
               alt: p.image?.alt ?? p.name,
               tags: p.tags ?? [],
+              description: p.description,
           }))
         : interleavedLocalProducts();
 

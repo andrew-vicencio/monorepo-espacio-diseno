@@ -53,6 +53,7 @@ export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc) {
   _id,
   name,
   tags,
+  description,
   image{ ..., "alt": alt },
   "category": category->{ title, slug }
 }`;

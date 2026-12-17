@@ -52,6 +52,8 @@ export interface ProductItem {
     name: string;
     /** Filter tags on the products page, grouped under the product's category. */
     tags?: string[];
+    /** Shown in the product's modal on the products pages. */
+    description?: string;
     slug: Slug;
     /** Local image path under `public/`. Will become a Sanity image object later. */
     image: string;
