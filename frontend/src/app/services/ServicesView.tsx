@@ -5,11 +5,11 @@ import CallToAction from "@/components/General/CTA/CallToAction";
 import { motion } from "framer-motion";
 import {
     FadeIn,
-    SlideRight,
-    SlideLeft,
+    revealViewport,
     SlideDown,
-    SlideUp,
-    StaggeredFadeIn,
+    SlideLeft,
+    SlideRight,
+    Stagger,
 } from "@/components/animations/animations";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { library } from "@fortawesome/fontawesome-svg-core";
@@ -186,53 +186,57 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
                 </div>
 
                 {/* Unmatched Advantages */}
-                <motion.section
-                    className="flex flex-col mt-12 p-6 gap-6 md:px-24 lg:px-36 md:mt-16 md:gap-12"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={FadeIn}
+                <section
+                    className="flex flex-col gap-6 md:gap-8 pt-12 pb-16 md:pt-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
                     aria-label="Our advantages"
                 >
-                    <motion.div variants={SlideDown}>
-                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-3">
-                            Why Choose Us
-                        </p>
-                        <h2 className="font-montserrat font-light text-3xl md:text-4xl">
-                            Unmatched Advantages
-                        </h2>
-                    </motion.div>
-                    <motion.p
-                        className="font-source-sans font-light leading-8 tracking-wide text-lg md:text-xl text-dark-grey md:w-3/4"
-                        variants={SlideRight}
-                    >
-                        Partnering with Espacio Diseño Inc. for your space solutions — whether in
-                        design, fit-out, or furniture — ensures you will experience unparalleled
-                        advantages.
-                    </motion.p>
                     <motion.div
-                        className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-4"
-                        variants={StaggeredFadeIn}
+                        className="flex flex-col gap-3"
+                        variants={Stagger}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={revealViewport}
                     >
+                        <motion.h2
+                            className="font-montserrat uppercase text-xl md:text-3xl"
+                            variants={SlideDown}
+                        >
+                            Unmatched Advantages
+                        </motion.h2>
+                        <motion.p
+                            className="font-light leading-7 tracking-widest md:text-lg md:tracking-[0.15em] md:w-3/4"
+                            variants={SlideRight}
+                        >
+                            Partnering with Espacio Diseño Inc. for your space solutions—whether in
+                            design, fit-out, or furniture—ensures you will experience unparalleled
+                            advantages.
+                        </motion.p>
+                    </motion.div>
+                    <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
                         {advantages.map(({ image, title, description }, i) => (
-                            <motion.div
+                            // Own trigger per item, so each row fades in together.
+                            <motion.li
                                 key={i}
-                                className="flex flex-col gap-4 p-6 rounded-xl bg-slate-50 hover:bg-iced-green border border-transparent hover:border-espacio-green/20 transition-colors duration-200"
-                                variants={SlideUp}
+                                className="flex flex-col gap-3"
+                                variants={FadeIn}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={revealViewport}
                             >
-                                <div className="flex items-center justify-center h-16 text-espacio-red">
-                                    <FontAwesomeIcon className="text-5xl" icon={image as never} />
+                                <div className="h-16 lg:h-20 flex justify-center items-center">
+                                    <FontAwesomeIcon
+                                        className="text-4xl lg:text-5xl"
+                                        icon={image as never}
+                                    />
                                 </div>
-                                <h3 className="font-montserrat uppercase text-sm font-semibold tracking-widest text-center">
+                                <h3 className="font-montserrat uppercase text-base font-light tracking-widest">
                                     {title}
                                 </h3>
-                                <p className="font-source-sans text-dark-grey text-sm leading-relaxed text-center">
-                                    {description}
-                                </p>
-                            </motion.div>
+                                <p className="text-dark-grey text-sm leading-6">{description}</p>
+                            </motion.li>
                         ))}
-                    </motion.div>
-                </motion.section>
+                    </ul>
+                </section>
 
                 {/* Services detail */}
                 <section
