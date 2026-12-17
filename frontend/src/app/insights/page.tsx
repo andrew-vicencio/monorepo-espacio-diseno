@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import posts from "@/data/posts.json";
-import type { Post } from "@/data/types";
+import { getInsights } from "@/lib/posts";
 import InsightsView from "./InsightsView";
 
 export const metadata: Metadata = {
@@ -29,8 +28,6 @@ export const metadata: Metadata = {
     },
 };
 
-export default function InsightsPage() {
-    // Local static data — posts baked into the static HTML.
-    // To re-add Sanity later: `const insights = await client.fetch(POSTS_QUERY)`.
-    return <InsightsView insights={posts as Post[]} />;
+export default async function InsightsPage() {
+    return <InsightsView insights={await getInsights()} />;
 }

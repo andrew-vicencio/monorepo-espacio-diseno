@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from "@portabletext/react";
+
 /**
  * Local data-layer types.
  *
@@ -23,19 +25,18 @@ export interface Post {
     title: string;
     slug: Slug;
     excerpt: string;
-    /** Local image path under `public/`. Will become a Sanity image object later. */
+    /** Cover photo for the article banner: a path under `public/` or a Sanity CDN URL. */
     image: string;
+    /** The cover cropped to 3:2, for post cards. */
+    thumbnail: string;
     publishedAt: string;
     _updatedAt: string;
-    /** Rich text rendered as an HTML string. Will become Portable Text later. */
-    body: string;
+    /** Portable Text, as Sanity stores it. */
+    body: PortableTextBlock[];
 }
 
-/** Post fields used in list/related-article cards. */
-export type PostSummary = Pick<
-    Post,
-    "_id" | "title" | "slug" | "excerpt" | "image" | "publishedAt" | "_updatedAt"
->;
+/** A post in `posts.json`, the fallback when Sanity has none. */
+export type LocalPost = Omit<Post, "thumbnail">;
 
 export interface ProjectVideoAsset {
     asset: { url: string | null } | null;

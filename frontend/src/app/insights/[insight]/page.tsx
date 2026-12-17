@@ -1,44 +1,41 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import postsData from "@/data/posts.json";
-import type { Post } from "@/data/types";
-import { formatDate } from "@/utils/utils";
-import Breadcrumb from "@/components/General/breadcrumbs/index";
+import { getInsights } from "@/lib/posts";
+import ArticleBody from "@/components/insights/ArticleBody";
+import PostCard, { PostDate } from "@/components/insights/PostCard";
 import CallToAction from "@/components/General/CTA/CallToAction";
 
-const posts = postsData as Post[];
+const SITE_URL = "https://espaciodiseno.com.ph";
+const pagePadding = "px-6 md:px-12 xl:px-24 2xl:px-36";
 
 interface InsightPageProps {
     params: Promise<{ insight: string }>;
 }
 
 // Pre-render one page per post slug at build time.
-// To re-add Sanity later: fetch slugs via `client.fetch(POST_SLUGS_QUERY)`.
-export function generateStaticParams() {
+export async function generateStaticParams() {
+    const posts = await getInsights();
     return posts.map((p) => ({ insight: p.slug.current }));
 }
 
-function getData(slug: string) {
+async function getData(slug: string) {
+    const posts = await getInsights();
     const post = posts.find((p) => p.slug.current === slug) ?? null;
-    // Related = other posts, excluding the current one. Sanity used a scored
-    // match query (RELATED_POST_QUERY); a simple slice is sufficient statically.
     const related = posts.filter((p) => p.slug.current !== slug).slice(0, 3);
+
     return { post, related };
 }
 
 export async function generateMetadata({ params }: InsightPageProps): Promise<Metadata> {
     const { insight } = await params;
-    const { post } = getData(insight);
+    const { post } = await getData(insight);
 
     if (!post) {
         return { title: "Insights" };
     }
 
-    const canonicalUrl = `https://espaciodiseno.com.ph/insights/${post.slug.current}`;
-    const ogImage = post.image
-        ? { url: post.image, width: 1200, height: 630, alt: post.title }
-        : { url: "/images/lounge.jpg", width: 1200, height: 630, alt: post.title };
+    const canonicalUrl = `${SITE_URL}/insights/${post.slug.current}`;
 
     return {
         title: post.title,
@@ -54,20 +51,20 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
             publishedTime: post.publishedAt,
             modifiedTime: post._updatedAt,
             authors: ["Espacio Diseño"],
-            images: [ogImage],
+            images: [{ url: post.thumbnail, alt: post.title }],
         },
         twitter: {
             card: "summary_large_image",
             title: post.title,
             description: post.excerpt,
-            images: [ogImage.url],
+            images: [post.thumbnail],
         },
     };
 }
 
 export default async function ArticlePage({ params }: InsightPageProps) {
     const { insight } = await params;
-    const { post, related: relatedPosts } = getData(insight);
+    const { post, related } = await getData(insight);
 
     if (!post) notFound();
 
@@ -76,26 +73,26 @@ export default async function ArticlePage({ params }: InsightPageProps) {
         "@type": "Article",
         headline: post.title,
         description: post.excerpt,
-        image: post.image ?? "https://espaciodiseno.com.ph/images/lounge.jpg",
+        image: new URL(post.image, SITE_URL).href,
         datePublished: post.publishedAt,
         dateModified: post._updatedAt ?? post.publishedAt,
         author: {
             "@type": "Organization",
             name: "Espacio Diseño, Inc.",
-            url: "https://espaciodiseno.com.ph",
+            url: SITE_URL,
         },
         publisher: {
             "@type": "Organization",
             name: "Espacio Diseño, Inc.",
-            url: "https://espaciodiseno.com.ph",
+            url: SITE_URL,
             logo: {
                 "@type": "ImageObject",
-                url: "https://espaciodiseno.com.ph/logo.png",
+                url: `${SITE_URL}/logo.png`,
             },
         },
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": `https://espaciodiseno.com.ph/insights/${post.slug.current}`,
+            "@id": `${SITE_URL}/insights/${post.slug.current}`,
         },
     };
 
@@ -105,91 +102,65 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
             />
-            <div className="">
-                <main className="min-h-screen xl:w-3/5 2xl:w-4/5 lg:py-10 lg:pt-4 lg:mx-auto">
-                    {/* breadcrumbs */}
-                    <div className="pl-4 pt-4 md:pl-2 md:py-2">
-                        <Breadcrumb />
-                    </div>
-                    {/* main article */}
-                    <article className="p-4 pt-2 md:p-0 md:pt-0">
-                        {/* banner */}
-                        <header>
-                            <div className="overflow-hidden max-h-[300px]">
-                                {post?.image ? (
-                                    <img
-                                        src={post.image}
-                                        alt={post.title}
-                                        className="w-full aspect-[800/300] object-cover"
-                                    />
-                                ) : null}
-                            </div>
-                        </header>
-                        {/* meta data */}
-                        <div className="p-4 md:mx-auto lg:p-0 md:w-4/5 2xl:w-3/5 lg:mx-auto">
-                            <div className="pt-8 pb-6">
-                                <h1 className="text-4xl font-bold">{post?.title}</h1>
-                                {post?.publishedAt && (
-                                    <h2 className="text-sm font-light tracking-wider mt-2">
-                                        {post.publishedAt && (
-                                            <>Published {formatDate(post.publishedAt)}</>
-                                        )}
-                                        {post._updatedAt &&
-                                            post._updatedAt !== post.publishedAt && (
-                                                <>
-                                                    &ensp;&bull; Updated{" "}
-                                                    {formatDate(post._updatedAt)}
-                                                </>
-                                            )}
-                                    </h2>
-                                )}
-                            </div>
-                            {/* Article content - body (HTML string from the local data layer) */}
-                            {post?.body ? (
-                                <div
-                                    className="prose prose-sm sm:mx-auto md:max-w-none font-montserrat"
-                                    dangerouslySetInnerHTML={{ __html: post.body }}
-                                />
-                            ) : null}
-                        </div>
-                    </article>
-                </main>
-                <div className="lg:w-2/3 mx-auto my-10">
-                    <div className="mb-6">
-                        <h2 className="text-xl font-montserrat tracking-wider">Related Articles</h2>
-                    </div>
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mx-auto">
-                        {relatedPosts.map((article) => (
+            <main>
+                <article>
+                    {/* Banner: the cover photo, darkened, with the title over it. */}
+                    <header className="relative overflow-hidden">
+                        <img
+                            src={post.image}
+                            alt=""
+                            className="w-full h-[45vh] min-h-[300px] object-cover"
+                            style={{ filter: "brightness(0.6)" }}
+                        />
+                        <div
+                            className={`absolute inset-0 flex flex-col items-start gap-4 pt-12 md:pt-20 ${pagePadding} animate-in fade-in slide-in-from-left-10 duration-700`}
+                        >
                             <Link
-                                key={article._id}
-                                href={`/insights/${article?.slug?.current ?? ""}`}
-                                className="cursor-pointer min-h-[300px] shadow-md flex flex-col hover:scale-105 transition-transform"
+                                href="/insights"
+                                className="font-source-sans text-sm tracking-wide text-white/80 hover:text-white transition-colors"
                             >
-                                <div className="max-h-[200px] overflow-hidden">
-                                    {article?.image && (
-                                        <img
-                                            src={article.image}
-                                            alt={article.title}
-                                            className="w-full"
-                                        />
-                                    )}
-                                </div>
-                                <div className="flex-1 flex flex-col gap-2 justify-between p-4">
-                                    <h3 className="line-clamp-1 font-montserrat text-lg">
-                                        {article?.title}
-                                    </h3>
-                                    <p className="line-clamp-2 font-light tracking-widest">
-                                        {article?.excerpt}
-                                    </p>
-                                    <span className="block text-right text-sm font-light tracking-widest uppercase">
-                                        Read More
-                                    </span>
-                                </div>
+                                ← All insights
                             </Link>
-                        ))}
+                            <h1 className="max-w-4xl font-montserrat text-white text-3xl md:text-5xl tracking-tight leading-tight">
+                                {post.title}
+                            </h1>
+                        </div>
+                    </header>
+
+                    <div className="article-grid py-12 lg:py-16">
+                        <div className="flex flex-col gap-3 pb-8 border-b border-slate-200">
+                            <PostDate date={post.publishedAt} />
+                            {post.excerpt && (
+                                <p className="font-montserrat text-xl font-light leading-relaxed text-espacio-black">
+                                    {post.excerpt}
+                                </p>
+                            )}
+                        </div>
+                        <ArticleBody body={post.body} />
                     </div>
-                </div>
-            </div>
+                </article>
+
+                {related.length > 0 && (
+                    <section
+                        className={`flex flex-col gap-8 pb-16 lg:pb-24 ${pagePadding}`}
+                        aria-labelledby="more-insights"
+                    >
+                        <h2
+                            id="more-insights"
+                            className="border-t border-slate-200 pt-12 font-montserrat text-2xl lg:text-3xl font-light"
+                        >
+                            More insights
+                        </h2>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                            {related.map((article) => (
+                                <li key={article._id}>
+                                    <PostCard post={article} />
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+            </main>
             <CallToAction />
         </>
     );

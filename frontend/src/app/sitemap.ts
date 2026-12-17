@@ -1,16 +1,15 @@
 import type { MetadataRoute } from "next";
-import postsData from "@/data/posts.json";
+import productsData from "@/data/products.json";
+import type { ProductsByCategory } from "@/data/types";
+import { getInsights } from "@/lib/posts";
 
 export const dynamic = "force-static";
-import productsData from "@/data/products.json";
-import type { Post, ProductsByCategory } from "@/data/types";
 
 const BASE_URL = "https://espaciodiseno.com.ph";
 
-const posts = postsData as Post[];
 const products = productsData as ProductsByCategory;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const staticRoutes: MetadataRoute.Sitemap = [
         {
             url: BASE_URL,
@@ -62,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
     ];
 
-    const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+    const postRoutes: MetadataRoute.Sitemap = (await getInsights()).map((post) => ({
         url: `${BASE_URL}/insights/${post.slug.current}`,
         lastModified: new Date(post._updatedAt ?? post.publishedAt),
         changeFrequency: "monthly" as const,

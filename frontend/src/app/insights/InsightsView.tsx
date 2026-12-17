@@ -3,9 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import clsx from "clsx";
 import type { Post } from "@/data/types";
-import { formatDate } from "@/utils/utils";
+import PostCard, { PostDate, PostImage, postUrl } from "@/components/insights/PostCard";
 import {
     FadeIn,
     revealViewport,
@@ -15,30 +14,8 @@ import {
 
 const pagePadding = "px-6 md:px-12 xl:px-24 2xl:px-36";
 
-const postUrl = (post: Post) => `/insights/${post.slug.current}`;
-
-// The title already names the link, so the photo stays decorative.
-const PostImage = ({ post, className }: { post: Post; className: string }) => (
-    <div className={clsx("overflow-hidden rounded-xl bg-light-grey/20", className)}>
-        <img
-            src={post.image}
-            alt=""
-            loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-    </div>
-);
-
-const PostDate = ({ date }: { date: string }) => (
-    <time dateTime={date} className="font-source-sans text-sm text-light-grey tracking-wide">
-        {formatDate(date)}
-    </time>
-);
-
 const InsightsView = ({ insights }: { insights: Post[] }) => {
-    const [latest, ...rest] = [...insights].sort((a, b) =>
-        b.publishedAt.localeCompare(a.publishedAt),
-    );
+    const [latest, ...rest] = insights;
 
     return (
         <>
@@ -75,7 +52,7 @@ const InsightsView = ({ insights }: { insights: Post[] }) => {
                             href={postUrl(latest)}
                             className="group grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center"
                         >
-                            <PostImage post={latest} className="aspect-[3/2]" />
+                            <PostImage post={latest} />
                             <div className="flex flex-col gap-3">
                                 <PostDate date={latest.publishedAt} />
                                 <h2 className="font-montserrat text-2xl lg:text-3xl font-light leading-snug group-hover:text-espacio-red transition-colors">
@@ -99,16 +76,7 @@ const InsightsView = ({ insights }: { insights: Post[] }) => {
                     >
                         {rest.map((post) => (
                             <motion.li key={post._id} variants={SlideUp}>
-                                <Link href={postUrl(post)} className="group flex flex-col gap-3">
-                                    <PostImage post={post} className="aspect-[3/2] mb-1" />
-                                    <PostDate date={post.publishedAt} />
-                                    <h2 className="font-montserrat text-lg leading-snug group-hover:text-espacio-red transition-colors">
-                                        {post.title}
-                                    </h2>
-                                    <p className="font-source-sans text-sm text-dark-grey leading-6 tracking-wide line-clamp-3">
-                                        {post.excerpt}
-                                    </p>
-                                </Link>
+                                <PostCard post={post} />
                             </motion.li>
                         ))}
                     </motion.ul>

@@ -84,3 +84,27 @@ body {
         @apply bg-background text-foreground;
     }
 }
+
+@layer components {
+    /* Article body: a reading column, with room either side for wide and full-width blocks. */
+    .article-grid {
+        display: grid;
+        row-gap: 1.5rem;
+        grid-template-columns:
+            [full-start] minmax(1.5rem, 1fr)
+            [wide-start] minmax(0, 10rem)
+            [content-start] min(42rem, 100% - 3rem)
+            [content-end] minmax(0, 10rem)
+            [wide-end] minmax(1.5rem, 1fr)
+            [full-end];
+    }
+    .article-grid > * {
+        grid-column: content;
+    }
+    .article-grid > .article-wide {
+        grid-column: wide;
+    }
+    .article-grid > .article-full {
+        grid-column: full;
+    }
+}
