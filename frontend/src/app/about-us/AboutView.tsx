@@ -16,7 +16,7 @@ import Link from "next/link";
 const AboutView = () => {
     const affiliates = [
         {
-            img: "/images/about/affiliations/worldvision.gif",
+            img: "/images/about/affiliations/worldvision.png",
             title: "World Vision",
         },
         {
@@ -28,7 +28,7 @@ const AboutView = () => {
             title: "British Chamber of Commerce",
         },
         {
-            img: "/images/about/affiliations/global-woman-club.jpg",
+            img: "/images/about/affiliations/global-woman-club.png",
             title: "Global Woman Club of Manila",
         },
     ];
