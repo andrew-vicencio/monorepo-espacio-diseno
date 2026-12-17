@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
@@ -34,6 +35,9 @@ const ProductGrid = ({ categories, compact = false }: ProductGridProps) => {
         compact ? { base: 2, sm: 3, lg: 5, xl: 6 } : { base: 2, sm: 3, lg: 5 },
     );
 
+    // No link to all products when this is that page.
+    const onAllProducts = usePathname()?.replace(/\/$/, "") === "/products";
+
     const items =
         categories && categories.length > 0
             ? categories.map((c) => ({
@@ -63,12 +67,14 @@ const ProductGrid = ({ categories, compact = false }: ProductGridProps) => {
                         Explore Our Ergonomic &amp; Systems Furniture
                     </h2>
                 </div>
-                <Link
-                    href="/products"
-                    className="font-source-sans text-sm font-semibold uppercase tracking-wider text-espacio-red hover:underline underline-offset-4 whitespace-nowrap"
-                >
-                    Browse All Products →
-                </Link>
+                {!onAllProducts && (
+                    <Link
+                        href="/products"
+                        className="font-source-sans text-sm font-semibold uppercase tracking-wider text-espacio-red hover:underline underline-offset-4 whitespace-nowrap"
+                    >
+                        Browse All Products →
+                    </Link>
+                )}
             </div>
             {/* Flex-wrap instead of grid so a short last row is centered */}
             <div className="flex flex-wrap justify-center gap-4 md:gap-6">
