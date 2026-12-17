@@ -3,6 +3,7 @@ import { Montserrat, Source_Sans_3 } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
+import UpButton from "@/components/General/UpButton";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
 
@@ -125,6 +126,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <NavBar />
                 {children}
                 <Footer />
+                <UpButton />
             </body>
         </html>
     );

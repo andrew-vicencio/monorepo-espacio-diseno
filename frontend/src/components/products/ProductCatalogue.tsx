@@ -313,6 +313,7 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
         // From tablet up the catalogue fits one screen below the nav, unless the screen is very short.
         <section
             ref={sectionRef}
+            data-up-stop
             className="flex flex-col gap-10 px-6 md:px-12 xl:px-24 2xl:px-36 scroll-mt-28 md:h-[max(calc(100svh-8.5rem),30rem)]"
             aria-label={title}
         >
