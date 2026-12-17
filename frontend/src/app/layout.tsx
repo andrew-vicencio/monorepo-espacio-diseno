@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { Montserrat, Source_Sans_3 } from "next/font/google";
+import { config } from "@fortawesome/fontawesome-svg-core";
 import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
+
+// Font Awesome's styles ship with the page, so icons aren't unsized until scripts run.
+config.autoAddCss = false;
 
 // Self-hosted at build time; exposed as CSS variables for the Tailwind font families.
 const montserrat = Montserrat({
