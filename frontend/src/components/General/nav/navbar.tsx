@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 
-import NavMenu from "./nav-menu";
+import NavMenu, { MobileNavMenu } from "./nav-menu";
 
 import "./styles.css";
 import { IMenu } from "@/types/IMenu.d";
@@ -47,8 +47,11 @@ const NavBar = () => {
         },
         {
             name: "Products",
-            url: "/products",
             submenus: [
+                {
+                    name: "all products",
+                    url: "/products",
+                },
                 {
                     name: "seating",
                     url: "/products/seating",
@@ -140,12 +143,12 @@ const NavBar = () => {
                 </Link>
             </nav>
 
-            {/* Mobile nav */}
+            {/* Mobile nav: scrolls within the screen when open sections make it taller than the phone. */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.nav
                         key="mobile-nav"
-                        className="flex md:hidden flex-col w-full gap-1 pb-4"
+                        className="flex md:hidden flex-col w-full gap-1 pb-4 max-h-[calc(100svh-5.5rem)] overflow-y-auto"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
@@ -153,12 +156,11 @@ const NavBar = () => {
                     >
                         <div className="flex flex-col text-base font-light tracking-wide gap-1">
                             {navMap.map((navItem, i) => (
-                                <div
-                                    key={i}
-                                    className="border-b border-slate-200 py-1"
-                                    onClick={() => setIsOpen(false)}
-                                >
-                                    <NavMenu menu={navItem} />
+                                <div key={i} className="border-b border-slate-200 py-1">
+                                    <MobileNavMenu
+                                        menu={navItem}
+                                        onNavigate={() => setIsOpen(false)}
+                                    />
                                 </div>
                             ))}
                         </div>
