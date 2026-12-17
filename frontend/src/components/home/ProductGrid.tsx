@@ -24,11 +24,15 @@ const staticCategories = [
 
 interface ProductGridProps {
     categories?: SanityProductCategory[];
+    // Six-across tiles from xl, matching the product cards on the products page.
+    compact?: boolean;
 }
 
-const ProductGrid = ({ categories }: ProductGridProps) => {
-    // Matches the tile widths below: 2, then 3 from sm, then 5 from lg.
-    const columns = useColumnCount({ base: 2, sm: 3, lg: 5 });
+const ProductGrid = ({ categories, compact = false }: ProductGridProps) => {
+    // Matches the tile widths below: 2, then 3 from sm, then 5 from lg (6 from xl when compact).
+    const columns = useColumnCount(
+        compact ? { base: 2, sm: 3, lg: 5, xl: 6 } : { base: 2, sm: 3, lg: 5 },
+    );
 
     const items =
         categories && categories.length > 0
@@ -71,7 +75,7 @@ const ProductGrid = ({ categories }: ProductGridProps) => {
                 {items.map((item, i) => (
                     <motion.div
                         key={i}
-                        className="w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_2rem)/3)] md:w-[calc((100%_-_3rem)/3)] lg:w-[calc((100%_-_6rem)/5)]"
+                        className={`w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_2rem)/3)] md:w-[calc((100%_-_3rem)/3)] lg:w-[calc((100%_-_6rem)/5)] ${compact ? "xl:w-[calc((100%_-_7.5rem)/6)]" : ""}`}
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         whileHover={{ y: -4, transition: { duration: 0.15 } }}

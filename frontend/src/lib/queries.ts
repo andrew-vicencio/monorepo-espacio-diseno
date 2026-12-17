@@ -49,6 +49,18 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc) {
   body
 }`;
 
+export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc) {
+  _id,
+  name,
+  tags,
+  image{ ..., "alt": alt },
+  "category": category->{ title, slug }
+}`;
+
+export async function getProducts() {
+    return client.fetch(PRODUCTS_QUERY);
+}
+
 export async function getServices() {
     return client.fetch(SERVICES_QUERY);
 }

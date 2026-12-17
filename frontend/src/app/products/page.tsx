@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import CallToAction from "@/components/General/CTA/CallToAction";
 import ProductGrid from "@/components/home/ProductGrid";
+import ProductCatalogue from "@/components/products/ProductCatalogue";
+import { getProductCatalogue } from "@/lib/products";
 
 export const metadata: Metadata = {
     title: "Products",
@@ -28,15 +29,13 @@ export const metadata: Metadata = {
     },
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+    const { products, groups } = await getProductCatalogue();
+
     return (
-        <>
-            <main className="flex flex-col">
-                <div className="pt-24">
-                    <ProductGrid />
-                </div>
-            </main>
-            <CallToAction />
-        </>
+        <main className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
+            <ProductGrid compact />
+            <ProductCatalogue title="Latest Products" products={products} groups={groups} />
+        </main>
     );
 }

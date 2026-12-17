@@ -1,4 +1,4 @@
-import { easeIn, easeOut, Variants } from "framer-motion";
+import { easeIn, easeOut, type UseInViewOptions, Variants } from "framer-motion";
 
 export const StaggeredFadeIn: Variants = {
     hidden: {
@@ -66,4 +66,7 @@ export const Stagger: Variants = {
 };
 
 // Default scroll trigger for reveal sections.
-export const revealViewport = { once: true, margin: "0px 0px -25% 0px" };
+export const revealViewport = {
+    once: true,
+    margin: "0px 0px -25% 0px",
+} satisfies UseInViewOptions;

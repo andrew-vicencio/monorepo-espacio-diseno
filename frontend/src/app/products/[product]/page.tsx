@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import CallToAction from "@/components/General/CTA/CallToAction";
 import ProductGrid from "@/components/home/ProductGrid";
+import ProductCatalogue from "@/components/products/ProductCatalogue";
 import productsData from "@/data/products.json";
 import type { ProductsByCategory } from "@/data/types";
+import { getProductCatalogue } from "@/lib/products";
 import { capitalize } from "@/utils/utils";
 
 const products = productsData as ProductsByCategory;
@@ -53,8 +54,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 export default async function AllProductsPage({ params }: ProductPageProps) {
     const { product } = await params;
-    // Local static data — products for this category baked into the static HTML.
-    // To re-add Sanity later: `client.fetch(PRODUCTS_QUERY, { category: product })`.
+    const catalogue = await getProductCatalogue();
+
+    // Structured data still comes from the local product list.
     const items = products[product] ?? [];
     const title = capitalize(product);
     const firstImage = items[0]?.image ?? "https://espaciodiseno.com.ph/images/lounge.jpg";
@@ -97,38 +99,14 @@ export default async function AllProductsPage({ params }: ProductPageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(productCategoryJsonLd) }}
             />
-            <main className="flex flex-col">
-                <div className="mt-24 mb-20">
-                    <ProductGrid />
-                </div>
-                <div className="mb-14 px-6 lg:px-36">
-                    <h2 className="font-montserrat text-4xl tracking-normal">{title}</h2>
-                </div>
-                <div className="mb-20 px-6 lg:px-36">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-                        {items.map((item) => (
-                            <div
-                                key={item._id}
-                                className="relative group rounded-[10px] cursor-pointer overflow-hidden border border-light-grey/15"
-                            >
-                                {item.image ? (
-                                    <img
-                                        src={item.image}
-                                        alt={item.name}
-                                        className="object-cover w-full h-full top-0 left-0 opacity-90 -z-10 group-hover:opacity-100"
-                                    />
-                                ) : null}
-                                <div className="card-content absolute bottom-0 left-0 w-full bg-white/60">
-                                    <h3 className="uppercase tracking-widest ml-8 mb-5 mt-3">
-                                        {item.name}
-                                    </h3>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+            <main className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
+                <ProductGrid compact />
+                <ProductCatalogue
+                    title={title}
+                    products={catalogue.products.filter((p) => p.categorySlug === product)}
+                    groups={catalogue.groups.filter((g) => g.slug === product)}
+                />
             </main>
-            <CallToAction />
         </>
     );
 }
