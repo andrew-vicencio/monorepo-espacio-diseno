@@ -13,7 +13,8 @@ import {
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 import ProjectSlideshow, { type Slide } from "@/components/portfolio/ProjectSlideshow";
-import ProjectDescription from "@/components/portfolio/ProjectDescription";
+import ExpandableText from "@/components/General/ExpandableText";
+import PageHero from "@/components/General/PageHero";
 
 type BodyBlock = {
     _type: string;
@@ -141,50 +142,24 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
 
     return (
         <main>
-            <motion.section
-                className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36"
-                initial="hidden"
-                animate="visible"
-                variants={{
-                    visible: { transition: { delayChildren: 0.2, staggerChildren: 0.15 } },
-                }}
+            <PageHero
+                title="Our Portfolio"
+                image="/images/projects/intro.webp"
+                imagePosition="object-bottom"
             >
-                <motion.img
-                    src="/images/projects/intro.webp"
-                    alt=""
-                    className="absolute inset-0 -z-10 w-full h-full object-cover object-bottom"
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 1.6, ease: "easeOut" }}
-                />
-                <div className="absolute inset-0 -z-10 bg-black/60" />
-
-                <motion.h1
-                    variants={SlideUp}
-                    className="font-source-sans text-white uppercase tracking-[0.25em] text-sm md:text-base xl:text-lg font-normal"
-                >
-                    Our Portfolio
-                </motion.h1>
-                <motion.div
-                    variants={SlideUp}
-                    className="font-source-sans text-white/85 text-sm lg:text-base xl:text-lg leading-7 xl:leading-8 tracking-wide flex flex-col gap-3 max-w-6xl"
-                >
-                    <p>
-                        At Espacio Diseño, we take great pride in our impressive track record, with
-                        a remarkable{" "}
-                        <strong className="text-white font-semibold">
-                            80% rate of repeat clients
-                        </strong>
-                        . This has also led to numerous referrals, as satisfied clients recommend us
-                        to other companies, further expanding our network and reinforcing our
-                        standing as a trusted fit-out and furniture contractor within the industry.
-                    </p>
-                    <p className="italic">
-                        This enduring trust has established us as a reliable partner for our clients
-                        during every milestone, whether it be expansion, relocation, or renovation.
-                    </p>
-                </motion.div>
-            </motion.section>
+                <p>
+                    At Espacio Diseño, we take great pride in our impressive track record, with a
+                    remarkable{" "}
+                    <strong className="text-white font-semibold">80% rate of repeat clients</strong>
+                    . This has also led to numerous referrals, as satisfied clients recommend us to
+                    other companies, further expanding our network and reinforcing our standing as a
+                    trusted fit-out and furniture contractor within the industry.
+                </p>
+                <p className="italic">
+                    This enduring trust has established us as a reliable partner for our clients
+                    during every milestone, whether it be expansion, relocation, or renovation.
+                </p>
+            </PageHero>
 
             {/* Featured projects */}
             {featured.length > 0 && (
@@ -260,7 +235,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                             </h3>
                                         </div>
                                         {paragraphs.length > 0 && (
-                                            <ProjectDescription paragraphs={paragraphs} />
+                                            <ExpandableText paragraphs={paragraphs} />
                                         )}
                                     </motion.div>
                                 </motion.div>

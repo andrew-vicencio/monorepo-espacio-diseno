@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-// Long descriptions are capped with a Read more toggle.
-const ProjectDescription = ({ paragraphs }: { paragraphs: string[] }) => {
+// Long text is capped with a Read more toggle.
+const ExpandableText = ({ paragraphs }: { paragraphs: string[] }) => {
     const textRef = useRef<HTMLDivElement>(null);
     const [expanded, setExpanded] = useState(false);
     const [overflows, setOverflows] = useState(false);
@@ -46,4 +46,4 @@ const ProjectDescription = ({ paragraphs }: { paragraphs: string[] }) => {
     );
 };
 
-export default ProjectDescription;
+export default ExpandableText;
