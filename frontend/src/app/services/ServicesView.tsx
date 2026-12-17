@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import CallToAction from "@/components/General/CTA/CallToAction";
+import ExpandableText from "@/components/General/ExpandableText";
+import PageHero from "@/components/General/PageHero";
 import { motion } from "framer-motion";
 import {
     FadeIn,
@@ -9,6 +11,7 @@ import {
     SlideDown,
     SlideLeft,
     SlideRight,
+    SlideUp,
     Stagger,
 } from "@/components/animations/animations";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -157,41 +160,20 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
     return (
         <>
             <main>
-                {/* Hero banner */}
-                <div className="flex flex-col md:flex-row min-h-[50vh]">
-                    <div className="lg:max-w-[60vw] bg-espacio-red flex-shrink-0">
-                        <div className="flex flex-col p-8 md:p-12 md:pl-24 lg:pl-36 gap-8 text-white h-full justify-center">
-                            <div>
-                                <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
-                                    What We Offer
-                                </p>
-                                <h1 className="font-montserrat font-bold text-5xl md:text-6xl">
-                                    Services
-                                </h1>
-                            </div>
-                            <p className="font-source-sans leading-7 tracking-wide text-white/90 max-w-xl">
-                                Espacio Diseño, Inc is a proudly homegrown Filipino design and
-                                fit-out contractor, specializing in creating innovative and
-                                functional corporate and commercial environments. With deep roots in
-                                the local design landscape, we have also established ourselves as a
-                                premier provider of Ergonomic, Modular &amp; Customized Furniture.
-                                Our commitment to quality and precision is reflected in every
-                                project we undertake — whether it&apos;s designing modern office
-                                environments or delivering tailored furniture solutions that meet
-                                our clients&apos; unique needs. From design concept development and
-                                space planning to material selection and sourcing, we handle every
-                                stage of the design process with meticulous attention to detail.
-                            </p>
-                        </div>
-                    </div>
-                    <div className="flex-1 min-h-[40vh] md:min-h-full relative overflow-hidden">
-                        <img
-                            src="/images/services/Photo Intro Services.jpg"
-                            alt="Espacio Diseño interior design and fit-out services Philippines"
-                            className="h-full w-full object-cover"
-                        />
-                    </div>
-                </div>
+                <PageHero title="Our Services" image="/images/services/Photo Intro Services.jpg">
+                    <p>
+                        Espacio Diseño, Inc is a proudly homegrown Filipino design and fit-out
+                        contractor, specializing in creating innovative and functional corporate and
+                        commercial environments. With deep roots in the local design landscape, we
+                        have also established ourselves as a premier provider of Ergonomic, Modular
+                        &amp; Customized Furniture. Our commitment to quality and precision is
+                        reflected in every project we undertake — whether it&apos;s designing modern
+                        office environments or delivering tailored furniture solutions that meet our
+                        clients&apos; unique needs. From design concept development and space
+                        planning to material selection and sourcing, we handle every stage of the
+                        design process with meticulous attention to detail.
+                    </p>
+                </PageHero>
 
                 {/* Unmatched Advantages */}
                 <section
@@ -245,55 +227,53 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
 
                 {/* Services detail */}
                 <section
-                    className="flex flex-col gap-20 p-6 md:px-24 lg:px-36 py-20 md:py-28"
+                    className="flex flex-col gap-10 pb-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
                     aria-label="Service details"
                 >
-                    <div>
-                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-3">
-                            Our Services
-                        </p>
-                        <h2 className="font-montserrat font-light text-3xl md:text-4xl">
-                            End-to-End Solutions
-                        </h2>
+                    <motion.h2
+                        className="font-montserrat font-light text-3xl md:text-4xl"
+                        variants={SlideUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={revealViewport}
+                    >
+                        End-to-End Solutions
+                    </motion.h2>
+                    <div className="flex flex-col gap-16">
+                        {resolvedServices.map((service, i) => (
+                            <motion.div
+                                key={i}
+                                className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
+                                variants={Stagger}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={revealViewport}
+                            >
+                                <motion.div
+                                    className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
+                                    variants={i % 2 ? SlideLeft : SlideRight}
+                                >
+                                    <img
+                                        src={service.img}
+                                        alt={service.alt}
+                                        className="w-full h-full object-cover"
+                                        loading="lazy"
+                                    />
+                                </motion.div>
+                                <motion.div
+                                    className="flex-1 flex flex-col gap-6"
+                                    variants={i % 2 ? SlideRight : SlideLeft}
+                                >
+                                    <h3 className="font-montserrat text-lg md:text-xl font-light">
+                                        {service.title}
+                                    </h3>
+                                    {service.description.length > 0 && (
+                                        <ExpandableText paragraphs={service.description} />
+                                    )}
+                                </motion.div>
+                            </motion.div>
+                        ))}
                     </div>
-                    {resolvedServices.map((service, i) => (
-                        <motion.div
-                            key={i}
-                            className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-12 items-center"
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            variants={FadeIn}
-                        >
-                            <motion.div
-                                className={`rounded-xl overflow-hidden shadow-md ${i % 2 === 0 ? "" : "md:order-2"}`}
-                                variants={i % 2 === 0 ? SlideRight : SlideLeft}
-                            >
-                                <img
-                                    src={service.img}
-                                    alt={service.alt}
-                                    className="w-full h-full object-cover"
-                                    loading="lazy"
-                                />
-                            </motion.div>
-                            <motion.div
-                                className="col-span-2 flex flex-col justify-center gap-6"
-                                variants={SlideDown}
-                            >
-                                <h3 className="text-2xl md:text-3xl font-montserrat font-semibold">
-                                    {service.title}
-                                </h3>
-                                {service.description.map((desc: string, j: number) => (
-                                    <p
-                                        key={j}
-                                        className="font-source-sans leading-8 tracking-wide text-dark-grey"
-                                    >
-                                        {desc}
-                                    </p>
-                                ))}
-                            </motion.div>
-                        </motion.div>
-                    ))}
                 </section>
             </main>
             <CallToAction />
