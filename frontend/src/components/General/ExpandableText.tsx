@@ -2,8 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-// Long text is capped with a Read more toggle.
-const ExpandableText = ({ paragraphs }: { paragraphs: string[] }) => {
+// Long text is capped with a Read more toggle; fadeClassName must match the background.
+const ExpandableText = ({
+    paragraphs,
+    fadeClassName = "from-white",
+}: {
+    paragraphs: string[];
+    fadeClassName?: string;
+}) => {
     const textRef = useRef<HTMLDivElement>(null);
     const [expanded, setExpanded] = useState(false);
     const [overflows, setOverflows] = useState(false);
@@ -30,7 +36,9 @@ const ExpandableText = ({ paragraphs }: { paragraphs: string[] }) => {
                     <p key={i}>{text}</p>
                 ))}
                 {overflows && !expanded && (
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
+                    <div
+                        className={`absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t ${fadeClassName} to-transparent`}
+                    />
                 )}
             </div>
             {overflows && (

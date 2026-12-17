@@ -15,6 +15,7 @@ module.exports = {
                 "light-grey": "#999",
                 "dark-grey": "#666",
                 "iced-green": "#edf5eb",
+                nude: "#f9efe9",
                 background: "hsl(var(--background))",
                 foreground: "hsl(var(--foreground))",
                 card: {

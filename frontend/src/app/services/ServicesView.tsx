@@ -85,6 +85,52 @@ const staticServices: Service[] = [
 
 type ResolvedService = { title: string; description: string[]; img?: string; alt: string };
 
+// Every other row sits on a floating cream band that fades in with its content.
+const ServiceRow = ({ service, index }: { service: ResolvedService; index: number }) => {
+    const hasBand = index % 2 === 1;
+
+    return (
+        <motion.div
+            className={`relative flex flex-col lg:flex-row items-center gap-8 lg:gap-12 ${index === 0 ? "pt-10 md:pt-14" : "pt-14 md:pt-20"} pb-14 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36 ${hasBand ? "z-10" : ""}`}
+            variants={Stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
+        >
+            {hasBand && (
+                <motion.div
+                    aria-hidden
+                    className="absolute inset-0 -z-10 bg-nude shadow-[0_0_48px_-4px_rgba(236,32,39,0.3),0_0_16px_-2px_rgba(0,0,0,0.12)]"
+                    variants={FadeIn}
+                />
+            )}
+            <motion.div
+                className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${hasBand ? "lg:order-2" : ""}`}
+                variants={hasBand ? SlideLeft : SlideRight}
+            >
+                <img
+                    src={service.img}
+                    alt={service.alt}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                />
+            </motion.div>
+            <motion.div
+                className="flex-1 flex flex-col gap-6"
+                variants={hasBand ? SlideRight : SlideLeft}
+            >
+                <h3 className="font-montserrat text-lg md:text-xl font-light">{service.title}</h3>
+                {service.description.length > 0 && (
+                    <ExpandableText
+                        paragraphs={service.description}
+                        fadeClassName={hasBand ? "from-nude" : "from-white"}
+                    />
+                )}
+            </motion.div>
+        </motion.div>
+    );
+};
+
 const ServicesView = ({ services }: { services?: SanityService[] }) => {
     const resolvedServices: ResolvedService[] =
         services && services.length > 0
@@ -226,12 +272,9 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
                 </section>
 
                 {/* Services detail */}
-                <section
-                    className="flex flex-col gap-10 pb-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
-                    aria-label="Service details"
-                >
+                <section className="flex flex-col pb-16 md:pb-20" aria-label="Service details">
                     <motion.h2
-                        className="font-montserrat font-light text-3xl md:text-4xl"
+                        className="font-montserrat font-light text-3xl md:text-4xl px-6 md:px-12 xl:px-24 2xl:px-36"
                         variants={SlideUp}
                         initial="hidden"
                         whileInView="visible"
@@ -239,39 +282,9 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
                     >
                         End-to-End Solutions
                     </motion.h2>
-                    <div className="flex flex-col gap-16">
+                    <div className="flex flex-col">
                         {resolvedServices.map((service, i) => (
-                            <motion.div
-                                key={i}
-                                className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
-                                variants={Stagger}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={revealViewport}
-                            >
-                                <motion.div
-                                    className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
-                                    variants={i % 2 ? SlideLeft : SlideRight}
-                                >
-                                    <img
-                                        src={service.img}
-                                        alt={service.alt}
-                                        className="w-full h-full object-cover"
-                                        loading="lazy"
-                                    />
-                                </motion.div>
-                                <motion.div
-                                    className="flex-1 flex flex-col gap-6"
-                                    variants={i % 2 ? SlideRight : SlideLeft}
-                                >
-                                    <h3 className="font-montserrat text-lg md:text-xl font-light">
-                                        {service.title}
-                                    </h3>
-                                    {service.description.length > 0 && (
-                                        <ExpandableText paragraphs={service.description} />
-                                    )}
-                                </motion.div>
-                            </motion.div>
+                            <ServiceRow key={i} service={service} index={i} />
                         ))}
                     </div>
                 </section>
