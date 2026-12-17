@@ -25,6 +25,15 @@ export const product = defineType({
             to: [{ type: "productCategory" }],
         }),
         defineField({
+            name: "tags",
+            title: "Tags",
+            type: "array",
+            of: [{ type: "string" }],
+            options: { layout: "tags" },
+            description:
+                "Filters on the products page, listed under this product's category, e.g. Task, Executive.",
+        }),
+        defineField({
             name: "image",
             title: "Image",
             type: "image",

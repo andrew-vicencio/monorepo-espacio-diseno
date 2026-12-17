@@ -50,6 +50,8 @@ export interface Project {
 export interface ProductItem {
     _id: string;
     name: string;
+    /** Filter tags on the products page, grouped under the product's category. */
+    tags?: string[];
     slug: Slug;
     /** Local image path under `public/`. Will become a Sanity image object later. */
     image: string;
