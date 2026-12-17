@@ -1,0 +1,292 @@
+{
+    "banner": {
+        "src": "/images/about/banner.jpg",
+        "alt": "Espacio Diseño office interior design Philippines"
+    },
+    "title": "About Us",
+    "tagline": {
+        "heading": "Your Space,\nOur Masterpiece.",
+        "text": "Together, let's create a space that truly reflects your identity."
+    },
+    "storyImage": {
+        "src": "/images/about/office.png",
+        "alt": "Espacio Diseño office interior"
+    },
+    "story": [
+        {
+            "_type": "block",
+            "_key": "k1",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+                {
+                    "_type": "span",
+                    "_key": "k2",
+                    "text": "At Espacio Diseño, we believe that every space has the potential to inspire and elevate both creativity and productivity. Founded in 2005, we have dedicated ourselves to transforming environments into remarkable masterpieces that reflect the vision, brand identity and values of our clients. What started as a small endeavor has grown into a reputable furniture, design and fit-out firm, recognized for our innovative approach, transparency throughout the project, and unwavering commitment to ensure our clients are happy and satisfied with our work.",
+                    "marks": []
+                }
+            ]
+        },
+        {
+            "_type": "block",
+            "_key": "k3",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+                {
+                    "_type": "span",
+                    "_key": "k4",
+                    "text": "Over the years, we have successfully executed numerous projects across various industries, consistently exceeding client expectations. We pride ourselves on going above and beyond to deliver tailored design space solutions that enhance functionality while showcasing remarkable design and craftmanship. By closely listening to our clients' needs and specifications, we ensure that every space we create aligns with their vision, boost productivity and reflect their identity.",
+                    "marks": []
+                }
+            ]
+        },
+        {
+            "_type": "block",
+            "_key": "k5",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+                {
+                    "_type": "span",
+                    "_key": "k6",
+                    "text": "As we have grown, so has our expertise. We embrace the latest design trends and technologies, continually refining our methods to deliver exceptional results for our projects. Our dedicated team collaborates with you at every step, ensuring that each detail supports your vision.",
+                    "marks": []
+                }
+            ]
+        }
+    ],
+    "values": {
+        "title": "Our Company Values",
+        "items": [
+            {
+                "title": "Integrity & Transparency",
+                "description": "We uphold ethical practices in everything that we do."
+            },
+            {
+                "title": "Creativity & Innovation",
+                "description": "We apply our expertise and strategic thinking in providing original ideas & creative designs."
+            },
+            {
+                "title": "Reliability & Trustworthiness",
+                "description": "We consistently deliver our commitments, and meet deadlines on time."
+            },
+            {
+                "title": "Teamwork",
+                "description": "We collaborate in unity & harmony towards a happy working environment."
+            },
+            {
+                "title": "We Care",
+                "description": "We care for our company, our customers, our employees, the environment and our communities."
+            }
+        ]
+    },
+    "careersBand": {
+        "heading": "Be part of a\nwinning team",
+        "button": {
+            "label": "See Open Positions",
+            "href": "/careers"
+        }
+    },
+    "communityImage": {
+        "src": "/images/about/community-break.jpg",
+        "alt": "Espacio Diseño community engagement activities"
+    },
+    "community": {
+        "title": "Community Engagement",
+        "text": [
+            {
+                "_type": "block",
+                "_key": "k7",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                    {
+                        "_type": "span",
+                        "_key": "k8",
+                        "text": "We sincerely express our heartfelt gratitude for the blessings we have received over the years. We are honored to have earned the trust of numerous corporations that have chosen us to implement their projects. The more projects awarded to us, the greater our capacity to extend our support to the community. In appreciation of this trust, we believe in sharing our blessings by ",
+                        "marks": []
+                    },
+                    {
+                        "_type": "span",
+                        "_key": "k9",
+                        "text": "PAYING IT FORWARD",
+                        "marks": ["strong"]
+                    },
+                    {
+                        "_type": "span",
+                        "_key": "k10",
+                        "text": " to uplift and empower our society. Through partnerships with civic or humanitarian organizations and NGOs, we strive to inspire change and build a brighter future for all.",
+                        "marks": []
+                    }
+                ]
+            }
+        ]
+    },
+    "events": [
+        {
+            "src": "/images/about/community/community-01.jpg",
+            "alt": "Rotary Club of Taguig West members at an End Polio Now event"
+        },
+        {
+            "src": "/images/about/community/community-02.jpg",
+            "alt": "Volunteers with donated goods at a community outreach"
+        },
+        {
+            "src": "/images/about/community/community-17.jpg",
+            "alt": "Christmas gift giving at an elementary school"
+        },
+        {
+            "src": "/images/about/community/community-10.jpg",
+            "alt": "Volunteers handing out school bags"
+        },
+        {
+            "src": "/images/about/community/community-11.jpg",
+            "alt": "Tree planting at a community outreach"
+        },
+        {
+            "src": "/images/about/community/community-09.jpg",
+            "alt": "Donated rice and supplies ready for distribution"
+        },
+        {
+            "src": "/images/about/community/community-13.jpg",
+            "alt": "Children greeting volunteers at a school outreach"
+        },
+        {
+            "src": "/images/about/community/community-05.jpg",
+            "alt": "A child opening a gift at a community event"
+        },
+        {
+            "src": "/images/about/community/community-16.jpg",
+            "alt": "Students at a school outreach program"
+        },
+        {
+            "src": "/images/about/community/community-04.jpg",
+            "alt": "Guests at an art exhibit"
+        },
+        {
+            "src": "/images/about/community/community-12.jpg",
+            "alt": "Children and volunteers at a school outreach"
+        },
+        {
+            "src": "/images/about/community/community-18.jpg",
+            "alt": "Children with gifts at a community outreach"
+        },
+        {
+            "src": "/images/about/community/community-06.jpg",
+            "alt": "Guests at an art exhibit"
+        }
+    ],
+    "engagements": [
+        {
+            "title": "Child Sponsorship",
+            "text": [
+                {
+                    "_type": "block",
+                    "_key": "k11",
+                    "style": "normal",
+                    "markDefs": [],
+                    "children": [
+                        {
+                            "_type": "span",
+                            "_key": "k12",
+                            "text": "We proudly sponsor 11 children through World Vision, ensuring they have access to basic necessities, such as food, clean water, education and health care. By investing in their futures, we aim to break the cycle of poverty and empower the next generation to reach their full potential.",
+                            "marks": []
+                        }
+                    ]
+                }
+            ],
+            "photos": [
+                {
+                    "src": "/images/about/child-sponsorship.jpg",
+                    "alt": "Espacio Diseño child sponsorship through World Vision"
+                },
+                {
+                    "src": "/images/about/community/community-14.jpg",
+                    "alt": "The Espacio Diseño team with World Vision"
+                },
+                {
+                    "src": "/images/about/community/community-15.jpg",
+                    "alt": "Espacio Diseño with World Vision representatives"
+                }
+            ]
+        },
+        {
+            "title": "Featured Engagement",
+            "text": [
+                {
+                    "_type": "block",
+                    "_key": "k13",
+                    "style": "normal",
+                    "markDefs": [],
+                    "children": [
+                        {
+                            "_type": "span",
+                            "_key": "k14",
+                            "text": "A short description of this engagement: who we partnered with, what we did and the difference it made.",
+                            "marks": []
+                        }
+                    ]
+                }
+            ],
+            "photos": [
+                {
+                    "src": "/images/about/community/community-03.jpg",
+                    "alt": "Students and volunteers at a school outreach"
+                },
+                {
+                    "src": "/images/about/community/community-07.jpg",
+                    "alt": "Volunteers giving school bags at Taloy Elementary School"
+                },
+                {
+                    "src": "/images/about/community/community-08.jpg",
+                    "alt": "School bag distribution at an elementary school"
+                }
+            ]
+        }
+    ],
+    "decorativeImage": {
+        "src": "/images/about/break.png"
+    },
+    "affiliations": {
+        "title": "Affiliations",
+        "items": [
+            {
+                "name": "World Vision",
+                "logo": {
+                    "src": "/images/about/affiliations/worldvision.png"
+                },
+                "description": "A short description of our work with World Vision."
+            },
+            {
+                "name": "Rotary Club of Taguig West",
+                "logo": {
+                    "src": "/images/about/affiliations/rotary.png"
+                },
+                "description": "A short description of our work with Rotary Club of Taguig West."
+            },
+            {
+                "name": "British Chamber of Commerce",
+                "logo": {
+                    "src": "/images/about/affiliations/british-chamber.png"
+                },
+                "description": "A short description of our work with British Chamber of Commerce."
+            },
+            {
+                "name": "Global Woman Club of Manila",
+                "logo": {
+                    "src": "/images/about/affiliations/global-woman-club.png"
+                },
+                "description": "A short description of our work with Global Woman Club of Manila."
+            }
+        ]
+    },
+    "seo": {
+        "title": "About Us",
+        "description": "Learn about Espacio Diseño, Inc. — a homegrown Filipino interior design and fit-out contractor with over a decade of experience transforming corporate and commercial spaces across the Philippines.",
+        "shareImage": {
+            "src": "/images/about/banner.jpg",
+            "alt": "Espacio Diseño team and office"
+        }
+    }
+}

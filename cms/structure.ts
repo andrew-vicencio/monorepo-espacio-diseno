@@ -1,7 +1,7 @@
-import { CogIcon, DocumentsIcon, HomeIcon } from "@sanity/icons";
+import { CogIcon, DocumentsIcon, HomeIcon, InfoOutlineIcon } from "@sanity/icons";
 import type { ListItemBuilder, StructureBuilder, StructureResolver } from "sanity/structure";
 
-export const singletonTypes = new Set(["siteSettings", "homePage"]);
+export const singletonTypes = new Set(["siteSettings", "homePage", "aboutPage"]);
 
 // The list item id must differ from the document id, or the item disappears.
 const singleton = (S: StructureBuilder, type: string, title: string, icon: typeof CogIcon) =>
@@ -19,9 +19,10 @@ export const structure: StructureResolver = (S) =>
         .title("Content")
         .items([
             singleton(S, "siteSettings", "Site Settings", CogIcon),
-            folder(S, "Pages", [singleton(S, "homePage", "Home Page", HomeIcon)]).icon(
-                DocumentsIcon,
-            ),
+            folder(S, "Pages", [
+                singleton(S, "homePage", "Home Page", HomeIcon),
+                singleton(S, "aboutPage", "About Page", InfoOutlineIcon),
+            ]).icon(DocumentsIcon),
             S.divider(),
             folder(S, "Editorial", [
                 S.documentTypeListItem("post").title("Posts"),

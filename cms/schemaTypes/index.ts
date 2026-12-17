@@ -1,4 +1,5 @@
 import { blockContent } from "./blockContent";
+import { aboutPage } from "./aboutPage";
 import { homePage } from "./homePage";
 import { post } from "./post";
 import { project } from "./project";
@@ -10,13 +11,16 @@ import { client } from "./client";
 import { siteSettings } from "./siteSettings";
 import { pageLink } from "./pageLink";
 import { seo } from "./seo";
+import { simpleText } from "./simpleText";
 
 export const schemaTypes = [
     blockContent,
     pageLink,
     seo,
+    simpleText,
     siteSettings,
     homePage,
+    aboutPage,
     post,
     project,
     productCategory,

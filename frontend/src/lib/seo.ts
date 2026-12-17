@@ -29,5 +29,7 @@ export async function pageMetadata(seo: Seo, path: string): Promise<Metadata> {
             url,
             images: [{ url: image.src, width: 1200, height: 630, alt: image.alt }],
         },
+        // Other pages build their Twitter tags from Open Graph; Home keeps the site-wide ones.
+        ...(path ? { twitter: { card: "summary_large_image" } } : {}),
     };
 }
