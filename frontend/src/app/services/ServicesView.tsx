@@ -12,17 +12,27 @@ import {
     Stagger,
 } from "@/components/animations/animations";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { library } from "@fortawesome/fontawesome-svg-core";
-import { fas } from "@fortawesome/free-solid-svg-icons";
+import {
+    faArrowsSplitUpAndLeft,
+    faClipboardCheck,
+    faCompassDrafting,
+    faListCheck,
+    faMagnifyingGlassChart,
+    faPenFancy,
+    faRankingStar,
+    faRulerCombined,
+    type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 
 export interface Service {
     title: string;
     description: string[];
-    image?: string;
     img?: string;
 }
+
+type Advantage = { icon: IconDefinition; title: string; description: string[] };
 
 type SanityService = {
     _id: string;
@@ -30,8 +40,6 @@ type SanityService = {
     description?: string[];
     image?: SanityImageSource & { alt?: string };
 };
-
-library.add(fas);
 
 const staticServices: Service[] = [
     {
@@ -87,58 +95,58 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
               }))
             : staticServices.map((s) => ({ ...s, alt: s.title }));
 
-    const advantages: Service[] = [
+    const advantages: Advantage[] = [
         {
-            image: "fa-solid fa-list-check",
+            icon: faListCheck,
             title: "Track Record",
             description: [
                 "We have been in the business since 2005, gaining valuable knowledge and experience in designing and building a variety of work environments and space solutions. Our expertise allows us to deliver high-quality work and handle complex projects efficiently.",
             ],
         },
         {
-            image: "fa-solid fa-pen-fancy",
+            icon: faPenFancy,
             title: "Design Creativity",
             description: [
                 "We have our own team of talented designers and architects. They possess a strong design sense and the ability to create innovative and visually appealing spaces. We do not outsource the design process.",
             ],
         },
         {
-            image: "fa-solid fa-ruler-combined",
+            icon: faRulerCombined,
             title: "Construction & Project Management Excellence",
             description: [
                 "With efficient business processes and strong coordination skills, we ensure that projects are delivered on time and to our client's satisfaction.",
             ],
         },
         {
-            image: "fa-solid fa-compass-drafting",
+            icon: faCompassDrafting,
             title: "Quality Craftmanship & Materials",
             description: [
                 "We prioritize the use of high-quality materials and excellent craftsmanship in the construction phase of the project.",
             ],
         },
         {
-            image: "fa-solid fa-ranking-star",
+            icon: faRankingStar,
             title: "Customer Satisfaction",
             description: [
                 "We highly value customer satisfaction and strive to exceed client expectations. We maintain strong relationships with clients, seek feedback, and make improvements based on their input.",
             ],
         },
         {
-            image: "fa-solid fa-arrows-split-up-and-left",
+            icon: faArrowsSplitUpAndLeft,
             title: "Adaptability & Flexibility",
             description: [
                 "We can handle various types of projects, accommodate changes and modifications, and adjust our approach based on client feedback or unforeseen circumstances.",
             ],
         },
         {
-            image: "fa-solid fa-magnifying-glass-chart",
+            icon: faMagnifyingGlassChart,
             title: "Transparency and Integrity",
             description: [
                 "We provide clear and detailed project proposals and contracts. We are also honest and upfront about any challenges or limitations that may arise during construction.",
             ],
         },
         {
-            image: "fa-solid fa-clipboard-check",
+            icon: faClipboardCheck,
             title: "Compliance and Regulations",
             description: [
                 "We ensure compliance of building codes, construction guidelines, and safety regulations.",
@@ -213,7 +221,7 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
                         </motion.p>
                     </motion.div>
                     <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-                        {advantages.map(({ image, title, description }, i) => (
+                        {advantages.map(({ icon, title, description }, i) => (
                             // Own trigger per item, so each row fades in together.
                             <motion.li
                                 key={i}
@@ -224,10 +232,7 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
                                 viewport={revealViewport}
                             >
                                 <div className="h-16 lg:h-20 flex justify-center items-center">
-                                    <FontAwesomeIcon
-                                        className="text-4xl lg:text-5xl"
-                                        icon={image as never}
-                                    />
+                                    <FontAwesomeIcon className="text-4xl lg:text-5xl" icon={icon} />
                                 </div>
                                 <h3 className="font-montserrat uppercase text-base font-light tracking-widest">
                                     {title}
