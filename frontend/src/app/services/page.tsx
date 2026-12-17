@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServicesView from "./ServicesView";
 import { getServices } from "@/lib/queries";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export const metadata: Metadata = {
     title: "Services",
@@ -29,6 +30,6 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-    const services = await getServices();
-    return <ServicesView services={services} />;
+    const [services, { consultation }] = await Promise.all([getServices(), getSiteSettings()]);
+    return <ServicesView services={services} consultation={consultation} />;
 }

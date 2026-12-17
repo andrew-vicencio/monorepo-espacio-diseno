@@ -5,6 +5,7 @@ import { getInsights } from "@/lib/posts";
 import ArticleBody from "@/components/insights/ArticleBody";
 import PostCard, { PostDate } from "@/components/insights/PostCard";
 import CallToAction from "@/components/General/CTA/CallToAction";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 const SITE_URL = "https://espaciodiseno.com.ph";
 const pagePadding = "px-6 md:px-12 xl:px-24 2xl:px-36";
@@ -64,7 +65,10 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
 
 export default async function ArticlePage({ params }: InsightPageProps) {
     const { insight } = await params;
-    const { post, related } = await getData(insight);
+    const [{ post, related }, { consultation }] = await Promise.all([
+        getData(insight),
+        getSiteSettings(),
+    ]);
 
     if (!post) notFound();
 
@@ -161,7 +165,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                     </section>
                 )}
             </main>
-            <CallToAction />
+            <CallToAction consultation={consultation} />
         </>
     );
 }

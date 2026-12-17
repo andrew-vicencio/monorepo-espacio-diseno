@@ -4,15 +4,16 @@ import * as React from "react";
 import "./styles.css";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import type { HomeHero } from "@/lib/homePage";
 
-const HeroComponent = () => {
-    const vid = "https://pub-61f3ed2bee1d4cb4a3d805820ec2d524.r2.dev/hero.webm";
+const HeroComponent = ({ hero }: { hero: HomeHero }) => {
+    const { eyebrow, heading, text, primaryButton, secondaryButton, videoUrl } = hero;
 
     return (
         <div className="relative [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]">
             <div className="relative w-full h-svh overflow-hidden">
                 <video loop autoPlay muted playsInline className="w-full h-full object-cover">
-                    <source src={vid} type="video/webm" />
+                    <source src={videoUrl} type="video/webm" />
                 </video>
 
                 {/* Dark gradient overlay for text contrast */}
@@ -26,37 +27,45 @@ const HeroComponent = () => {
                     transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
                 >
                     <div className="max-w-2xl">
-                        <p className="font-source-sans text-espacio-green uppercase tracking-[0.25em] text-sm md:text-base font-semibold mb-3">
-                            Interior Design &amp; Fit-Out Philippines
-                        </p>
+                        {eyebrow && (
+                            <p className="font-source-sans text-espacio-green uppercase tracking-[0.25em] text-sm md:text-base font-semibold mb-3">
+                                {eyebrow}
+                            </p>
+                        )}
                         <h1
                             className="font-montserrat text-white font-bold leading-tight mb-4"
                             style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
                         >
-                            Your Space,
-                            <br />
-                            Our Masterpiece
+                            {heading.split("\n").map((line, i) => (
+                                <React.Fragment key={i}>
+                                    {i > 0 && <br />}
+                                    {line}
+                                </React.Fragment>
+                            ))}
                         </h1>
-                        <p
-                            className="font-source-sans text-slate-200 font-light leading-relaxed mb-8"
-                            style={{ fontSize: "clamp(1rem, 2vw, 1.25rem)" }}
-                        >
-                            End-to-end interior design and fit-out for offices, retail spaces, and
-                            commercial environments across the Philippines.
-                        </p>
+                        {text && (
+                            <p
+                                className="font-source-sans text-slate-200 font-light leading-relaxed mb-8"
+                                style={{ fontSize: "clamp(1rem, 2vw, 1.25rem)" }}
+                            >
+                                {text}
+                            </p>
+                        )}
                         <div className="flex flex-col sm:flex-row gap-4">
                             <Link
-                                href="/contact-us"
+                                href={primaryButton.href}
                                 className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
                             >
-                                Book a Free Consultation
+                                {primaryButton.label}
                             </Link>
-                            <Link
-                                href="/portfolio"
-                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white rounded-md px-8 py-4 border-2 border-white hover:bg-white hover:text-black transition-colors duration-200"
-                            >
-                                View Our Work
-                            </Link>
+                            {secondaryButton && (
+                                <Link
+                                    href={secondaryButton.href}
+                                    className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white rounded-md px-8 py-4 border-2 border-white hover:bg-white hover:text-black transition-colors duration-200"
+                                >
+                                    {secondaryButton.label}
+                                </Link>
+                            )}
                         </div>
                     </div>
                 </motion.div>

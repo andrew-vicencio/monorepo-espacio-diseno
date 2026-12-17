@@ -3,21 +3,13 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { revealViewport, SlideLeft, SlideRight, Stagger } from "@/components/animations/animations";
-import type { SanityImageSource } from "@sanity/image-url";
-import { urlFor } from "@/lib/sanityImage";
+import type { Consultation } from "@/lib/siteSettings";
 
 import { Description, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import ContactForm from "../contact-form/index";
 
-interface CallToActionProps {
-    ctaImage?: (SanityImageSource & { alt?: string }) | null;
-}
-
-const CallToAction = ({ ctaImage }: CallToActionProps) => {
-    const imageSrc = ctaImage
-        ? urlFor(ctaImage).width(900).format("webp").quality(80).url()
-        : "/images/CTA.jpg";
-    const imageAlt = ctaImage?.alt ?? "Espacio Diseño interior design consultation";
+const CallToAction = ({ consultation }: { consultation: Consultation }) => {
+    const { eyebrow, heading, text, buttonLabel, image, formTitle, formText } = consultation;
     let [open, setIsOpen] = useState(false);
 
     return (
@@ -36,23 +28,26 @@ const CallToAction = ({ ctaImage }: CallToActionProps) => {
                         className="w-full lg:w-2/5 flex flex-col gap-6"
                     >
                         <div>
-                            <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
-                                Ready to Start?
-                            </p>
+                            {eyebrow && (
+                                <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
+                                    {eyebrow}
+                                </p>
+                            )}
                             <h2 className="font-montserrat font-light leading-tight text-4xl xl:text-5xl">
-                                Let&apos;s discuss your space.
+                                {heading}
                             </h2>
                         </div>
-                        <p className="font-source-sans text-white/85 leading-relaxed text-lg">
-                            Whether it&apos;s an expansion, relocation, or renovation — our team is
-                            ready to bring your vision to life.
-                        </p>
+                        {text && (
+                            <p className="font-source-sans text-white/85 leading-relaxed text-lg">
+                                {text}
+                            </p>
+                        )}
                         <div className="flex flex-col sm:flex-row gap-4 pt-2">
                             <button
                                 className="font-source-sans font-semibold uppercase tracking-wider text-sm text-espacio-red bg-white rounded-md px-7 py-4 border-2 border-white hover:bg-transparent hover:text-white transition-colors duration-200"
                                 onClick={() => setIsOpen(true)}
                             >
-                                Book a Consultation
+                                {buttonLabel}
                             </button>
                         </div>
                     </motion.div>
@@ -61,8 +56,8 @@ const CallToAction = ({ ctaImage }: CallToActionProps) => {
                         className="flex-1 max-h-[40vh] w-full rounded-tl-xl rounded-tr-[90px] rounded-br-xl rounded-bl-[90px] overflow-hidden shadow-2xl border-2 border-white/20"
                     >
                         <img
-                            src={imageSrc}
-                            alt={imageAlt}
+                            src={image.src}
+                            alt={image.alt}
                             className="w-full max-h-[40vh] object-cover object-[50%_80%]"
                             loading="lazy"
                         />
@@ -76,12 +71,13 @@ const CallToAction = ({ ctaImage }: CallToActionProps) => {
                         <div className="flex justify-between items-start">
                             <div>
                                 <DialogTitle className="font-montserrat font-bold text-2xl md:text-4xl uppercase">
-                                    Reach Out for a Consultation
+                                    {formTitle}
                                 </DialogTitle>
-                                <Description className="mt-2 font-source-sans text-white/80 text-sm md:text-base">
-                                    Let&apos;s dive into an exploratory discussion on your plan for
-                                    expansion, relocation, or renovation.
-                                </Description>
+                                {formText && (
+                                    <Description className="mt-2 font-source-sans text-white/80 text-sm md:text-base">
+                                        {formText}
+                                    </Description>
+                                )}
                             </div>
                             <button
                                 onClick={() => setIsOpen(false)}

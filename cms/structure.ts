@@ -1,0 +1,39 @@
+import { CogIcon, DocumentsIcon, HomeIcon } from "@sanity/icons";
+import type { ListItemBuilder, StructureBuilder, StructureResolver } from "sanity/structure";
+
+export const singletonTypes = new Set(["siteSettings", "homePage"]);
+
+// The list item id must differ from the document id, or the item disappears.
+const singleton = (S: StructureBuilder, type: string, title: string, icon: typeof CogIcon) =>
+    S.listItem()
+        .title(title)
+        .id(`${type}Singleton`)
+        .icon(icon)
+        .child(S.document().schemaType(type).documentId(type).title(title));
+
+const folder = (S: StructureBuilder, title: string, items: ListItemBuilder[]) =>
+    S.listItem().title(title).child(S.list().title(title).items(items));
+
+export const structure: StructureResolver = (S) =>
+    S.list()
+        .title("Content")
+        .items([
+            singleton(S, "siteSettings", "Site Settings", CogIcon),
+            folder(S, "Pages", [singleton(S, "homePage", "Home Page", HomeIcon)]).icon(
+                DocumentsIcon,
+            ),
+            S.divider(),
+            folder(S, "Editorial", [
+                S.documentTypeListItem("post").title("Posts"),
+                S.documentTypeListItem("project").title("Projects"),
+            ]),
+            folder(S, "Catalogue", [
+                S.documentTypeListItem("product").title("Products"),
+                S.documentTypeListItem("productCategory").title("Categories"),
+                S.documentTypeListItem("service").title("Services"),
+            ]),
+            folder(S, "Clients & Testimonials", [
+                S.documentTypeListItem("client").title("Clients"),
+                S.documentTypeListItem("testimonial").title("Testimonials"),
+            ]),
+        ]);

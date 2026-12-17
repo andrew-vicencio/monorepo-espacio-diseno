@@ -51,10 +51,12 @@ There is no test suite and no linter. Prettier (root `.prettierrc.json`, install
 
 Content comes from two places, and which one a page uses matters:
 
-- **Sanity** (project `lcurog0l`, dataset `production`): home page images (`homePage` singleton), clients, product categories, services, portfolio projects.
-- **Local JSON in `frontend/src/data/`** (typed by `data/types.ts`): insights/blog posts (`posts.json`), product detail pages (`products.json`, keyed by category slug), careers (`jobs.json`). The sitemap also reads these files.
+- **Sanity** (project `lcurog0l`, dataset `production`): site-wide settings (`siteSettings` singleton: contact details, social links, footer text, the consultation banner, default SEO), all Home page copy, images and SEO (`homePage` singleton; its services row shows the `service` documents marked `showOnHome`, and its Furniture heading also heads the products pages), clients, product categories, services, portfolio projects, insights posts (`posts.json` is only their fallback).
+- **Local JSON in `frontend/src/data/`** (typed by `data/types.ts`): product detail pages (`products.json`, keyed by category slug), careers (`jobs.json`). The sitemap also reads these files.
 
-The CMS already has `post`, `product` and `testimonial` schemas, but the frontend does not read them yet — moving the remaining JSON-backed pages to Sanity is the unfinished part of the migration.
+The goal is for every piece of page copy and imagery to be editable in Sanity, so clients can change the site without code changes; text still written into components is the unfinished part of the migration. The CMS already has `product` and `testimonial` schemas, but the frontend does not read them yet.
+
+Singletons follow one pattern: a fetch helper in `frontend/src/lib/` (e.g. `getSiteSettings()`, `getHomePage()`) returns the Sanity document, or, only when the whole document is missing (or, for the Home page, has no text yet), today's content from `frontend/src/content/<name>.json`. That JSON has the same shape as the query result, with images as `{ "src": "/path/under/public", "alt": "…" }`, and is also the source for seeding the document into Sanity. `resolveImage()` in `lib/sanityImage.ts` turns either kind of image into a `{ src, alt }`. Page SEO is a `seo` object on the page's singleton, turned into Next metadata by `pageMetadata()` in `lib/seo.ts`; shared Studio fields (links, alt text, headings) live in `cms/schemaTypes/fields.ts` and the `pageLink` type.
 
 Note that home-page `ProductGrid` links come from Sanity `productCategory` slugs, while `/products/[product]` pages are generated from the keys of `products.json`; a category slug that is not also a key in `products.json` will link to a 404.
 
@@ -74,7 +76,7 @@ The contact form posts directly from the browser to Formspree. The hero video is
 
 ### Sanity Studio (`cms/`)
 
-Schemas live in `cms/schemaTypes/` and must be registered in `schemaTypes/index.ts`. The desk structure in `sanity.config.ts` groups types into Editorial / Catalogue / Site sections; a new document type also needs a list item there to show up in Studio. `homePage` is a singleton pinned to `documentId('homePage')` — its list item id must stay different from that document id (`homePageSingleton`) or it disappears from the Site section.
+Schemas live in `cms/schemaTypes/` and must be registered in `schemaTypes/index.ts`. The desk structure in `cms/structure.ts` puts Site Settings first, then a Pages folder of page singletons, then Editorial / Catalogue / Clients & Testimonials folders; a new document type also needs a list item there to show up in Studio. Singletons (`siteSettings`, `homePage`) are pinned to a document id equal to their type name; each list item id must stay different from that document id (`<type>Singleton`) or it disappears. A new singleton also goes in `singletonTypes` in `structure.ts`, which keeps it out of "Create new" and removes its delete, duplicate and unpublish actions.
 
 ### Frontend conventions
 

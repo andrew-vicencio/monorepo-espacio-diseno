@@ -1,0 +1,47 @@
+{
+    "address": "22nd Floor, Mega Tower,\nEdsa, corner Julia Vargas,\nMandaluyong City",
+    "phone": "09568673872",
+    "email": "info@espaciodiseno.com.ph",
+    "socialLinks": [
+        { "platform": "instagram", "url": "https://www.instagram.com/espaciodisenoinc" },
+        {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/p/Espacio-Dise%C3%B1o-Inc-100065583576897/"
+        },
+        {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/"
+        },
+        { "platform": "tiktok" }
+    ],
+    "footerText": "A proudly homegrown Filipino interior design and fit-out contractor, specializing in corporate offices and commercial environments across the Philippines.",
+    "footerTagline": "Interior Design & Fit-Out · Philippines",
+    "consultation": {
+        "eyebrow": "Ready to Start?",
+        "heading": "Let's discuss your space.",
+        "text": "Whether it's an expansion, relocation, or renovation — our team is ready to bring your vision to life.",
+        "buttonLabel": "Book a Consultation",
+        "image": {
+            "src": "/images/CTA.jpg",
+            "alt": "Espacio Diseño interior design consultation"
+        },
+        "formTitle": "Reach Out for a Consultation",
+        "formText": "Let's dive into an exploratory discussion on your plan for expansion, relocation, or renovation."
+    },
+    "siteTitle": "Espacio Diseño — Interior Design & Fit-Out Philippines",
+    "siteDescription": "Espacio Diseño, Inc. is a homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
+    "shareImage": {
+        "src": "/images/lounge.jpg",
+        "alt": "Espacio Diseño — Interior Design & Fit-Out Philippines"
+    },
+    "keywords": [
+        "interior design Philippines",
+        "office fit-out Manila",
+        "commercial fit-out Philippines",
+        "corporate office design",
+        "office renovation Philippines",
+        "interior fit-out contractor",
+        "office furniture Philippines",
+        "Espacio Diseno"
+    ]
+}

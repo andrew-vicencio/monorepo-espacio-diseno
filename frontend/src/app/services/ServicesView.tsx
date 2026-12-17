@@ -15,6 +15,7 @@ import {
     Stagger,
 } from "@/components/animations/animations";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { slugify } from "@/utils/utils";
 import {
     faArrowsSplitUpAndLeft,
     faClipboardCheck,
@@ -28,6 +29,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
+import type { Consultation } from "@/lib/siteSettings";
 
 export interface Service {
     title: string;
@@ -90,8 +92,10 @@ const ServiceRow = ({ service, index }: { service: ResolvedService; index: numbe
     const hasBand = index % 2 === 1;
 
     return (
+        // The Home page's service cards link here; scroll-mt clears the sticky menu bar.
         <motion.div
-            className={`relative flex flex-col lg:flex-row items-center gap-8 lg:gap-12 ${index === 0 ? "pt-10 md:pt-14" : "pt-14 md:pt-20"} pb-14 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36 ${hasBand ? "z-10" : ""}`}
+            id={slugify(service.title)}
+            className={`relative flex flex-col lg:flex-row items-center gap-8 lg:gap-12 scroll-mt-24 ${index === 0 ? "pt-10 md:pt-14" : "pt-14 md:pt-20"} pb-14 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36 ${hasBand ? "z-10" : ""}`}
             variants={Stagger}
             initial="hidden"
             whileInView="visible"
@@ -131,7 +135,13 @@ const ServiceRow = ({ service, index }: { service: ResolvedService; index: numbe
     );
 };
 
-const ServicesView = ({ services }: { services?: SanityService[] }) => {
+const ServicesView = ({
+    services,
+    consultation,
+}: {
+    services?: SanityService[];
+    consultation: Consultation;
+}) => {
     const resolvedServices: ResolvedService[] =
         services && services.length > 0
             ? services.map((s) => ({
@@ -289,7 +299,7 @@ const ServicesView = ({ services }: { services?: SanityService[] }) => {
                     </div>
                 </section>
             </main>
-            <CallToAction />
+            <CallToAction consultation={consultation} />
         </>
     );
 };

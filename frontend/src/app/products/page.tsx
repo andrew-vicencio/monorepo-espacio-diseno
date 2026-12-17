@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ProductGrid from "@/components/home/ProductGrid";
 import ProductCatalogue from "@/components/products/ProductCatalogue";
 import { getProductCatalogue } from "@/lib/products";
+import { getHomePage } from "@/lib/homePage";
 
 export const metadata: Metadata = {
     title: "Products",
@@ -30,11 +31,14 @@ export const metadata: Metadata = {
 };
 
 export default async function ProductsPage() {
-    const { products, groups } = await getProductCatalogue();
+    const [{ products, groups }, { productsSection }] = await Promise.all([
+        getProductCatalogue(),
+        getHomePage(),
+    ]);
 
     return (
         <main className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
-            <ProductGrid compact />
+            <ProductGrid heading={productsSection} compact />
             <ProductCatalogue title="Latest Products" products={products} groups={groups} />
         </main>
     );

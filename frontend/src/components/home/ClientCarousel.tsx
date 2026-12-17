@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { revealViewport, SlideLeft, SlideUp, Stagger } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
+import type { SectionHeading } from "@/lib/homePage";
 
 type SanityClient = {
     _id: string;
@@ -25,10 +26,11 @@ const staticClients = [
 ];
 
 interface ClientCarouselProps {
+    heading: SectionHeading;
     clients?: SanityClient[];
 }
 
-const ClientCarousel = ({ clients }: ClientCarouselProps) => {
+const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
     const items =
         clients && clients.length > 0
             ? clients.map((c) => ({
@@ -48,11 +50,13 @@ const ClientCarousel = ({ clients }: ClientCarouselProps) => {
         >
             <div className="flex flex-col gap-10">
                 <motion.div variants={SlideUp} className="px-6 md:px-0">
-                    <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
-                        Our Clients
-                    </p>
+                    {heading.eyebrow && (
+                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
+                            {heading.eyebrow}
+                        </p>
+                    )}
                     <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
-                        Trusted by Leading Brands
+                        {heading.title}
                     </h2>
                 </motion.div>
                 <motion.div variants={SlideLeft} className="relative overflow-hidden">

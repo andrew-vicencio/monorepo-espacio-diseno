@@ -4,6 +4,7 @@ import ProductCatalogue from "@/components/products/ProductCatalogue";
 import productsData from "@/data/products.json";
 import type { ProductsByCategory } from "@/data/types";
 import { getProductCatalogue } from "@/lib/products";
+import { getHomePage } from "@/lib/homePage";
 import { capitalize } from "@/utils/utils";
 
 const products = productsData as ProductsByCategory;
@@ -54,7 +55,10 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 export default async function AllProductsPage({ params }: ProductPageProps) {
     const { product } = await params;
-    const catalogue = await getProductCatalogue();
+    const [catalogue, { productsSection }] = await Promise.all([
+        getProductCatalogue(),
+        getHomePage(),
+    ]);
 
     // Structured data still comes from the local product list.
     const items = products[product] ?? [];
@@ -100,7 +104,7 @@ export default async function AllProductsPage({ params }: ProductPageProps) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(productCategoryJsonLd) }}
             />
             <main className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
-                <ProductGrid compact />
+                <ProductGrid heading={productsSection} compact />
                 <ProductCatalogue
                     title={title}
                     products={catalogue.products.filter((p) => p.categorySlug === product)}

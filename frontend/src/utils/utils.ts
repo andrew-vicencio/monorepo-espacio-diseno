@@ -13,3 +13,13 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 export function formatDate(date: string | Date) {
     return dateFormat.format(new Date(date));
 }
+
+// "Design & Planning" → "design-planning"
+export function slugify(text: string) {
+    return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+}

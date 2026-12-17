@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
+import type { ProductsHeading } from "@/lib/homePage";
 import { useColumnCount } from "@/utils/useColumnCount";
 
 type SanityProductCategory = {
@@ -24,12 +25,13 @@ const staticCategories = [
 ];
 
 interface ProductGridProps {
+    heading: ProductsHeading;
     categories?: SanityProductCategory[];
     // Six-across tiles from xl, matching the product cards on the products page.
     compact?: boolean;
 }
 
-const ProductGrid = ({ categories, compact = false }: ProductGridProps) => {
+const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps) => {
     // Matches the tile widths below: 2, then 3 from sm, then 5 from lg (6 from xl when compact).
     const columns = useColumnCount(
         compact ? { base: 2, sm: 3, lg: 5, xl: 6 } : { base: 2, sm: 3, lg: 5 },
@@ -60,19 +62,21 @@ const ProductGrid = ({ categories, compact = false }: ProductGridProps) => {
         >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
-                        Furniture Solutions
-                    </p>
+                    {heading.eyebrow && (
+                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
+                            {heading.eyebrow}
+                        </p>
+                    )}
                     <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
-                        Explore Our Ergonomic &amp; Systems Furniture
+                        {heading.title}
                     </h2>
                 </div>
                 {!onAllProducts && (
                     <Link
-                        href="/products"
+                        href={heading.link.href}
                         className="font-source-sans text-sm font-semibold uppercase tracking-wider text-espacio-red hover:underline underline-offset-4 whitespace-nowrap"
                     >
-                        Browse All Products →
+                        {`${heading.link.label} →`}
                     </Link>
                 )}
             </div>

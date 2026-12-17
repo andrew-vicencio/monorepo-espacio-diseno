@@ -1,0 +1,79 @@
+import { cache } from "react";
+import defaults from "@/content/siteSettings.json";
+import { client } from "./sanity";
+import { resolveImage, type ContentImage, type ResolvedImage } from "./sanityImage";
+
+export type SocialPlatform = "instagram" | "facebook" | "linkedin" | "tiktok" | "youtube" | "x";
+export type SocialLink = { platform: SocialPlatform; url?: string };
+
+type ConsultationContent = {
+    eyebrow?: string;
+    heading: string;
+    text?: string;
+    buttonLabel: string;
+    image: ContentImage;
+    formTitle: string;
+    formText?: string;
+};
+
+export type Consultation = Omit<ConsultationContent, "image"> & { image: ResolvedImage };
+
+interface SiteSettingsContent {
+    address: string;
+    phone: string;
+    email: string;
+    socialLinks?: SocialLink[];
+    footerText: string;
+    footerTagline?: string;
+    consultation: ConsultationContent;
+    siteTitle: string;
+    siteDescription: string;
+    shareImage: ContentImage;
+    keywords?: string[];
+}
+
+export type SiteSettings = Omit<
+    SiteSettingsContent,
+    "address" | "socialLinks" | "consultation" | "shareImage" | "keywords"
+> & {
+    addressLines: string[];
+    socialLinks: SocialLink[];
+    consultation: Consultation;
+    shareImage: ResolvedImage;
+    keywords: string[];
+};
+
+const SITE_SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
+  address,
+  phone,
+  email,
+  socialLinks[]{ platform, url },
+  footerText,
+  footerTagline,
+  consultation,
+  siteTitle,
+  siteDescription,
+  shareImage,
+  keywords
+}`;
+
+// Today's content stands in until the Site Settings document exists.
+export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
+    const content: SiteSettingsContent =
+        (await client.fetch(SITE_SETTINGS_QUERY)) ?? (defaults as SiteSettingsContent);
+
+    return {
+        ...content,
+        addressLines: content.address
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean),
+        socialLinks: content.socialLinks ?? [],
+        consultation: {
+            ...content.consultation,
+            image: resolveImage(content.consultation.image, 900),
+        },
+        shareImage: resolveImage(content.shareImage),
+        keywords: content.keywords ?? [],
+    };
+});

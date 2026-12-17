@@ -1,18 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
-
-// Site paths like /products/desking, or full web addresses.
-const hrefField = (required = false) =>
-    defineField({
-        name: "href",
-        type: "url",
-        title: "Link",
-        description: "A page on this site, like /products/desking, or a full web address.",
-        validation: (R) =>
-            (required ? R.required() : R).uri({
-                allowRelative: true,
-                scheme: ["http", "https", "mailto", "tel"],
-            }),
-    });
+import { altField, hrefField } from "./fields";
 
 const marks = {
     decorators: [
@@ -43,13 +30,6 @@ const sizeField = defineField({
         direction: "horizontal",
     },
     initialValue: "column",
-});
-
-const altField = defineField({
-    name: "alt",
-    type: "string",
-    title: "Alt text",
-    validation: (R) => R.required(),
 });
 
 export const blockContent = defineType({

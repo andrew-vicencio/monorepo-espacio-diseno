@@ -1,0 +1,207 @@
+{
+    "hero": {
+        "eyebrow": "Interior Design & Fit-Out Philippines",
+        "heading": "Your Space,\nOur Masterpiece",
+        "text": "End-to-end interior design and fit-out for offices, retail spaces, and commercial environments across the Philippines.",
+        "primaryButton": {
+            "label": "Book a Free Consultation",
+            "href": "/contact-us"
+        },
+        "secondaryButton": {
+            "label": "View Our Work",
+            "href": "/portfolio"
+        },
+        "videoUrl": "https://pub-61f3ed2bee1d4cb4a3d805820ec2d524.r2.dev/hero.webm"
+    },
+    "intro": {
+        "eyebrow": "Why Espacio Diseño",
+        "heading": "Whether you are looking for innovative design ideas or technical expertise, we are here to elevate your space and create a truly remarkable environment.",
+        "primaryButton": {
+            "label": "Book a Free Consultation",
+            "href": "/contact-us"
+        },
+        "secondaryButton": {
+            "label": "Learn About Us",
+            "href": "/about-us"
+        }
+    },
+    "breakImage1": {
+        "src": "/images/home/break-3.jpg",
+        "alt": "Espacio Diseño office interior break area"
+    },
+    "servicesSection": {
+        "eyebrow": "What We Do",
+        "title": "Our Services",
+        "allServices": {
+            "label": "View All Services",
+            "showAsCard": false
+        }
+    },
+    "services": [
+        {
+            "title": "Design & Planning",
+            "image": {
+                "src": "/images/services/Service 1 - Design & Planning.jpg",
+                "alt": "Isometric plan of an office with workstations and meeting rooms"
+            }
+        },
+        {
+            "title": "Interior Fit-Out & Project Management",
+            "image": {
+                "src": "/images/services/Service 2 - Interior Fit-Out & Proj Mgt.jpg",
+                "alt": "Office lounge with tiered seating and colourful poufs"
+            }
+        },
+        {
+            "title": "Ergonomic & Modular Furniture",
+            "image": {
+                "src": "/images/services/Service 3 - Office Systems Furniture & Customization.jpg",
+                "alt": "Rows of white workstations with black mesh chairs"
+            }
+        },
+        {
+            "title": "Custom Furniture & Specialty Products",
+            "image": {
+                "src": "/images/services/Service Page/Service 4.jpg",
+                "alt": "Espacio Diseño custom furniture and specialty products"
+            }
+        },
+        {
+            "title": "Allied Facilities Management Services",
+            "image": {
+                "src": "/images/services/Service 4 - Allied Facilities Mgt Services.jpg",
+                "alt": "Office corner with a curved orange wall and partitioned desks"
+            }
+        }
+    ],
+    "rendersSection": {
+        "eyebrow": "Design Vision",
+        "title": "3D Design Renders"
+    },
+    "renders": [
+        {
+            "src": "/3d-render/4.jpeg",
+            "alt": "Espacio Diseño 3D interior design render 1"
+        },
+        {
+            "src": "/3d-render/5.png",
+            "alt": "Espacio Diseño 3D interior design render 2"
+        },
+        {
+            "src": "/3d-render/6.png",
+            "alt": "Espacio Diseño 3D interior design render 3"
+        },
+        {
+            "src": "/3d-render/7.png",
+            "alt": "Espacio Diseño 3D interior design render 4"
+        },
+        {
+            "src": "/3d-render/8.JPG",
+            "alt": "Espacio Diseño 3D interior design render 5"
+        },
+        {
+            "src": "/3d-render/9.png",
+            "alt": "Espacio Diseño 3D interior design render 6"
+        },
+        {
+            "src": "/3d-render/10 - Copy.png",
+            "alt": "Espacio Diseño 3D interior design render 7"
+        },
+        {
+            "src": "/3d-render/11.jpeg",
+            "alt": "Espacio Diseño 3D interior design render 8"
+        },
+        {
+            "src": "/3d-render/12.jpeg",
+            "alt": "Espacio Diseño 3D interior design render 9"
+        },
+        {
+            "src": "/3d-render/14.jpg",
+            "alt": "Espacio Diseño 3D interior design render 10"
+        },
+        {
+            "src": "/3d-render/15.1.jpg",
+            "alt": "Espacio Diseño 3D interior design render 11"
+        },
+        {
+            "src": "/3d-render/16.JPG",
+            "alt": "Espacio Diseño 3D interior design render 12"
+        },
+        {
+            "src": "/3d-render/17.JPG",
+            "alt": "Espacio Diseño 3D interior design render 13"
+        },
+        {
+            "src": "/3d-render/18.jpeg",
+            "alt": "Espacio Diseño 3D interior design render 14"
+        },
+        {
+            "src": "/3d-render/19.jpg",
+            "alt": "Espacio Diseño 3D interior design render 15"
+        },
+        {
+            "src": "/3d-render/20.png",
+            "alt": "Espacio Diseño 3D interior design render 16"
+        },
+        {
+            "src": "/3d-render/21.png",
+            "alt": "Espacio Diseño 3D interior design render 17"
+        },
+        {
+            "src": "/3d-render/22.JPG",
+            "alt": "Espacio Diseño 3D interior design render 18"
+        },
+        {
+            "src": "/3d-render/23.JPG",
+            "alt": "Espacio Diseño 3D interior design render 19"
+        },
+        {
+            "src": "/3d-render/24.jpg",
+            "alt": "Espacio Diseño 3D interior design render 20"
+        },
+        {
+            "src": "/3d-render/25.png",
+            "alt": "Espacio Diseño 3D interior design render 21"
+        },
+        {
+            "src": "/3d-render/26.png",
+            "alt": "Espacio Diseño 3D interior design render 22"
+        }
+    ],
+    "commitment": {
+        "eyebrow": "Our Commitment",
+        "heading": "With our expertise and commitment to excellence, you can trust us to deliver exceptional results that exceed your expectations.",
+        "button": {
+            "label": "See Our Projects",
+            "href": "/portfolio"
+        }
+    },
+    "breakImage2": {
+        "src": "/images/home/break-2.jpg",
+        "alt": "Espacio Diseño modern office interior design"
+    },
+    "productsSection": {
+        "eyebrow": "Furniture Solutions",
+        "title": "Explore Our Ergonomic & Systems Furniture",
+        "link": {
+            "label": "Browse All Products",
+            "href": "/products"
+        }
+    },
+    "productsTagline": "Investing in our ergonomic & office systems furniture means investing in productivity and well-being, as our thoughtfully designed pieces help create a healthier work environment.",
+    "clientsSection": {
+        "eyebrow": "Our Clients",
+        "title": "Trusted by Leading Brands"
+    },
+    "closingStatement": "What sets us apart is our unwavering commitment to customer satisfaction. We believe that our success lies in the success of our clients. That's why we go above and beyond to ensure that every project is delivered on time, and to the highest standards of quality.",
+    "seo": {
+        "title": "Interior Design & Office Fit-Out Philippines",
+        "description": "Espacio Diseño delivers end-to-end interior design and fit-out services for offices, retail spaces, and commercial environments across the Philippines. Book a free consultation.",
+        "shareTitle": "Espacio Diseño — Interior Design & Office Fit-Out Philippines",
+        "shareDescription": "Espacio Diseño delivers end-to-end interior design and fit-out services for offices, retail spaces, and commercial environments across the Philippines.",
+        "shareImage": {
+            "src": "/images/lounge.jpg",
+            "alt": "Espacio Diseño interior design showroom"
+        }
+    }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import ContactForm from "@/components/General/contact-form/index";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export const metadata: Metadata = {
     title: "Contact Us",
@@ -28,7 +29,9 @@ export const metadata: Metadata = {
     },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+    const { addressLines, phone } = await getSiteSettings();
+
     return (
         <div className="min-h-screen flex flex-col lg:flex-row">
             {/* Form side */}
@@ -51,17 +54,15 @@ export default function ContactPage() {
                     <div className="flex flex-col gap-3 text-dark-grey font-source-sans text-sm">
                         <div className="flex items-start gap-3">
                             <span className="text-espacio-red mt-0.5">📍</span>
-                            <span>
-                                22nd Floor, Mega Tower, Edsa, corner Julia Vargas, Mandaluyong City
-                            </span>
+                            <span>{addressLines.join(" ")}</span>
                         </div>
                         <div className="flex items-center gap-3">
                             <span className="text-espacio-red">📞</span>
                             <a
-                                href="tel:09568673872"
+                                href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                                 className="text-espacio-green hover:underline"
                             >
-                                09568673872
+                                {phone}
                             </a>
                         </div>
                     </div>
