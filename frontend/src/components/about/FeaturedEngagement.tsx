@@ -1,0 +1,112 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import clsx from "clsx";
+import { FadeIn, revealViewport } from "@/components/animations/animations";
+
+type FeaturedEngagementProps = {
+    title: string;
+    paragraphs: string[];
+    images: { src: string; alt: string }[];
+    // Photo on the left and text on the right, for alternating rows.
+    reverse?: boolean;
+};
+
+const SLIDE_MS = 5000;
+
+// Text beside a photo slideshow, with dots on the photo's outer edge.
+const FeaturedEngagement = ({
+    title,
+    paragraphs,
+    images,
+    reverse = false,
+}: FeaturedEngagementProps) => {
+    const [current, setCurrent] = useState(0);
+    const [paused, setPaused] = useState(false);
+
+    // Moves on every few seconds, unless hovered or the visitor prefers less motion.
+    useEffect(() => {
+        if (images.length < 2 || paused) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const timer = window.setInterval(
+            () => setCurrent((i) => (i + 1) % images.length),
+            SLIDE_MS,
+        );
+
+        return () => window.clearInterval(timer);
+    }, [images.length, paused]);
+
+    return (
+        <motion.section
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center px-6 md:px-12 xl:px-24 2xl:px-36 py-8 lg:py-10"
+            aria-label={title}
+            variants={FadeIn}
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
+        >
+            <div className={clsx("flex flex-col gap-4", reverse && "lg:order-2 lg:text-right")}>
+                <h3 className="text-2xl lg:text-3xl font-montserrat font-light leading-snug">
+                    {title}
+                </h3>
+                {paragraphs.map((text, i) => (
+                    <p key={i} className="font-source-sans tracking-wide leading-7 text-dark-grey">
+                        {text}
+                    </p>
+                ))}
+            </div>
+
+            <div
+                className={clsx(
+                    "flex items-center gap-4",
+                    reverse && "lg:order-1 flex-row-reverse",
+                )}
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+            >
+                <div className="relative flex-1 aspect-[3/2] rounded-xl overflow-hidden shadow-md bg-light-grey/20">
+                    <AnimatePresence initial={false}>
+                        <motion.img
+                            key={images[current].src}
+                            src={images[current].src}
+                            alt={images[current].alt}
+                            loading="lazy"
+                            className="absolute inset-0 w-full h-full object-cover"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.6 }}
+                        />
+                    </AnimatePresence>
+                </div>
+
+                {images.length > 1 && (
+                    <div
+                        className="flex flex-col gap-2"
+                        role="group"
+                        aria-label={`${title} photos`}
+                    >
+                        {images.map((image, i) => (
+                            <button
+                                key={image.src}
+                                className={clsx(
+                                    "w-2.5 h-2.5 rounded-full transition-colors",
+                                    i === current
+                                        ? "bg-espacio-red"
+                                        : "bg-light-grey/50 hover:bg-light-grey",
+                                )}
+                                aria-label={`Photo ${i + 1} of ${images.length}`}
+                                aria-current={i === current}
+                                onClick={() => setCurrent(i)}
+                            />
+                        ))}
+                    </div>
+                )}
+            </div>
+        </motion.section>
+    );
+};
+
+export default FeaturedEngagement;
