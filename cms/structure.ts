@@ -1,10 +1,13 @@
 import {
     BookIcon,
+    CaseIcon,
     CogIcon,
     DocumentsIcon,
     EnvelopeIcon,
     HomeIcon,
+    ImagesIcon,
     InfoOutlineIcon,
+    WarningOutlineIcon,
 } from "@sanity/icons";
 import type { ListItemBuilder, StructureBuilder, StructureResolver } from "sanity/structure";
 
@@ -12,8 +15,11 @@ export const singletonTypes = new Set([
     "siteSettings",
     "homePage",
     "aboutPage",
+    "servicesPage",
+    "portfolioPage",
     "insightsPage",
     "contactPage",
+    "notFoundPage",
 ]);
 
 // The list item id must differ from the document id, or the item disappears.
@@ -35,8 +41,11 @@ export const structure: StructureResolver = (S) =>
             folder(S, "Pages", [
                 singleton(S, "homePage", "Home Page", HomeIcon),
                 singleton(S, "aboutPage", "About Page", InfoOutlineIcon),
+                singleton(S, "servicesPage", "Services Page", CaseIcon),
+                singleton(S, "portfolioPage", "Portfolio Page", ImagesIcon),
                 singleton(S, "insightsPage", "Insights Page", BookIcon),
                 singleton(S, "contactPage", "Contact Page", EnvelopeIcon),
+                singleton(S, "notFoundPage", "Page Not Found", WarningOutlineIcon),
             ]).icon(DocumentsIcon),
             S.divider(),
             folder(S, "Editorial", [

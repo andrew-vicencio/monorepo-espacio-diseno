@@ -3,6 +3,9 @@ import { aboutPage } from "./aboutPage";
 import { contactPage } from "./contactPage";
 import { homePage } from "./homePage";
 import { insightsPage } from "./insightsPage";
+import { notFoundPage } from "./notFoundPage";
+import { portfolioPage } from "./portfolioPage";
+import { servicesPage } from "./servicesPage";
 import { post } from "./post";
 import { project } from "./project";
 import { productCategory } from "./productCategory";
@@ -23,8 +26,11 @@ export const schemaTypes = [
     siteSettings,
     homePage,
     aboutPage,
-    contactPage,
+    servicesPage,
+    portfolioPage,
     insightsPage,
+    contactPage,
+    notFoundPage,
     post,
     project,
     productCategory,

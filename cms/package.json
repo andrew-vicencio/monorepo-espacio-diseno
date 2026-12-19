@@ -8,7 +8,9 @@
         "deploy": "sanity deploy"
     },
     "dependencies": {
+        "@fortawesome/free-solid-svg-icons": "^6.7.2",
         "@sanity/icons": "^3",
+        "@sanity/ui": "^2.16.29",
         "@sanity/vision": "^3",
         "react": "^18",
         "react-dom": "^18",
