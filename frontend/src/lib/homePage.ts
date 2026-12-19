@@ -36,18 +36,20 @@ interface HomePageContent {
     productsSection: ProductsHeading;
     productsTagline: string;
     clientsSection: SectionHeading;
+    testimonialsSection?: SectionHeading;
     closingStatement: string;
     seo: Seo;
 }
 
 export type HomePage = Omit<
     HomePageContent,
-    "breakImage1" | "breakImage2" | "services" | "renders"
+    "breakImage1" | "breakImage2" | "services" | "renders" | "testimonialsSection"
 > & {
     breakImage1: ResolvedImage;
     breakImage2: ResolvedImage;
     services: HomeService[];
     renders: ResolvedImage[];
+    testimonialsSection: SectionHeading;
 };
 
 // Images without a file are left out, so the page never asks for a missing one.
@@ -67,6 +69,7 @@ const HOME_PAGE_QUERY = `*[_id == "homePage"][0]{
   productsSection,
   productsTagline,
   clientsSection,
+  testimonialsSection,
   closingStatement,
   seo{ ..., "shareImage": select(defined(shareImage.asset) => shareImage) }
 }`;
@@ -86,5 +89,7 @@ export const getHomePage = cache(async (): Promise<HomePage> => {
             image: image && resolveImage(image),
         })),
         renders: (content.renders ?? []).map((image) => resolveImage(image)),
+        // Added after the Home Page was first published, so older documents lack it.
+        testimonialsSection: content.testimonialsSection ?? defaults.testimonialsSection,
     };
 });

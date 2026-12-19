@@ -1,5 +1,6 @@
 import { blockContent } from "./blockContent";
 import { aboutPage } from "./aboutPage";
+import { careersPage } from "./careersPage";
 import { contactPage } from "./contactPage";
 import { homePage } from "./homePage";
 import { insightsPage } from "./insightsPage";
@@ -29,6 +30,7 @@ export const schemaTypes = [
     servicesPage,
     portfolioPage,
     insightsPage,
+    careersPage,
     contactPage,
     notFoundPage,
     post,

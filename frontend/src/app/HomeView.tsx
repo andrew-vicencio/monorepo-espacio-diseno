@@ -15,7 +15,9 @@ import type { SanityImageSource } from "@sanity/image-url";
 import type { Consultation } from "@/lib/siteSettings";
 import type { HomePage } from "@/lib/homePage";
 
-import TestimonialCarousel from "@/components/home/testimonials/TestimonialCarousel";
+import TestimonialCarousel, {
+    type ITestimonial,
+} from "@/components/home/testimonials/TestimonialCarousel";
 import ServicesCarousel from "@/components/home/ServicesCarousel";
 import CallToAction from "@/components/General/CTA/CallToAction";
 import ClientCarousel from "@/components/home/ClientCarousel";
@@ -42,6 +44,7 @@ interface HomeViewProps {
     content: HomePage;
     clients?: SanityClient[];
     productCategories?: SanityProductCategory[];
+    testimonials: ITestimonial[];
     consultation: Consultation;
 }
 
@@ -49,6 +52,7 @@ export default function HomeView({
     content,
     clients,
     productCategories,
+    testimonials,
     consultation,
 }: HomeViewProps) {
     const { intro, commitment, rendersSection } = content;
@@ -197,7 +201,11 @@ export default function HomeView({
 
                 {/* Testimonials */}
                 <div className="mt-20">
-                    <TestimonialCarousel />
+                    <TestimonialCarousel
+                        quotes={testimonials}
+                        eyebrow={content.testimonialsSection.eyebrow}
+                        title={content.testimonialsSection.title}
+                    />
                 </div>
 
                 {/* Closing tagline */}

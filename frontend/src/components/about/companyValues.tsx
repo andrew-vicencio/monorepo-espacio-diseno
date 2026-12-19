@@ -3,16 +3,12 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { revealViewport, SlideUp, StaggeredFadeIn } from "@/components/animations/animations";
-import defaults from "@/content/aboutPage.json";
 import type { CompanyValue } from "@/lib/aboutPage";
 
-type CompanyValuesProps = { heading?: string; values?: CompanyValue[] };
+type CompanyValuesProps = { heading: string; values: CompanyValue[] };
 
-// Careers passes nothing, so it shows today's values until it moves to Sanity.
-const CompanyValues = ({
-    heading = defaults.values.title,
-    values = defaults.values.items,
-}: CompanyValuesProps) => (
+// The About Page's values, shown on both the About and Careers pages.
+const CompanyValues = ({ heading, values }: CompanyValuesProps) => (
     <div className="flex flex-col gap-8 lg:gap-10">
         <h2 className="font-montserrat text-3xl lg:text-4xl font-semibold">{heading}</h2>
         <motion.ul

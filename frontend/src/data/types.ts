@@ -13,13 +13,6 @@ export interface Slug {
     current: string;
 }
 
-export interface Job {
-    _id: string;
-    title: string;
-    url: string;
-    department: string;
-}
-
 export interface Post {
     _id: string;
     title: string;

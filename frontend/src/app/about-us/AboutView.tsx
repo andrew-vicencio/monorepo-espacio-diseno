@@ -14,25 +14,13 @@ import {
 import CompanyValues from "@/components/about/companyValues";
 import EventStrip from "@/components/about/EventStrip";
 import FeaturedEngagement from "@/components/about/FeaturedEngagement";
+import Lines from "@/components/General/Lines";
 import SimpleText from "@/components/General/SimpleText";
 import type { AboutPage } from "@/lib/aboutPage";
 
 const pagePadding = "px-6 md:px-12 xl:px-24 2xl:px-36";
 
 // A break per line of the field; the space keeps words apart where the break is hidden.
-const Lines = ({ text, breakClass }: { text: string; breakClass?: string }) =>
-    text.split("\n").map((line, i) => (
-        <React.Fragment key={i}>
-            {i > 0 && (
-                <>
-                    {" "}
-                    <br className={breakClass} />
-                </>
-            )}
-            {line}
-        </React.Fragment>
-    ));
-
 const AboutView = ({ content }: { content: AboutPage }) => {
     const { tagline, values, careersBand, community, affiliations } = content;
 

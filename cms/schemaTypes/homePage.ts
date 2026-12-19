@@ -193,6 +193,15 @@ export const homePage = defineType({
             validation: (R) => R.required(),
         }),
         defineField({
+            name: "testimonialsSection",
+            title: "Testimonials",
+            type: "object",
+            group: "sections",
+            description: "The quotes are the Client Testimonials documents.",
+            fields: [eyebrowField, titleField],
+            validation: (R) => R.required(),
+        }),
+        defineField({
             name: "closingStatement",
             type: "text",
             rows: 4,

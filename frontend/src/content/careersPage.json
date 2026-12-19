@@ -1,0 +1,241 @@
+{
+    "title": "Careers",
+    "heroImage": {
+        "src": "/images/lounge.jpg"
+    },
+    "team": {
+        "title": "What Our Team Says",
+        "items": [
+            {
+                "_key": "michaelSulla",
+                "name": "Michael Sulla",
+                "position": "Junior Project Planning Architect",
+                "photo": {
+                    "src": "/images/careers/team/michael-sulla.jpg"
+                },
+                "quote": "As a fresh graduate, without a single job experience in the construction industry, I lacked confidence in my abilities to design and manage real projects. But Espacio Diseño Inc. saw potential in me that I didn’t see in myself before. Espacio Diseño Inc. taught me everything I know about the industry, and with their help, I can now handle projects by myself."
+            },
+            {
+                "_key": "ronaleeRuanto",
+                "name": "Ronalee Ruanto",
+                "position": "Business Development Manager",
+                "photo": {
+                    "src": "/images/careers/team/ronalee-ruanto.jpg"
+                },
+                "quote": "Working at Espacio Diseño Inc. has been a transformative experience that has greatly enhanced my career. The company's vibrant culture fosters creativity and collaboration, allowing me to tackle diverse design projects that expand my skills and versatility. With strong support from leadership and numerous professional development opportunities—like workshops and mentorship—I have gained valuable insights and confidence in my abilities. Additionally, the chance to network with other industry professionals has broadened my connections and knowledge of current trends. Overall, Espacio Diseño has provided the perfect environment for my growth in the furniture and design field."
+            },
+            {
+                "_key": "nikkoAgno",
+                "name": "Nikko Agno",
+                "position": "Construction & Implementation Manager",
+                "photo": {
+                    "src": "/images/careers/team/nikko-agno.jpg"
+                },
+                "quote": "The opportunity to continuously learn and grow is what makes working at Espacio Diseño a great experience. I am thankful for the trust I received from everyone which gives me confidence in taking on the responsibility of taking charge in the implementation of our projects and come up with innovative solutions to problems. Being regularly exposed to new challenges allows me to develop both professionally and personally."
+            },
+            {
+                "_key": "alexiesDelaCruz",
+                "name": "Alexies Dela Cruz",
+                "position": "Junior Project Planning Architect",
+                "photo": {
+                    "src": "/images/careers/team/alexies-dela-cruz.jpg"
+                },
+                "quote": "As an architect and employee of Espacio Diseño, I enjoy being able to share my knowledge and skills with the team as well as learning so much from them. I also get to meet different people in the industry- all of which contribute to my growth as an individual and as part of Espacio Diseño."
+            },
+            {
+                "_key": "ricardoMergal",
+                "name": "Ricardo Mergal",
+                "position": "Installer",
+                "photo": {
+                    "src": "/images/careers/team/ricardo-mergal.jpg"
+                },
+                "quote": "Malaki ang pasasalamat ko sa Espacio Diseño Inc. dahil malaki ang naitulong nila upang mataguyod ko ang aking pamilya. Dito ko lang din naramdaman ang magagandang benepisyo para sa mga empleyado. Higit sa lahat, masaya magtrabaho sa Espacio Diseño Inc. dahil lahat kami ay maganda makitungo sa isa’t-isa.\n\n[I am grateful to Espacio Diseño Inc. because they helped me provide for my family. This is also where I felt the good benefits for the employees. Most of all, it is nice to work in Espacio Diseño Inc. because all of us treats each other well.]"
+            }
+        ]
+    },
+    "culture": {
+        "title": "Our Culture",
+        "intro": "Our collaborative and creative environment fosters a culture of continuous learning and growth, empowering our team to push the boundaries of what's possible. By nurturing a supportive and inclusive atmosphere, we ensure that every team member can contribute their unique perspective and thrive in their roles.",
+        "items": [
+            {
+                "_key": "beautifulVibrantWorkEnvironment",
+                "title": "Beautiful & Vibrant Work Environment",
+                "description": "Espacio Diseño prioritizes aesthetics and functionality in its workspace, creating an inspiring environment that encourages creativity and collaboration."
+            },
+            {
+                "_key": "workHardPlayHard",
+                "title": "Work Hard, Play Hard",
+                "description": "Although our projects can be demanding with tight deadlines, we emphasize balance by providing fun activities that allow our employees to unwind and relax."
+            },
+            {
+                "_key": "excellence",
+                "title": "Excellence",
+                "description": "We are committed to maintain high standards and to look for ways to continuously enhance the quality of our work."
+            },
+            {
+                "_key": "passion",
+                "title": "Passion",
+                "description": "We love what we do, and our enthusiasm fuels motivation and engagement, which contributes to the overall productivity of Espacio Diseño."
+            },
+            {
+                "_key": "diversity",
+                "title": "Diversity",
+                "description": "We value different perspectives and backgrounds, promoting inclusivity and enriching the creative process."
+            },
+            {
+                "_key": "outOfTheBoxThinking",
+                "title": "Out of the Box Thinking",
+                "description": "We encourage creative thinking, explore new ideas and embrace innovative problem-solving. By valuing original solutions and unique approaches to challenges, we cultivate a thriving workplace where innovation thrives."
+            }
+        ]
+    },
+    "joinBand": {
+        "heading": "Be part of a\nwinning team",
+        "buttonLabel": "See Open Positions"
+    },
+    "benefits": {
+        "title": "Benefits",
+        "intro": [
+            {
+                "_type": "block",
+                "_key": "intro1",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                    {
+                        "_type": "span",
+                        "_key": "intro1s0",
+                        "text": "We prioritize the well-being of our employees by offering a comprehensive range of benefits as a testament to our appreciation for their hard work and dedication. We firmly believe that fostering a nurturing and healthy environment not only enhances productivity but also helps us attract and retain top talents.",
+                        "marks": []
+                    }
+                ]
+            },
+            {
+                "_type": "block",
+                "_key": "intro2",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                    {
+                        "_type": "span",
+                        "_key": "intro2s0",
+                        "text": "In recognition of our employees' contributions, we celebrate every milestone of the company by ",
+                        "marks": []
+                    },
+                    {
+                        "_type": "span",
+                        "_key": "intro2s1",
+                        "text": "giving back",
+                        "marks": ["strong"]
+                    },
+                    {
+                        "_type": "span",
+                        "_key": "intro2s2",
+                        "text": " to our team.",
+                        "marks": []
+                    }
+                ]
+            }
+        ],
+        "items": [
+            {
+                "_key": "retirementPlanning",
+                "title": "Retirement Planning"
+            },
+            {
+                "_key": "healthInsurancePlan",
+                "title": "Health Insurance Plan",
+                "details": ["HMO"]
+            },
+            {
+                "_key": "professionalDevelopment",
+                "title": "Professional Development",
+                "details": ["Seminars/Training", "Mentorship", "Internship"]
+            },
+            {
+                "_key": "employeeRecognition",
+                "title": "Employee Recognition",
+                "details": ["Loyalty Service Reward", "Employees of the Year"]
+            },
+            {
+                "_key": "financialAssistance",
+                "title": "Financial Assistance",
+                "details": [
+                    "Salary Loan, Zero Interest",
+                    "Funeral Assistance",
+                    "Death Benefit",
+                    "Maternity Benefit"
+                ]
+            },
+            {
+                "_key": "birthdayIncentives",
+                "title": "Birthday Incentives",
+                "details": ["Paid Birthday Leave"]
+            },
+            {
+                "_key": "nutrition",
+                "title": "Nutrition",
+                "details": [
+                    "Free lunch, twice a month",
+                    "Full pantry - free snacks, tea, coffee",
+                    "Overtime Meal Allowance"
+                ]
+            },
+            {
+                "_key": "employeeSocials",
+                "title": "Employee Socials",
+                "details": ["Espacio Night", "Espacio Events"]
+            }
+        ]
+    },
+    "positions": {
+        "title": "Open Positions",
+        "jobs": [
+            {
+                "_key": "job1",
+                "title": "Senior Interior Designer",
+                "department": "Design",
+                "url": "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/"
+            },
+            {
+                "_key": "job2",
+                "title": "Project Architect",
+                "department": "Design",
+                "url": "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/"
+            },
+            {
+                "_key": "job3",
+                "title": "Project Manager - Fit-Out",
+                "department": "Operations",
+                "url": "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/"
+            },
+            {
+                "_key": "job4",
+                "title": "Site Engineer",
+                "department": "Operations",
+                "url": "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/"
+            },
+            {
+                "_key": "job5",
+                "title": "Estimator / Quantity Surveyor",
+                "department": "Operations",
+                "url": "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/"
+            },
+            {
+                "_key": "job6",
+                "title": "Sales Account Executive",
+                "department": "Sales & Marketing",
+                "url": "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/"
+            }
+        ],
+        "emptyText": "There are no open positions right now, but you can still send your CV to"
+    },
+    "seo": {
+        "title": "Careers",
+        "description": "Join the Espacio Diseño team. We are a growing interior design and fit-out company based in the Philippines looking for talented designers, project managers, and fit-out specialists.",
+        "shareImage": {
+            "src": "/images/lounge.jpg",
+            "alt": "Espacio Diseño office environment"
+        }
+    }
+}
