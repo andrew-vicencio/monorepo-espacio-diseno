@@ -1,0 +1,60 @@
+# Editing the Espacio Diseño website
+
+The website's text, photos, products, jobs and testimonials are all edited in **Sanity Studio**, a website for editing content. You don't need to touch any code.
+
+## Signing in
+
+Open the Studio at https://cms-6mz.pages.dev and sign in with the account your invitation was sent to.
+
+## How a change reaches the website
+
+1. **Edit.** Every change saves itself as a **draft** straight away. Drafts never appear on the website.
+2. **Publish.** Press **Publish** (bottom right) when you're happy. To undo unpublished edits instead, use **Discard changes** in the menu next to it.
+3. **Wait a few minutes.** Publishing starts a rebuild of the website. Your change is live a few minutes later, so refresh the page after that.
+
+Each document keeps a history (the clock icon at the top right), so earlier versions can be restored.
+
+## Where things are
+
+| In Studio                                        | What it controls                                                                                                                                                                                                                     |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Site Settings**                                | Contact details, social links and footer text. Also the "Book a consultation" banner, the contact form's button, its "How did you hear about us?" options and thank-you message, and how the site looks when shared on social media. |
+| **Pages**                                        | One item per page: Home, About, Services, Portfolio, Products, Insights, Careers, Contact and the "Page not found" page. Each holds that page's headings, text and photos, in tabs along the top.                                    |
+| **Editorial → Posts**                            | The articles on the Insights page.                                                                                                                                                                                                   |
+| **Editorial → Projects**                         | The projects on the Portfolio page.                                                                                                                                                                                                  |
+| **Catalogue → Products**                         | The products. The newest is shown first.                                                                                                                                                                                             |
+| **Catalogue → Categories**                       | The product categories. A category's title is also its name in the site menu and its page's heading.                                                                                                                                 |
+| **Catalogue → Services**                         | The services on the Services page. Tick **Highlight on Home page** to show one on the Home page too.                                                                                                                                 |
+| **Clients & Testimonials → Clients**             | The client logos on the Home page.                                                                                                                                                                                                   |
+| **Clients & Testimonials → Client Testimonials** | The client quotes on the Home page, in **Display order** (lowest number first). Staff quotes are on the **Careers Page** instead.                                                                                                    |
+
+Most fields have a short note under them saying where they appear.
+
+## Writing tips
+
+- **Paragraphs:** in quotes and other plain text boxes, leave a blank line between paragraphs.
+- **Line breaks in headings:** where a field says "each line here is a line on the page", press Enter where the line should break.
+- **Bold and italic:** fields called **Text** have Bold and Italic buttons. Use them sparingly.
+- **Search & sharing:** most pages have this tab. The title and description are what search engines and social media show. The share image is the picture that appears when someone posts a link to the page.
+
+## Photos
+
+- **Alt text:** describe what the photo shows for people who can't see it, for example "Open-plan office with green acoustic panels". Don't start with "Image of". Photos used only as backgrounds have no alt text field, because screen readers skip them.
+- **Size:** about 2,000 pixels wide is plenty. Most photos are shrunk automatically, but page banners and backgrounds are shown as uploaded, so a very large file there slows the page down.
+- **Cropping:** each photo is cropped the same way wherever it appears, usually around the centre. If an important part gets cut off, ask your web developer.
+
+## Things to leave as they are
+
+- **The five product categories in the site menu** (Desking, Panels, Seating, Storage and Custom). The menu links to their addresses, so Studio locks their slugs and has no Delete or Unpublish for them. Their titles and photos can change freely.
+- **The menu's layout,** the contact form's field labels, and button behaviour are part of the website's code. Ask your web developer if any of these need to change.
+
+## Common tasks
+
+- **Add a job opening:** Pages → Careers Page → **Open positions** tab → Jobs → **Add item**. Give the job title, department and the link to the job post. LinkedIn, JobStreet and Indeed links are labelled automatically. When there are no jobs, the page shows the "no jobs" message instead.
+- **Add a product:** Catalogue → Products → **+**. Pick its category, add filter tags (they become the filters on the Products page), a photo with alt text, and optionally a description, which shows when someone opens the product.
+- **Add a client testimonial:** Clients & Testimonials → Client Testimonials → **+**. Give it a **Display order** number to place it among the others.
+- **Change an advantage icon on the Services page:** Pages → Services Page → **Advantages** tab → open the advantage → click an icon in the grid.
+
+## Getting help
+
+If something looks wrong on the website after publishing, check the change in Studio first. A field might be empty, or the change might still be a draft. If it still looks wrong, contact your web developer.
