@@ -17,6 +17,7 @@ const LongRoundedCard = ({ title, image, href }: LongRoundedCardProps) => (
                 alt={image.alt}
                 loading="lazy"
                 className="absolute inset-0 -z-10 h-full w-full object-cover"
+                style={{ objectPosition: image.position }}
             />
         )}
         {/* Dark enough behind the title for 4.5:1 contrast over any photo. */}

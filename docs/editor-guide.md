@@ -41,7 +41,7 @@ Most fields have a short note under them saying where they appear.
 
 - **Alt text:** describe what the photo shows for people who can't see it, for example "Open-plan office with green acoustic panels". Don't start with "Image of". Photos used only as backgrounds have no alt text field, because screen readers skip them.
 - **Size:** about 2,000 pixels wide is plenty. Most photos are shrunk automatically, but page banners and backgrounds are shown as uploaded, so a very large file there slows the page down.
-- **Cropping:** each photo is cropped the same way wherever it appears, usually around the centre. If an important part gets cut off, ask your web developer.
+- **Focus point:** banners, cards and the round testimonial photos are cut to fit their shape. To choose what stays in view, open the photo's crop tool in Studio and drag the circle onto what matters, such as a face; the frame around the photo trims its edges. Without a focus point, the site uses its usual position.
 
 ## Things to leave as they are
 

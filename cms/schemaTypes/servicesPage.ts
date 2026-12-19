@@ -27,6 +27,7 @@ export const servicesPage = defineType({
             name: "heroImage",
             title: "Background photo",
             type: "image",
+            options: { hotspot: true },
             group: "top",
             description: "Behind the heading, darkened. Screen readers skip it.",
             validation: (R) => R.required(),

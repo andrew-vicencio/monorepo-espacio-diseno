@@ -59,6 +59,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
                             src={image.src}
                             alt={image.alt}
                             className="w-full max-h-[40vh] object-cover object-[50%_80%]"
+                            style={{ objectPosition: image.position }}
                             loading="lazy"
                         />
                     </motion.div>

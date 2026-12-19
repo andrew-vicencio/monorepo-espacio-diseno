@@ -11,7 +11,7 @@ import {
     Stagger,
 } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
-import { urlFor } from "@/lib/sanityImage";
+import { focusPosition, urlFor } from "@/lib/sanityImage";
 import ProjectSlideshow, { type Slide } from "@/components/portfolio/ProjectSlideshow";
 import ExpandableText from "@/components/General/ExpandableText";
 import PageHero from "@/components/General/PageHero";
@@ -57,6 +57,7 @@ const projectSlides = (project: SanityProject, width: number): Slide[] => {
                   {
                       src: urlFor(image).width(width).format("webp").quality(80).url(),
                       alt: image.alt ?? project.title,
+                      position: focusPosition(image),
                   },
               ]
             : [],
@@ -154,6 +155,7 @@ const PortfolioView = ({
                 title={content.title}
                 image={content.heroImage.src}
                 imagePosition="object-bottom"
+                imageFocus={content.heroImage.position}
             >
                 {content.intro && (
                     <SimpleText value={content.intro} strongClassName="text-white font-semibold" />
@@ -187,6 +189,7 @@ const PortfolioView = ({
                                       .url()
                                 : (project.coverSrc ?? null);
                             const imgAlt = project.coverImage?.alt ?? project.title;
+                            const imgPosition = focusPosition(project.coverImage);
                             const paragraphs = bodyParagraphs(project.body);
 
                             return (
@@ -217,6 +220,7 @@ const PortfolioView = ({
                                                 src={imgSrc}
                                                 alt={imgAlt}
                                                 className="w-full h-full object-cover"
+                                                style={{ objectPosition: imgPosition }}
                                             />
                                         ) : null}
                                     </motion.div>

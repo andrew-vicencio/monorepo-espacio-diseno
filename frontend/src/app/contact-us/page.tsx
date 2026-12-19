@@ -64,6 +64,7 @@ export default async function ContactPage() {
             <div className="hidden lg:block relative w-[45%] flex-shrink-0">
                 <img
                     className="absolute inset-0 h-full w-full object-cover object-center"
+                    style={{ objectPosition: content.image.position }}
                     src={content.image.src}
                     alt={content.image.alt}
                 />

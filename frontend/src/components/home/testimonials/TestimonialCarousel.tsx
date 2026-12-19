@@ -17,6 +17,7 @@ export interface ITestimonial {
     organization?: string;
     // Shown in place of the initials when given.
     photo?: string;
+    photoPosition?: string;
     quote: string[];
 }
 

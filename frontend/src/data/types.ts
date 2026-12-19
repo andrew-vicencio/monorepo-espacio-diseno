@@ -20,6 +20,8 @@ export interface Post {
     excerpt: string;
     /** Cover photo for the article banner: a path under `public/` or a Sanity CDN URL. */
     image: string;
+    /** The editor's focus point on the cover, as a CSS position. */
+    imagePosition?: string;
     /** The cover cropped to 3:2, for post cards. */
     thumbnail: string;
     publishedAt: string;

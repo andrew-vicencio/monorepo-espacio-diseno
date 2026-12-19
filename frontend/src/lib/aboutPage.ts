@@ -91,8 +91,8 @@ export const getAboutPage = cache(async (): Promise<AboutPage> => {
         storyImage: resolveImage(content.storyImage, PHOTO_WIDTH),
         communityImage: resolveImage(content.communityImage),
         events: (content.events ?? []).map(({ name, ...image }) => {
-            const { src, alt } = resolveImage(image as ContentImage);
-            return { image: src, alt, name };
+            const { src, alt, position } = resolveImage(image as ContentImage);
+            return { image: src, alt, name, ...(position ? { position } : {}) };
         }),
         engagements: (content.engagements ?? []).map(({ photos, ...engagement }) => ({
             ...engagement,

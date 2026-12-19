@@ -16,17 +16,21 @@ export type TestimonialContent = {
 const PHOTO_WIDTH = 320;
 
 // Editors separate paragraphs with a blank line.
-export const toTestimonial = ({ name, position, company, photo, quote }: TestimonialContent) =>
-    ({
+export const toTestimonial = ({ name, position, company, photo, quote }: TestimonialContent) => {
+    const resolved = photo ? resolveImage(withAlt(photo, ""), PHOTO_WIDTH) : undefined;
+
+    return {
         name,
         position: position ?? "",
         organization: company,
-        photo: photo ? resolveImage(withAlt(photo, ""), PHOTO_WIDTH).src : undefined,
+        photo: resolved?.src,
+        ...(resolved?.position ? { photoPosition: resolved.position } : {}),
         quote: quote
             .split(/\n\s*\n/)
             .map((paragraph) => paragraph.trim())
             .filter(Boolean),
-    }) satisfies ITestimonial;
+    } satisfies ITestimonial;
+};
 
 const TESTIMONIALS_QUERY = `*[_type == "testimonial" && defined(name) && defined(quote)] | order(order asc, _createdAt asc){
   name,

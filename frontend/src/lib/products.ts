@@ -5,7 +5,7 @@ import productsData from "@/data/products.json";
 import type { ProductsByCategory } from "@/data/types";
 import { getProductCategories, getProducts } from "@/lib/queries";
 import { client } from "@/lib/sanity";
-import { urlFor } from "@/lib/sanityImage";
+import { focusPosition, urlFor } from "@/lib/sanityImage";
 import type { Seo } from "@/lib/seo";
 import { capitalize } from "@/utils/utils";
 
@@ -92,6 +92,7 @@ export const getProductCatalogue = cache(async () => {
               image: p.image
                   ? urlFor(p.image).width(800).fit("max").format("webp").quality(80).url()
                   : undefined,
+              ...(focusPosition(p.image) ? { imagePosition: focusPosition(p.image) } : {}),
               fullImage: p.image
                   ? urlFor(p.image).width(1600).fit("max").format("webp").quality(80).url()
                   : undefined,

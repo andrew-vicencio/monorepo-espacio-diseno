@@ -8,7 +8,7 @@ const Testimonial = ({
     testimonial: ITestimonial;
     spread?: boolean;
 }) => {
-    const { name, position, organization, photo, quote } = testimonial;
+    const { name, position, organization, photo, photoPosition, quote } = testimonial;
 
     const initials = name
         .split(" ")
@@ -28,6 +28,7 @@ const Testimonial = ({
                         alt=""
                         loading="lazy"
                         className="md:order-last flex-shrink-0 w-12 h-12 md:w-20 md:h-20 rounded-full object-cover"
+                        style={{ objectPosition: photoPosition }}
                     />
                 ) : (
                     <div
