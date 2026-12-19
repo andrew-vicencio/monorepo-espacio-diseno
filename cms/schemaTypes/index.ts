@@ -6,6 +6,7 @@ import { homePage } from "./homePage";
 import { insightsPage } from "./insightsPage";
 import { notFoundPage } from "./notFoundPage";
 import { portfolioPage } from "./portfolioPage";
+import { productsPage } from "./productsPage";
 import { servicesPage } from "./servicesPage";
 import { post } from "./post";
 import { project } from "./project";
@@ -29,6 +30,7 @@ export const schemaTypes = [
     aboutPage,
     servicesPage,
     portfolioPage,
+    productsPage,
     insightsPage,
     careersPage,
     contactPage,

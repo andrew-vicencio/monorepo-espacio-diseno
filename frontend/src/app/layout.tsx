@@ -5,6 +5,7 @@ import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
 import UpButton from "@/components/General/UpButton";
 import { ContactFormTextProvider } from "@/components/General/contact-form/ContactFormText";
+import { getCategoryPages } from "@/lib/products";
 import { getSiteSettings } from "@/lib/siteSettings";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
@@ -101,8 +102,12 @@ const localBusinessJsonLd = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-    const { addressLines, phone, email, socialLinks, footerText, footerTagline, contactForm } =
-        await getSiteSettings();
+    const [
+        { addressLines, phone, email, socialLinks, footerText, footerTagline, contactForm },
+        categories,
+    ] = await Promise.all([getSiteSettings(), getCategoryPages()]);
+
+    const productLabels = Object.fromEntries(categories.map(({ slug, title }) => [slug, title]));
 
     return (
         <html lang="en-PH" className={`${montserrat.variable} ${sourceSans.variable}`}>
@@ -113,7 +118,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 />
             </head>
             <body className="min-h-screen flex flex-col">
-                <NavBar />
+                <NavBar productLabels={productLabels} />
                 {/* Grows on short pages so the footer stays at the bottom of the screen */}
                 <div className="flex-1">
                     <ContactFormTextProvider text={contactForm}>{children}</ContactFormTextProvider>

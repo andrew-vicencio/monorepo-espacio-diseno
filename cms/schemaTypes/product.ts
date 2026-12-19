@@ -1,9 +1,11 @@
+import { PackageIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 export const product = defineType({
     name: "product",
     title: "Product",
     type: "document",
+    icon: PackageIcon,
     fields: [
         defineField({
             name: "name",
@@ -23,6 +25,7 @@ export const product = defineType({
             title: "Category",
             type: "reference",
             to: [{ type: "productCategory" }],
+            description: "Its page and filters. Without one, it only shows on the Products page.",
         }),
         defineField({
             name: "tags",
@@ -53,6 +56,7 @@ export const product = defineType({
             name: "website",
             title: "Website",
             type: "url",
+            description: "Not shown on the site yet.",
         }),
     ],
     preview: {

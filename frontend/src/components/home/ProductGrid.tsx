@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -37,6 +37,8 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
         compact ? { base: 2, sm: 3, lg: 5, xl: 6 } : { base: 2, sm: 3, lg: 5 },
     );
 
+    const headingId = useId();
+
     // No link to all products when this is that page.
     const onAllProducts = usePathname()?.replace(/\/$/, "") === "/products";
 
@@ -58,7 +60,7 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
     return (
         <section
             className="flex flex-col gap-10 px-6 md:px-12 xl:px-24 2xl:px-36"
-            aria-label="Product categories"
+            aria-labelledby={headingId}
         >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -67,7 +69,10 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
                             {heading.eyebrow}
                         </p>
                     )}
-                    <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
+                    <h2
+                        id={headingId}
+                        className="font-montserrat font-light text-3xl md:text-4xl tracking-wide"
+                    >
                         {heading.title}
                     </h2>
                 </div>
