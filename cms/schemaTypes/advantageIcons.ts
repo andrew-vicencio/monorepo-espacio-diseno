@@ -1,4 +1,5 @@
 import {
+    fas,
     faArrowsSplitUpAndLeft,
     faAward,
     faBuilding,
@@ -22,7 +23,7 @@ import {
     type IconDefinition,
 } from "@fortawesome/free-solid-svg-icons";
 
-// Saved by Font Awesome name; the site has the same list in components/services/advantageIcons.ts.
+// The grid's quick picks; editors can also type the name of any other free solid icon.
 export const advantageIcons: { title: string; icon: IconDefinition }[] = [
     { title: "Checklist", icon: faListCheck },
     { title: "Fountain pen", icon: faPenFancy },
@@ -48,3 +49,19 @@ export const advantageIcons: { title: string; icon: IconDefinition }[] = [
 
 export const findAdvantageIcon = (name?: string) =>
     advantageIcons.find(({ icon }) => icon.iconName === name);
+
+const solidIcons = Object.values(fas) as IconDefinition[];
+
+// The same lookup as the site's (frontend/src/lib/solidIcon.ts): by name, or by an old name.
+export const solidIcon = (name: string) =>
+    solidIcons.find(({ iconName, icon }) => iconName === name || icon[2].includes(name));
+
+// Takes "couch", "fa-couch", "fa-solid fa-couch" or a pasted <i class="fa-solid fa-couch"></i>.
+export const findSolidIcon = (input: string) => {
+    const text = (input.match(/class=["']([^"']*)/)?.[1] ?? input).trim().toLowerCase();
+    const names = text.includes("fa-")
+        ? text.split(/\s+/).map((className) => className.replace(/^fa-/, ""))
+        : [text.replace(/\s+/g, "-")];
+
+    return text ? names.map(solidIcon).find(Boolean) : undefined;
+};
