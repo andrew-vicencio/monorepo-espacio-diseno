@@ -45,7 +45,7 @@ Most fields have a short note under them saying where they appear.
 
 ## Things to leave as they are
 
-- **The five product category slugs:** `desking`, `panels`, `seating`, `storage` and `custom`. The site menu links to these addresses, so changing one breaks its link. Their titles can change freely.
+- **The five product categories in the site menu** (Desking, Panels, Seating, Storage and Custom). The menu links to their addresses, so Studio locks their slugs and has no Delete or Unpublish for them. Their titles and photos can change freely.
 - **The menu's layout,** the contact form's field labels, and button behaviour are part of the website's code. Ask your web developer if any of these need to change.
 
 ## Common tasks
