@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { Input, Field, Textarea, Fieldset, Button, Select } from "@headlessui/react";
 import clsx from "clsx";
+import { slugify } from "@/utils/utils";
+import { useContactFormText } from "./ContactFormText";
 
 interface ContactFormProps extends React.HTMLAttributes<HTMLDivElement> {
     primary?: boolean;
@@ -26,6 +28,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
     secondary = false,
     ...props
 }) => {
+    const text = useContactFormText();
     const [submitState, setSubmitState] = useState<SubmitState>("idle");
     const [errorMessage, setErrorMessage] = useState<string>("");
 
@@ -80,12 +83,13 @@ const ContactForm: React.FC<ContactFormProps> = ({
         return (
             <div className="rounded-lg border border-espacio-green/30 bg-iced-green px-6 py-8 text-center">
                 <p className="font-montserrat text-lg font-light text-dark-grey">
-                    Thank you for reaching out!
+                    {text.thankYouHeading}
                 </p>
-                <p className="mt-2 font-source-sans text-sm text-dark-grey/80">
-                    We&apos;ve received your message and will get back to you within 1–2 business
-                    days.
-                </p>
+                {text.thankYouText && (
+                    <p className="mt-2 font-source-sans text-sm text-dark-grey/80">
+                        {text.thankYouText}
+                    </p>
+                )}
             </div>
         );
     }
@@ -178,10 +182,11 @@ const ContactForm: React.FC<ContactFormProps> = ({
                             className={clsx(inputBase, "cursor-pointer")}
                         >
                             <option value="">Select one...</option>
-                            <option value="referral">Referral</option>
-                            <option value="linkedin">LinkedIn</option>
-                            <option value="facebook">Facebook</option>
-                            <option value="instagram">Instagram</option>
+                            {text.referralOptions.map((option) => (
+                                <option key={option} value={slugify(option)}>
+                                    {option}
+                                </option>
+                            ))}
                         </Select>
                     </Field>
                 </div>
@@ -224,7 +229,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                             "disabled:opacity-60 disabled:cursor-not-allowed",
                         )}
                     >
-                        {submitState === "loading" ? "Sending..." : "Send Message"}
+                        {submitState === "loading" ? "Sending..." : text.buttonLabel}
                     </Button>
                 )}
                 {secondary && (
@@ -238,7 +243,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                             "disabled:opacity-60 disabled:cursor-not-allowed",
                         )}
                     >
-                        {submitState === "loading" ? "Sending..." : "Send Message"}
+                        {submitState === "loading" ? "Sending..." : text.buttonLabel}
                     </Button>
                 )}
             </Fieldset>

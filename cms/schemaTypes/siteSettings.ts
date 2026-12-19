@@ -10,6 +10,7 @@ export const siteSettings = defineType({
         { name: "contact", title: "Contact", default: true },
         { name: "footer", title: "Footer" },
         { name: "consultation", title: "Consultation banner" },
+        { name: "contactForm", title: "Contact form" },
         { name: "search", title: "Search & sharing" },
     ],
     fields: [
@@ -113,6 +114,43 @@ export const siteSettings = defineType({
                 }),
                 defineField({ name: "formText", title: "Form text", type: "text", rows: 2 }),
             ],
+        }),
+        defineField({
+            name: "contactForm",
+            title: "Contact form",
+            type: "object",
+            group: "contactForm",
+            description: "The form on the Contact page and in the consultation banner's pop-up.",
+            fields: [
+                defineField({
+                    name: "buttonLabel",
+                    title: "Send button",
+                    type: "string",
+                    validation: (R) => R.required(),
+                }),
+                defineField({
+                    name: "referralOptions",
+                    title: "“How did you hear about us?” options",
+                    type: "array",
+                    description: "Listed in this order, after “Select one...”.",
+                    of: [defineArrayMember({ type: "string" })],
+                    validation: (R) => R.required().min(1),
+                }),
+                defineField({
+                    name: "thankYouHeading",
+                    title: "Thank-you heading",
+                    type: "string",
+                    description: "Shown in place of the form once it's sent.",
+                    validation: (R) => R.required(),
+                }),
+                defineField({
+                    name: "thankYouText",
+                    title: "Thank-you text",
+                    type: "text",
+                    rows: 2,
+                }),
+            ],
+            validation: (R) => R.required(),
         }),
         defineField({
             name: "siteTitle",

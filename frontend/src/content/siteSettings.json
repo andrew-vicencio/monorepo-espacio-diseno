@@ -28,6 +28,12 @@
         "formTitle": "Reach Out for a Consultation",
         "formText": "Let's dive into an exploratory discussion on your plan for expansion, relocation, or renovation."
     },
+    "contactForm": {
+        "buttonLabel": "Send Message",
+        "referralOptions": ["Referral", "LinkedIn", "Facebook", "Instagram"],
+        "thankYouHeading": "Thank you for reaching out!",
+        "thankYouText": "We've received your message and will get back to you within 1–2 business days."
+    },
     "siteTitle": "Espacio Diseño — Interior Design & Fit-Out Philippines",
     "siteDescription": "Espacio Diseño, Inc. is a homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
     "shareImage": {

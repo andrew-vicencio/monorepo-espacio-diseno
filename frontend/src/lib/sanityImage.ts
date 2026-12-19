@@ -13,6 +13,11 @@ export type ResolvedImage = { src: string; alt: string };
 // A Sanity image, or a path under public/ in the fallback content.
 export type ContentImage = { asset: { _ref: string }; alt: string } | ResolvedImage;
 
+// An image whose alt text comes from elsewhere, or isn't needed.
+export type BareImage = { asset: { _ref: string } } | { src: string };
+
+export const withAlt = (image: BareImage, alt: string) => ({ ...image, alt }) as ContentImage;
+
 // Sized (never enlarged) and compressed when given a width, otherwise the original file.
 export function resolveImage(image: ContentImage, width?: number): ResolvedImage {
     if ("src" in image) return image;

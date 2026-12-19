@@ -2,35 +2,18 @@ import type { Metadata } from "next";
 import React from "react";
 import ContactForm from "@/components/General/contact-form/index";
 import { getSiteSettings } from "@/lib/siteSettings";
+import { getContactPage } from "@/lib/contactPage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Contact Us",
-    description:
-        "Get in touch with Espacio Diseño for a free consultation on your office fit-out or interior design project in the Philippines. Talk to us about expansion, relocation, or renovation.",
-    alternates: {
-        canonical: "https://espaciodiseno.com.ph/contact-us",
-    },
-    openGraph: {
-        title: "Contact Us | Espacio Diseño",
-        description:
-            "Get in touch with Espacio Diseño for a free consultation on your office fit-out or interior design project in the Philippines. Talk to us about expansion, relocation, or renovation.",
-        url: "https://espaciodiseno.com.ph/contact-us",
-        images: [
-            {
-                url: "/images/lounge.jpg",
-                width: 1200,
-                height: 630,
-                alt: "Espacio Diseño lounge interior",
-            },
-        ],
-    },
-    twitter: {
-        card: "summary_large_image",
-    },
-};
+export async function generateMetadata(): Promise<Metadata> {
+    return pageMetadata((await getContactPage()).seo, "/contact-us");
+}
 
 export default async function ContactPage() {
-    const { addressLines, phone } = await getSiteSettings();
+    const [{ addressLines, phone }, content] = await Promise.all([
+        getSiteSettings(),
+        getContactPage(),
+    ]);
 
     return (
         <div className="min-h-screen flex flex-col lg:flex-row">
@@ -38,16 +21,19 @@ export default async function ContactPage() {
             <div className="flex-1 flex flex-col justify-center px-6 py-16 md:px-12 lg:px-20 xl:px-28 bg-white">
                 <div className="max-w-xl w-full mx-auto lg:mx-0 flex flex-col gap-10">
                     <div className="flex flex-col gap-4">
-                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold">
-                            Get in Touch
-                        </p>
+                        {content.eyebrow && (
+                            <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold">
+                                {content.eyebrow}
+                            </p>
+                        )}
                         <h1 className="font-montserrat text-4xl md:text-5xl font-light leading-tight">
-                            Reach Out for a Consultation
+                            {content.title}
                         </h1>
-                        <p className="font-source-sans leading-7 font-light tracking-wide text-dark-grey text-lg">
-                            Let&apos;s dive into an exploratory discussion on your plan for
-                            expansion, relocation, or renovation. Allow us to transform your space.
-                        </p>
+                        {content.text && (
+                            <p className="font-source-sans leading-7 font-light tracking-wide text-dark-grey text-lg">
+                                {content.text}
+                            </p>
+                        )}
                     </div>
 
                     {/* Contact details */}
@@ -78,8 +64,8 @@ export default async function ContactPage() {
             <div className="hidden lg:block relative w-[45%] flex-shrink-0">
                 <img
                     className="absolute inset-0 h-full w-full object-cover object-center"
-                    src="/images/lounge.jpg"
-                    alt="Espacio Diseño lounge interior design"
+                    src={content.image.src}
+                    alt={content.image.alt}
                 />
                 {/* Overlay with brand message */}
                 <div
@@ -91,9 +77,13 @@ export default async function ContactPage() {
                 />
                 <div className="absolute bottom-12 left-10 right-10 text-white">
                     <p className="font-montserrat text-2xl font-light leading-snug">
-                        &ldquo;Your Space, Our Masterpiece.&rdquo;
+                        &ldquo;{content.quote.text}&rdquo;
                     </p>
-                    <p className="font-source-sans text-white/70 text-sm mt-2">— Espacio Diseño</p>
+                    {content.quote.source && (
+                        <p className="font-source-sans text-white/70 text-sm mt-2">
+                            — {content.quote.source}
+                        </p>
+                    )}
                 </div>
             </div>
         </div>

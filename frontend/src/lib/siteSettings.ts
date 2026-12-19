@@ -18,6 +18,13 @@ type ConsultationContent = {
 
 export type Consultation = Omit<ConsultationContent, "image"> & { image: ResolvedImage };
 
+export type ContactFormText = {
+    buttonLabel: string;
+    referralOptions: string[];
+    thankYouHeading: string;
+    thankYouText?: string;
+};
+
 interface SiteSettingsContent {
     address: string;
     phone: string;
@@ -26,6 +33,7 @@ interface SiteSettingsContent {
     footerText: string;
     footerTagline?: string;
     consultation: ConsultationContent;
+    contactForm?: ContactFormText;
     siteTitle: string;
     siteDescription: string;
     shareImage: ContentImage;
@@ -34,10 +42,11 @@ interface SiteSettingsContent {
 
 export type SiteSettings = Omit<
     SiteSettingsContent,
-    "address" | "socialLinks" | "consultation" | "shareImage" | "keywords"
+    "address" | "socialLinks" | "contactForm" | "consultation" | "shareImage" | "keywords"
 > & {
     addressLines: string[];
     socialLinks: SocialLink[];
+    contactForm: ContactFormText;
     consultation: Consultation;
     shareImage: ResolvedImage;
     keywords: string[];
@@ -51,6 +60,7 @@ const SITE_SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
   footerText,
   footerTagline,
   consultation,
+  contactForm,
   siteTitle,
   siteDescription,
   shareImage,
@@ -69,6 +79,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
             .map((line) => line.trim())
             .filter(Boolean),
         socialLinks: content.socialLinks ?? [],
+        contactForm: content.contactForm ?? defaults.contactForm,
         consultation: {
             ...content.consultation,
             image: resolveImage(content.consultation.image, 900),

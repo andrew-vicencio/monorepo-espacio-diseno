@@ -4,11 +4,14 @@ import type { CommunityEvent } from "@/components/about/EventStrip";
 import defaults from "@/content/aboutPage.json";
 import type { PageLink } from "./homePage";
 import { client } from "./sanity";
-import { resolveImage, type ContentImage, type ResolvedImage } from "./sanityImage";
+import {
+    resolveImage,
+    withAlt,
+    type BareImage,
+    type ContentImage,
+    type ResolvedImage,
+} from "./sanityImage";
 import type { Seo } from "./seo";
-
-// An image whose alt text comes from elsewhere, or isn't needed.
-type BareImage = { asset: { _ref: string } } | { src: string };
 
 export type CompanyValue = { title: string; description?: string };
 
@@ -76,8 +79,6 @@ const ABOUT_PAGE_QUERY = `*[_id == "aboutPage"][0]{
 // Large photos are resized to about the most they're ever shown at.
 const PHOTO_WIDTH = 1600;
 const STRIP_WIDTH = 2400;
-
-const withAlt = (image: BareImage, alt: string) => ({ ...image, alt }) as ContentImage;
 
 // Today's content stands in until the About Page document has its text.
 export const getAboutPage = cache(async (): Promise<AboutPage> => {

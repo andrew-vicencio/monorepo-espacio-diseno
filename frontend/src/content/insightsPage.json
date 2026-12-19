@@ -1,0 +1,18 @@
+{
+    "banner": {
+        "src": "/images/CTA.jpg"
+    },
+    "title": "Insights",
+    "articlePages": {
+        "backLabel": "All insights",
+        "relatedHeading": "More insights"
+    },
+    "seo": {
+        "title": "Insights",
+        "description": "Design tips, fit-out trends, and expert advice from the Espacio Diseño team. Stay up to date on interior design and office fit-out best practices in the Philippines.",
+        "shareImage": {
+            "src": "/images/lounge.jpg",
+            "alt": "Espacio Diseño interior design insights"
+        }
+    }
+}

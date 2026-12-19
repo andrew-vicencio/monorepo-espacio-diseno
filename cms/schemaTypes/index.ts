@@ -1,6 +1,8 @@
 import { blockContent } from "./blockContent";
 import { aboutPage } from "./aboutPage";
+import { contactPage } from "./contactPage";
 import { homePage } from "./homePage";
+import { insightsPage } from "./insightsPage";
 import { post } from "./post";
 import { project } from "./project";
 import { productCategory } from "./productCategory";
@@ -21,6 +23,8 @@ export const schemaTypes = [
     siteSettings,
     homePage,
     aboutPage,
+    contactPage,
+    insightsPage,
     post,
     project,
     productCategory,

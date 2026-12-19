@@ -4,6 +4,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
 import UpButton from "@/components/General/UpButton";
+import { ContactFormTextProvider } from "@/components/General/contact-form/ContactFormText";
 import { getSiteSettings } from "@/lib/siteSettings";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
@@ -100,7 +101,7 @@ const localBusinessJsonLd = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-    const { addressLines, phone, email, socialLinks, footerText, footerTagline } =
+    const { addressLines, phone, email, socialLinks, footerText, footerTagline, contactForm } =
         await getSiteSettings();
 
     return (
@@ -113,7 +114,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </head>
             <body>
                 <NavBar />
-                {children}
+                <ContactFormTextProvider text={contactForm}>{children}</ContactFormTextProvider>
                 <Footer
                     addressLines={addressLines}
                     phone={phone}
