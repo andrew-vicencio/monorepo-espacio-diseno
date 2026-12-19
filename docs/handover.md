@@ -5,7 +5,7 @@ Steps to finish the Sanity migration and let the client edit the site. Each one 
 ## 1. Merge the migration
 
 1. Merge the stacked PRs into `sanity-static-content`, bottom first.
-2. Merge `sanity-static-content` into `main` (PR #1). This deploys the site.
+2. Merge `sanity-static-content` into `main` (PR #1). This deploys the site and the Studio.
 
 Nothing visible should change on the live site: every page was checked against the previous build.
 
@@ -16,15 +16,9 @@ The 16 products are unpublished drafts in Studio → Catalogue → Products. The
 1. Once step 1 is live, publish all 16 together, so they keep today's order.
 2. Rebuild the site (step 4 makes this automatic). The products pages then read Sanity instead of `frontend/src/data/products.json`, with no visible change.
 
-## 3. Deploy the Studio
+## 3. Check the Studio
 
-Run `npm run deploy` in `cms/`, with `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` set (see `cms/.env.example`).
-
-- **First deploy:** it asks for a hostname, which becomes `<hostname>.sanity.studio`.
-- **Alternative:** the project's CORS list already allows `https://*.cms-6mz.pages.dev`, which suggests a Cloudflare Pages project was set up for the Studio at some point. If that's the one to keep, point its build at `cms/` (`npm run build`, output `dist/`) instead.
-- **Afterwards:**
-  - Put the Studio address in `CLAUDE.md` ("not deployed yet") and in `docs/editor-guide.md` ("Signing in").
-  - The Vision query tool only appears when running the Studio locally, so editors won't see it.
+The Studio is already hosted on Cloudflare Pages (the `cms` project) at https://cms-6mz.pages.dev, and it redeploys whenever `main` changes. Step 1 therefore puts the new Studio live: check that it shows the Pages folder and that Vision (the query tool) is gone.
 
 ## 4. Rebuild the site when content is published
 

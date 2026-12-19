@@ -4,7 +4,7 @@ The website's text, photos, products, jobs and testimonials are all edited in **
 
 ## Signing in
 
-Open the Studio address you were given and sign in with the account your invitation was sent to.
+Open the Studio at https://cms-6mz.pages.dev and sign in with the account your invitation was sent to.
 
 ## How a change reaches the website
 
