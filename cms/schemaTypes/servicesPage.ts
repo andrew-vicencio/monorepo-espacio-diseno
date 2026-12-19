@@ -1,7 +1,7 @@
 import { CaseIcon } from "@sanity/icons";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { advantageIconMedia, IconPicker } from "../components/IconPicker";
-import { advantageIcons, findAdvantageIcon } from "./advantageIcons";
+import { findAdvantageIcon, solidIcon } from "./advantageIcons";
 import { titleField } from "./fields";
 
 export const servicesPage = defineType({
@@ -53,14 +53,13 @@ export const servicesPage = defineType({
                                 defineField({
                                     name: "icon",
                                     type: "string",
-                                    options: {
-                                        list: advantageIcons.map(({ title, icon }) => ({
-                                            title,
-                                            value: icon.iconName,
-                                        })),
-                                    },
                                     components: { input: IconPicker },
-                                    validation: (R) => R.required(),
+                                    validation: (R) =>
+                                        R.required().custom((name?: string) =>
+                                            !name || solidIcon(name)
+                                                ? true
+                                                : `Font Awesome has no free solid icon called “${name}”.`,
+                                        ),
                                 }),
                                 defineField({
                                     name: "title",
@@ -73,7 +72,7 @@ export const servicesPage = defineType({
                                 select: { title: "title", icon: "icon" },
                                 prepare: ({ title, icon }) => ({
                                     title,
-                                    subtitle: findAdvantageIcon(icon)?.title,
+                                    subtitle: findAdvantageIcon(icon)?.title ?? icon,
                                     media: advantageIconMedia(icon),
                                 }),
                             },

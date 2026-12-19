@@ -5,7 +5,6 @@ import CallToAction from "@/components/General/CTA/CallToAction";
 import ExpandableText from "@/components/General/ExpandableText";
 import PageHero from "@/components/General/PageHero";
 import SimpleText from "@/components/General/SimpleText";
-import { advantageIcon } from "@/components/services/advantageIcons";
 import { motion } from "framer-motion";
 import {
     FadeIn,
@@ -182,38 +181,34 @@ const ServicesView = ({
                         )}
                     </motion.div>
                     <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-                        {content.advantages.items?.map(({ _key, icon, title, description }) => {
-                            const iconDefinition = advantageIcon(icon);
-
-                            return (
-                                // Own trigger per item, so each row fades in together.
-                                <motion.li
-                                    key={_key}
-                                    className="flex flex-col gap-3"
-                                    variants={FadeIn}
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={revealViewport}
-                                >
-                                    <div className="h-16 lg:h-20 flex justify-center items-center">
-                                        {iconDefinition && (
-                                            <FontAwesomeIcon
-                                                className="text-4xl lg:text-5xl"
-                                                icon={iconDefinition}
-                                            />
-                                        )}
-                                    </div>
-                                    <h3 className="font-montserrat uppercase text-base font-light tracking-widest">
-                                        {title}
-                                    </h3>
-                                    {description && (
-                                        <p className="text-dark-grey text-sm leading-6">
-                                            {description}
-                                        </p>
+                        {content.advantages.items?.map(({ _key, icon, title, description }) => (
+                            // Own trigger per item, so each row fades in together.
+                            <motion.li
+                                key={_key}
+                                className="flex flex-col gap-3"
+                                variants={FadeIn}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={revealViewport}
+                            >
+                                <div className="h-16 lg:h-20 flex justify-center items-center">
+                                    {icon && (
+                                        <FontAwesomeIcon
+                                            className="text-4xl lg:text-5xl"
+                                            icon={icon}
+                                        />
                                     )}
-                                </motion.li>
-                            );
-                        })}
+                                </div>
+                                <h3 className="font-montserrat uppercase text-base font-light tracking-widest">
+                                    {title}
+                                </h3>
+                                {description && (
+                                    <p className="text-dark-grey text-sm leading-6">
+                                        {description}
+                                    </p>
+                                )}
+                            </motion.li>
+                        ))}
                     </ul>
                 </section>
 

@@ -53,7 +53,7 @@ Most fields have a short note under them saying where they appear.
 - **Add a job opening:** Pages → Careers Page → **Open positions** tab → Jobs → **Add item**. Give the job title, department and the link to the job post. LinkedIn, JobStreet and Indeed links are labelled automatically. When there are no jobs, the page shows the "no jobs" message instead.
 - **Add a product:** Catalogue → Products → **+**. Pick its category, add filter tags (they become the filters on the Products page), a photo with alt text, and optionally a description, which shows when someone opens the product.
 - **Add a client testimonial:** Clients & Testimonials → Client Testimonials → **+**. Give it a **Display order** number to place it among the others.
-- **Change an advantage icon on the Services page:** Pages → Services Page → **Advantages** tab → open the advantage → click an icon in the grid.
+- **Change an advantage icon on the Services page:** Pages → Services Page → **Advantages** tab → open the advantage → click one of the suggested icons in the grid. For any other icon, use the link under the grid to find one among Font Awesome's free solid icons (version 6), then type its name in the box, for example `couch`, and press Enter. You can also paste the code Font Awesome copies for an icon. If Font Awesome has no free solid icon by that name, the icon stays as it was.
 
 ## Getting help
 
