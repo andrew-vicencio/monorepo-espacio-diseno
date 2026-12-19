@@ -2,6 +2,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemaTypes";
+import { isMenuCategory } from "./schemaTypes/productCategory";
 import { singletonTypes, structure } from "./structure";
 
 const singletonActions = new Set(["publish", "discardChanges", "restore"]);
@@ -20,9 +21,17 @@ export default defineConfig({
     },
     document: {
         // No delete, duplicate or unpublish on singletons.
-        actions: (actions, { schemaType }) =>
-            singletonTypes.has(schemaType)
-                ? actions.filter(({ action }) => action && singletonActions.has(action))
-                : actions,
+        actions: (actions, { schemaType, documentId }) => {
+            if (singletonTypes.has(schemaType))
+                return actions.filter(({ action }) => action && singletonActions.has(action));
+
+            // Deleting or unpublishing a menu category would break its menu link.
+            if (isMenuCategory(documentId))
+                return actions.filter(
+                    ({ action }) => action !== "delete" && action !== "unpublish",
+                );
+
+            return actions;
+        },
     },
 });

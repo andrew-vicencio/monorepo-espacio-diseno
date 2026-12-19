@@ -1,6 +1,14 @@
 import { TagIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
+// The site menu links to these five categories, so their slugs are locked.
+const menuCategoryIds = new Set(
+    ["desking", "panels", "seating", "storage", "custom"].map((slug) => `productCategory-${slug}`),
+);
+
+export const isMenuCategory = (id?: string) =>
+    menuCategoryIds.has(id?.replace(/^drafts\./, "") ?? "");
+
 export const productCategory = defineType({
     name: "productCategory",
     title: "Product Category",
@@ -26,7 +34,8 @@ export const productCategory = defineType({
             group: "category",
             options: { source: "title" },
             description:
-                "The page address, /products/<slug>. The site menu links to desking, panels, seating, storage and custom, so keep those as they are.",
+                "The page address, /products/<slug>. Locked for the five categories in the site menu.",
+            readOnly: ({ document }) => isMenuCategory(document?._id),
             validation: (R) => R.required(),
         }),
         defineField({
