@@ -127,6 +127,7 @@ export const aboutPage = defineType({
             of: [
                 defineArrayMember({
                     type: "image",
+                    options: { hotspot: true },
                     fields: [
                         altField,
                         defineField({
@@ -157,7 +158,13 @@ export const aboutPage = defineType({
                             name: "photos",
                             type: "array",
                             description: "More than one photo becomes a slideshow.",
-                            of: [defineArrayMember({ type: "image", fields: [altField] })],
+                            of: [
+                                defineArrayMember({
+                                    type: "image",
+                                    options: { hotspot: true },
+                                    fields: [altField],
+                                }),
+                            ],
                             options: { layout: "grid" },
                             validation: (R) => R.required().min(1),
                         }),
@@ -170,6 +177,7 @@ export const aboutPage = defineType({
             name: "decorativeImage",
             title: "Decorative strip",
             type: "image",
+            options: { hotspot: true },
             group: "affiliations",
             description: "The wide photo above Affiliations. Screen readers skip it.",
             validation: (R) => R.required(),

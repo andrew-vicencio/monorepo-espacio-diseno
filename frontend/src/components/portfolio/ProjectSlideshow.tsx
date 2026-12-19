@@ -10,7 +10,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./styles.css";
 
-export type Slide = { src: string; alt: string };
+export type Slide = { src: string; alt: string; position?: string };
 
 const ProjectSlideshow = ({ slides }: { slides: Slide[] }) => {
     if (slides.length === 0) return null;
@@ -22,6 +22,7 @@ const ProjectSlideshow = ({ slides }: { slides: Slide[] }) => {
                 alt={slides[0].alt}
                 loading="lazy"
                 className="w-full h-full object-cover"
+                style={{ objectPosition: slides[0].position }}
             />
         );
     }
@@ -41,6 +42,7 @@ const ProjectSlideshow = ({ slides }: { slides: Slide[] }) => {
                         alt={slide.alt}
                         loading="lazy"
                         className="w-full h-full object-cover"
+                        style={{ objectPosition: slide.position }}
                     />
                 </SwiperSlide>
             ))}

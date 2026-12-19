@@ -10,7 +10,7 @@ import SimpleText from "@/components/General/SimpleText";
 type FeaturedEngagementProps = {
     title: string;
     text: PortableTextBlock[];
-    images: { src: string; alt: string }[];
+    images: { src: string; alt: string; position?: string }[];
     // Photo on the left and text on the right, for alternating rows.
     reverse?: boolean;
 };
@@ -70,6 +70,7 @@ const FeaturedEngagement = ({ title, text, images, reverse = false }: FeaturedEn
                             alt={images[current].alt}
                             loading="lazy"
                             className="absolute inset-0 w-full h-full object-cover"
+                            style={{ objectPosition: images[current].position }}
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}

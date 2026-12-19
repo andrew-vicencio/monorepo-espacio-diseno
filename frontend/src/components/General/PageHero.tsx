@@ -9,10 +9,18 @@ type PageHeroProps = {
     image: string;
     // Tailwind object-position class for the background, e.g. "object-bottom".
     imagePosition?: string;
+    // The editor's focus point as a CSS position; overrides imagePosition.
+    imageFocus?: string;
     children: React.ReactNode;
 };
 
-const PageHero = ({ title, image, imagePosition = "object-center", children }: PageHeroProps) => (
+const PageHero = ({
+    title,
+    image,
+    imagePosition = "object-center",
+    imageFocus,
+    children,
+}: PageHeroProps) => (
     <motion.section
         className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36"
         initial="hidden"
@@ -23,6 +31,7 @@ const PageHero = ({ title, image, imagePosition = "object-center", children }: P
             src={image}
             alt=""
             className={`absolute inset-0 -z-10 w-full h-full object-cover ${imagePosition}`}
+            style={{ objectPosition: imageFocus }}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.6, ease: "easeOut" }}

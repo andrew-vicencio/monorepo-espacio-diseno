@@ -16,6 +16,7 @@ export const insightsPage = defineType({
             name: "banner",
             title: "Banner image",
             type: "image",
+            options: { hotspot: true },
             group: "page",
             description: "Behind the heading, darkened. Screen readers skip it.",
             validation: (R) => R.required(),

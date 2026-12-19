@@ -45,6 +45,7 @@ export const careersPage = defineType({
             name: "heroImage",
             title: "Banner photo",
             type: "image",
+            options: { hotspot: true },
             group: "top",
             description: "Behind the heading, darkened. Screen readers skip it.",
             validation: (R) => R.required(),
@@ -76,6 +77,7 @@ export const careersPage = defineType({
                                 defineField({
                                     name: "photo",
                                     type: "image",
+                                    options: { hotspot: true },
                                     description:
                                         "Shown in a circle next to the name; without one, their initials show.",
                                 }),

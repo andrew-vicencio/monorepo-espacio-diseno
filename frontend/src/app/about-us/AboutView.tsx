@@ -30,7 +30,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
             <div className="relative overflow-hidden">
                 <img
                     className="w-full max-h-[45vh] min-h-[32vh] object-cover object-[50%_31%]"
-                    style={{ filter: "brightness(0.75)" }}
+                    style={{ filter: "brightness(0.75)", objectPosition: content.banner.position }}
                     src={content.banner.src}
                     alt={content.banner.alt}
                 />
@@ -77,6 +77,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                     src={content.storyImage.src}
                     alt={content.storyImage.alt}
                     className="w-full lg:w-2/5 lg:self-stretch rounded-xl object-cover object-[55%_50%] shadow-lg"
+                    style={{ objectPosition: content.storyImage.position }}
                     variants={SlideRight}
                     loading="lazy"
                 />
@@ -123,6 +124,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                     src={content.communityImage.src}
                     alt={content.communityImage.alt}
                     className="w-full max-h-[65vh] object-cover object-center"
+                    style={{ objectPosition: content.communityImage.position }}
                     loading="lazy"
                 />
                 <motion.div
@@ -168,6 +170,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                     alt=""
                     aria-hidden="true"
                     className="max-h-[180px] lg:max-h-[35vh] w-full object-cover object-[50%_60%]"
+                    style={{ objectPosition: content.decorativeImage.position }}
                     loading="lazy"
                 />
             </div>

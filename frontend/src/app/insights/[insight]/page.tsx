@@ -116,7 +116,10 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                             src={post.image}
                             alt=""
                             className="w-full h-[45vh] min-h-[300px] object-cover"
-                            style={{ filter: "brightness(0.6)" }}
+                            style={{
+                                filter: "brightness(0.6)",
+                                objectPosition: post.imagePosition,
+                            }}
                         />
                         <div
                             className={`absolute inset-0 flex flex-col items-start gap-4 pt-12 md:pt-20 ${pagePadding} animate-in fade-in slide-in-from-left-10 duration-700`}

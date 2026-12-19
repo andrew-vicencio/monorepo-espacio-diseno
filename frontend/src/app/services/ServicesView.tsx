@@ -18,7 +18,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { slugify } from "@/utils/utils";
 import type { SanityImageSource } from "@sanity/image-url";
-import { urlFor } from "@/lib/sanityImage";
+import { focusPosition, urlFor } from "@/lib/sanityImage";
 import type { ServicesPage } from "@/lib/servicesPage";
 import type { Consultation } from "@/lib/siteSettings";
 
@@ -74,7 +74,13 @@ const staticServices: Service[] = [
     },
 ];
 
-type ResolvedService = { title: string; description: string[]; img?: string; alt: string };
+type ResolvedService = {
+    title: string;
+    description: string[];
+    img?: string;
+    position?: string;
+    alt: string;
+};
 
 // Every other row sits on a floating cream band that fades in with its content.
 const ServiceRow = ({ service, index }: { service: ResolvedService; index: number }) => {
@@ -105,6 +111,7 @@ const ServiceRow = ({ service, index }: { service: ResolvedService; index: numbe
                     src={service.img}
                     alt={service.alt}
                     className="w-full h-full object-cover"
+                    style={{ objectPosition: service.position }}
                     loading="lazy"
                 />
             </motion.div>
@@ -141,6 +148,7 @@ const ServicesView = ({
                   img: s.image
                       ? urlFor(s.image).width(800).format("webp").quality(80).url()
                       : undefined,
+                  position: focusPosition(s.image),
                   alt: s.image?.alt ?? s.title,
               }))
             : staticServices.map((s) => ({ ...s, alt: s.title }));
@@ -148,7 +156,11 @@ const ServicesView = ({
     return (
         <>
             <main>
-                <PageHero title={content.title} image={content.heroImage.src}>
+                <PageHero
+                    title={content.title}
+                    image={content.heroImage.src}
+                    imageFocus={content.heroImage.position}
+                >
                     {content.intro && <SimpleText value={content.intro} />}
                 </PageHero>
 

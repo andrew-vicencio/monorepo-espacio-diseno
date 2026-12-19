@@ -108,6 +108,7 @@ export default function HomeView({
                             src={content.breakImage1.src}
                             alt={content.breakImage1.alt}
                             className="h-full w-full object-cover"
+                            style={{ objectPosition: content.breakImage1.position }}
                             loading="lazy"
                         />
                     </motion.div>
@@ -171,6 +172,7 @@ export default function HomeView({
                             src={content.breakImage2.src}
                             alt={content.breakImage2.alt}
                             className="h-full w-full object-cover"
+                            style={{ objectPosition: content.breakImage2.position }}
                             loading="lazy"
                         />
                     </motion.div>
