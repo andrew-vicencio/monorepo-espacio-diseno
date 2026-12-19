@@ -98,3 +98,5 @@ None are committed; the root `.gitignore` ignores `.env*` everywhere (except `.e
 ## Deployment
 
 The frontend deploys to **Cloudflare Pages** as a static build: build command `npm run build` in `frontend/`, output directory `out/`. Build settings and env vars live in the Cloudflare dashboard (there is no deploy config file in the repo). Cloudflare builds with Node 22 / npm 10, which is why `frontend/.npmrc` needs `legacy-peer-deps=true`. The Sanity Studio is deployed separately with `npm run deploy` in `cms/`.
+
+**`main` is auto-deployed to production**: every push to `main` goes live, so only push to it when the change is ready to ship. Preview deployments are built only from branches named `release/*` (e.g. `release/contact-form`); use one of those for anything that needs a preview before it reaches `main`.
