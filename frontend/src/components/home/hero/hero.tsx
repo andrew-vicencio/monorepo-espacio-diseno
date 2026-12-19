@@ -6,13 +6,21 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 
 const HeroComponent = () => {
-    const vid = "https://pub-61f3ed2bee1d4cb4a3d805820ec2d524.r2.dev/hero.webm";
+    const mediaBase = "https://pub-61f3ed2bee1d4cb4a3d805820ec2d524.r2.dev";
 
     return (
         <div className="relative [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]">
             <div className="relative w-full h-svh overflow-hidden">
-                <video loop autoPlay muted playsInline className="w-full h-full object-cover">
-                    <source src={vid} type="video/webm" />
+                <video
+                    loop
+                    autoPlay
+                    muted
+                    playsInline
+                    poster="/images/hero-poster.webp"
+                    className="w-full h-full object-cover"
+                >
+                    <source src={`${mediaBase}/hero.webm`} type="video/webm" />
+                    <source src={`${mediaBase}/hero.mp4`} type="video/mp4" />
                 </video>
 
                 {/* Dark gradient overlay for text contrast */}
