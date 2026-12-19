@@ -11,7 +11,8 @@ import Link from "next/link";
 import { FaBars, FaTimes } from "react-icons/fa";
 import clsx from "clsx";
 
-const NavBar = () => {
+// The menu's links and order stay in code; product category names come from Sanity.
+const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string> }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -26,6 +27,11 @@ const NavBar = () => {
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    const productLink = (slug: string) => ({
+        name: productLabels[slug] ?? slug,
+        url: `/products/${slug}`,
+    });
 
     const navMap: IMenu[] = [
         {
@@ -52,26 +58,7 @@ const NavBar = () => {
                     name: "all products",
                     url: "/products",
                 },
-                {
-                    name: "seating",
-                    url: "/products/seating",
-                },
-                {
-                    name: "panels",
-                    url: "/products/panels",
-                },
-                {
-                    name: "desking",
-                    url: "/products/desking",
-                },
-                {
-                    name: "storage",
-                    url: "/products/storage",
-                },
-                {
-                    name: "custom",
-                    url: "/products/custom",
-                },
+                ...["seating", "panels", "desking", "storage", "custom"].map(productLink),
             ],
         },
         {

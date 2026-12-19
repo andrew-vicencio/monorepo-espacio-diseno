@@ -39,7 +39,8 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc) {
   body
 }`;
 
-export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc) {
+// Newest first; the id keeps products added together (like the first import) in a set order.
+export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc, _id asc) {
   _id,
   name,
   tags,

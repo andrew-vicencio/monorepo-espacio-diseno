@@ -1,13 +1,10 @@
 import type { MetadataRoute } from "next";
-import productsData from "@/data/products.json";
-import type { ProductsByCategory } from "@/data/types";
 import { getInsights } from "@/lib/posts";
+import { getCategoryPages } from "@/lib/products";
 
 export const dynamic = "force-static";
 
 const BASE_URL = "https://espaciodiseno.com.ph";
-
-const products = productsData as ProductsByCategory;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const staticRoutes: MetadataRoute.Sitemap = [
@@ -68,12 +65,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.7,
     }));
 
-    const productCategoryRoutes: MetadataRoute.Sitemap = Object.keys(products).map((category) => ({
-        url: `${BASE_URL}/products/${category}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-    }));
+    const productCategoryRoutes: MetadataRoute.Sitemap = (await getCategoryPages()).map(
+        ({ slug }) => ({
+            url: `${BASE_URL}/products/${slug}`,
+            lastModified: new Date(),
+            changeFrequency: "monthly" as const,
+            priority: 0.7,
+        }),
+    );
 
     return [...staticRoutes, ...postRoutes, ...productCategoryRoutes];
 }

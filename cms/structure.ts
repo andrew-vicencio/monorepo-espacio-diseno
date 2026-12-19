@@ -7,6 +7,7 @@ import {
     HomeIcon,
     ImagesIcon,
     InfoOutlineIcon,
+    PackageIcon,
     UsersIcon,
     WarningOutlineIcon,
 } from "@sanity/icons";
@@ -18,6 +19,7 @@ export const singletonTypes = new Set([
     "aboutPage",
     "servicesPage",
     "portfolioPage",
+    "productsPage",
     "insightsPage",
     "careersPage",
     "contactPage",
@@ -45,6 +47,7 @@ export const structure: StructureResolver = (S) =>
                 singleton(S, "aboutPage", "About Page", InfoOutlineIcon),
                 singleton(S, "servicesPage", "Services Page", CaseIcon),
                 singleton(S, "portfolioPage", "Portfolio Page", ImagesIcon),
+                singleton(S, "productsPage", "Products Page", PackageIcon),
                 singleton(S, "insightsPage", "Insights Page", BookIcon),
                 singleton(S, "careersPage", "Careers Page", UsersIcon),
                 singleton(S, "contactPage", "Contact Page", EnvelopeIcon),
