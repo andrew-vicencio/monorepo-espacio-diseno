@@ -1,4 +1,4 @@
-import { defineConfig } from "sanity";
+import { defineConfig, isDev } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemaTypes";
@@ -12,7 +12,8 @@ export default defineConfig({
     title: "Espacio Diseño",
     projectId: process.env.SANITY_STUDIO_PROJECT_ID || "replace-me",
     dataset: process.env.SANITY_STUDIO_DATASET || "production",
-    plugins: [structureTool({ structure }), visionTool()],
+    // Vision (the query tool) is for developers, so the deployed Studio leaves it out.
+    plugins: [structureTool({ structure }), ...(isDev ? [visionTool()] : [])],
     schema: {
         types: schemaTypes,
         // Singletons open from the sidebar only, never from "Create new".

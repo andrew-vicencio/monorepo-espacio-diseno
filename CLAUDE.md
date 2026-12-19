@@ -101,4 +101,6 @@ None are committed; the root `.gitignore` ignores `.env*` everywhere (except `.e
 
 ## Deployment
 
-The frontend deploys to **Cloudflare Pages** as a static build: build command `npm run build` in `frontend/`, output directory `out/`. Build settings and env vars live in the Cloudflare dashboard (there is no deploy config file in the repo). Cloudflare builds with Node 22 / npm 10, which is why `frontend/.npmrc` needs `legacy-peer-deps=true`. The Sanity Studio is deployed separately with `npm run deploy` in `cms/`.
+The frontend deploys to **Cloudflare Pages** as a static build: build command `npm run build` in `frontend/`, output directory `out/`. Build settings and env vars live in the Cloudflare dashboard (there is no deploy config file in the repo). Cloudflare builds with Node 22 / npm 10, which is why `frontend/.npmrc` needs `legacy-peer-deps=true`. The Sanity Studio is deployed separately with `npm run deploy` in `cms/`; the Vision query tool is only added when running it locally (`isDev` in `sanity.config.ts`).
+
+Builds read Sanity without its CDN (`useCdn: false` in `lib/sanity.ts`), so a build started by a publish sees that publish. The plan is for a Sanity webhook to call a Cloudflare deploy hook on every publish; `docs/handover.md` lists that and the other handover steps (Studio deploy, inviting editors, publishing the 16 draft products), and `docs/editor-guide.md` is the guide for the client's editors. Update the guide when Studio fields change.
