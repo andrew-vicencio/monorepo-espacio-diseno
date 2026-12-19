@@ -1,0 +1,43 @@
+import { cache } from "react";
+import defaults from "@/content/testimonials.json";
+import type { ITestimonial } from "@/components/home/testimonials/TestimonialCarousel";
+import { client } from "./sanity";
+import { resolveImage, withAlt, type BareImage } from "./sanityImage";
+
+export type TestimonialContent = {
+    name: string;
+    position?: string;
+    company?: string;
+    photo?: BareImage | null;
+    quote: string;
+};
+
+// Twice the largest avatar, so an editor's big upload is never sent whole.
+const PHOTO_WIDTH = 320;
+
+// Editors separate paragraphs with a blank line.
+export const toTestimonial = ({ name, position, company, photo, quote }: TestimonialContent) =>
+    ({
+        name,
+        position: position ?? "",
+        organization: company,
+        photo: photo ? resolveImage(withAlt(photo, ""), PHOTO_WIDTH).src : undefined,
+        quote: quote
+            .split(/\n\s*\n/)
+            .map((paragraph) => paragraph.trim())
+            .filter(Boolean),
+    }) satisfies ITestimonial;
+
+const TESTIMONIALS_QUERY = `*[_type == "testimonial" && defined(name) && defined(quote)] | order(order asc, _createdAt asc){
+  name,
+  position,
+  company,
+  "photo": select(defined(photo.asset) => photo),
+  quote
+}`;
+
+// Today's client testimonials stand in until there are some in Sanity.
+export const getTestimonials = cache(async (): Promise<ITestimonial[]> => {
+    const docs: TestimonialContent[] = await client.fetch(TESTIMONIALS_QUERY);
+    return (docs.length > 0 ? docs : (defaults as TestimonialContent[])).map(toTestimonial);
+});

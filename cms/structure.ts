@@ -7,6 +7,7 @@ import {
     HomeIcon,
     ImagesIcon,
     InfoOutlineIcon,
+    UsersIcon,
     WarningOutlineIcon,
 } from "@sanity/icons";
 import type { ListItemBuilder, StructureBuilder, StructureResolver } from "sanity/structure";
@@ -18,6 +19,7 @@ export const singletonTypes = new Set([
     "servicesPage",
     "portfolioPage",
     "insightsPage",
+    "careersPage",
     "contactPage",
     "notFoundPage",
 ]);
@@ -44,6 +46,7 @@ export const structure: StructureResolver = (S) =>
                 singleton(S, "servicesPage", "Services Page", CaseIcon),
                 singleton(S, "portfolioPage", "Portfolio Page", ImagesIcon),
                 singleton(S, "insightsPage", "Insights Page", BookIcon),
+                singleton(S, "careersPage", "Careers Page", UsersIcon),
                 singleton(S, "contactPage", "Contact Page", EnvelopeIcon),
                 singleton(S, "notFoundPage", "Page Not Found", WarningOutlineIcon),
             ]).icon(DocumentsIcon),
@@ -59,6 +62,12 @@ export const structure: StructureResolver = (S) =>
             ]),
             folder(S, "Clients & Testimonials", [
                 S.documentTypeListItem("client").title("Clients"),
-                S.documentTypeListItem("testimonial").title("Testimonials"),
+                S.documentTypeListItem("testimonial")
+                    .title("Client Testimonials")
+                    .child(
+                        S.documentTypeList("testimonial")
+                            .title("Client Testimonials")
+                            .defaultOrdering([{ field: "order", direction: "asc" }]),
+                    ),
             ]),
         ]);
