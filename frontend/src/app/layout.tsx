@@ -112,9 +112,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
                 />
             </head>
-            <body>
+            <body className="min-h-screen flex flex-col">
                 <NavBar />
-                <ContactFormTextProvider text={contactForm}>{children}</ContactFormTextProvider>
+                {/* Grows on short pages so the footer stays at the bottom of the screen */}
+                <div className="flex-1">
+                    <ContactFormTextProvider text={contactForm}>{children}</ContactFormTextProvider>
+                </div>
                 <Footer
                     addressLines={addressLines}
                     phone={phone}
