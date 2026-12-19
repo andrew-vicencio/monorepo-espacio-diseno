@@ -122,9 +122,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
                 />
             </head>
-            <body>
+            <body className="min-h-screen flex flex-col">
                 <NavBar />
-                {children}
+                {/* Grows on short pages so the footer stays at the bottom of the screen */}
+                <div className="flex-1">{children}</div>
                 <Footer />
                 <UpButton />
             </body>
