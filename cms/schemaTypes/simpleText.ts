@@ -1,6 +1,6 @@
 import { defineArrayMember, defineType } from "sanity";
 
-// Paragraphs and bold, for page copy that doesn't need the full article editor.
+// Paragraphs, bold and italic, for page copy that doesn't need the full article editor.
 export const simpleText = defineType({
     name: "simpleText",
     title: "Text",
@@ -10,7 +10,13 @@ export const simpleText = defineType({
             type: "block",
             styles: [{ title: "Paragraph", value: "normal" }],
             lists: [],
-            marks: { decorators: [{ title: "Bold", value: "strong" }], annotations: [] },
+            marks: {
+                decorators: [
+                    { title: "Bold", value: "strong" },
+                    { title: "Italic", value: "em" },
+                ],
+                annotations: [],
+            },
         }),
     ],
 });

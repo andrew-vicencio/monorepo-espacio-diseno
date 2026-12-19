@@ -1,0 +1,50 @@
+import {
+    faArrowsSplitUpAndLeft,
+    faAward,
+    faBuilding,
+    faClipboardCheck,
+    faClock,
+    faCompassDrafting,
+    faCouch,
+    faHandshake,
+    faHelmetSafety,
+    faLeaf,
+    faLightbulb,
+    faListCheck,
+    faMagnifyingGlassChart,
+    faPenFancy,
+    faRankingStar,
+    faRulerCombined,
+    faScrewdriverWrench,
+    faShieldHalved,
+    faThumbsUp,
+    faUsers,
+    type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
+
+// Saved by Font Awesome name; the site has the same list in components/services/advantageIcons.ts.
+export const advantageIcons: { title: string; icon: IconDefinition }[] = [
+    { title: "Checklist", icon: faListCheck },
+    { title: "Fountain pen", icon: faPenFancy },
+    { title: "Rulers", icon: faRulerCombined },
+    { title: "Drafting compass", icon: faCompassDrafting },
+    { title: "Ranking star", icon: faRankingStar },
+    { title: "Split arrows", icon: faArrowsSplitUpAndLeft },
+    { title: "Magnifier and chart", icon: faMagnifyingGlassChart },
+    { title: "Clipboard with tick", icon: faClipboardCheck },
+    { title: "Handshake", icon: faHandshake },
+    { title: "Award", icon: faAward },
+    { title: "Clock", icon: faClock },
+    { title: "Shield", icon: faShieldHalved },
+    { title: "Light bulb", icon: faLightbulb },
+    { title: "People", icon: faUsers },
+    { title: "Building", icon: faBuilding },
+    { title: "Sofa", icon: faCouch },
+    { title: "Hard hat", icon: faHelmetSafety },
+    { title: "Tools", icon: faScrewdriverWrench },
+    { title: "Leaf", icon: faLeaf },
+    { title: "Thumbs up", icon: faThumbsUp },
+];
+
+export const findAdvantageIcon = (name?: string) =>
+    advantageIcons.find(({ icon }) => icon.iconName === name);

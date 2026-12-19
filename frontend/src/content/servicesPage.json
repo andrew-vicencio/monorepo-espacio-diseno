@@ -1,0 +1,93 @@
+{
+    "title": "Our Services",
+    "heroImage": {
+        "src": "/images/services/Photo Intro Services.jpg"
+    },
+    "intro": [
+        {
+            "_type": "block",
+            "_key": "intro1",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+                {
+                    "_type": "span",
+                    "_key": "intro1s0",
+                    "text": "Espacio Diseño, Inc is a proudly homegrown Filipino design and fit-out contractor, specializing in creating innovative and functional corporate and commercial environments. With deep roots in the local design landscape, we have also established ourselves as a premier provider of Ergonomic, Modular & Customized Furniture. Our commitment to quality and precision is reflected in every project we undertake — whether it's designing modern office environments or delivering tailored furniture solutions that meet our clients' unique needs. From design concept development and space planning to material selection and sourcing, we handle every stage of the design process with meticulous attention to detail.",
+                    "marks": []
+                }
+            ]
+        }
+    ],
+    "advantages": {
+        "title": "Unmatched Advantages",
+        "intro": "Partnering with Espacio Diseño Inc. for your space solutions—whether in design, fit-out, or furniture—ensures you will experience unparalleled advantages.",
+        "items": [
+            {
+                "_type": "advantage",
+                "_key": "trackRecord",
+                "icon": "list-check",
+                "title": "Track Record",
+                "description": "We have been in the business since 2005, gaining valuable knowledge and experience in designing and building a variety of work environments and space solutions. Our expertise allows us to deliver high-quality work and handle complex projects efficiently."
+            },
+            {
+                "_type": "advantage",
+                "_key": "designCreativity",
+                "icon": "pen-fancy",
+                "title": "Design Creativity",
+                "description": "We have our own team of talented designers and architects. They possess a strong design sense and the ability to create innovative and visually appealing spaces. We do not outsource the design process."
+            },
+            {
+                "_type": "advantage",
+                "_key": "projectManagement",
+                "icon": "ruler-combined",
+                "title": "Construction & Project Management Excellence",
+                "description": "With efficient business processes and strong coordination skills, we ensure that projects are delivered on time and to our client's satisfaction."
+            },
+            {
+                "_type": "advantage",
+                "_key": "craftsmanship",
+                "icon": "compass-drafting",
+                "title": "Quality Craftmanship & Materials",
+                "description": "We prioritize the use of high-quality materials and excellent craftsmanship in the construction phase of the project."
+            },
+            {
+                "_type": "advantage",
+                "_key": "customerSatisfaction",
+                "icon": "ranking-star",
+                "title": "Customer Satisfaction",
+                "description": "We highly value customer satisfaction and strive to exceed client expectations. We maintain strong relationships with clients, seek feedback, and make improvements based on their input."
+            },
+            {
+                "_type": "advantage",
+                "_key": "adaptability",
+                "icon": "arrows-split-up-and-left",
+                "title": "Adaptability & Flexibility",
+                "description": "We can handle various types of projects, accommodate changes and modifications, and adjust our approach based on client feedback or unforeseen circumstances."
+            },
+            {
+                "_type": "advantage",
+                "_key": "transparency",
+                "icon": "magnifying-glass-chart",
+                "title": "Transparency and Integrity",
+                "description": "We provide clear and detailed project proposals and contracts. We are also honest and upfront about any challenges or limitations that may arise during construction."
+            },
+            {
+                "_type": "advantage",
+                "_key": "compliance",
+                "icon": "clipboard-check",
+                "title": "Compliance and Regulations",
+                "description": "We ensure compliance of building codes, construction guidelines, and safety regulations."
+            }
+        ]
+    },
+    "servicesHeading": "End-to-End Solutions",
+    "seo": {
+        "title": "Services",
+        "description": "Espacio Diseño offers full-service interior design, space planning, and office fit-out solutions for corporate and commercial clients across the Philippines — from concept to completion.",
+        "shareImage": {
+            "src": "/images/lounge.jpg",
+            "alt": "Espacio Diseño interior design and fit-out services"
+        }
+    }
+}
