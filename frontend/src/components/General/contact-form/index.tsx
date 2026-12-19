@@ -20,6 +20,16 @@ const inputBase = clsx(
     "transition-colors duration-150",
 );
 
+const fieldLabels: Record<string, string> = {
+    firstName: "First name",
+    lastName: "Last name",
+    email: "Email",
+    phone: "Phone",
+    company: "Company",
+    referral: "How did you hear about us",
+    comments: "Message",
+};
+
 const ContactForm: React.FC<ContactFormProps> = ({
     close,
     primary = false,
@@ -38,6 +48,8 @@ const ContactForm: React.FC<ContactFormProps> = ({
         const data = new FormData(form);
 
         const payload = {
+            _subject: `Website enquiry from ${data.get("firstName")} ${data.get("lastName")}`,
+            _gotcha: (data.get("_gotcha") as string) ?? "",
             firstName: (data.get("firstName") as string) ?? "",
             lastName: (data.get("lastName") as string) ?? "",
             email: (data.get("Email") as string) ?? "",
@@ -62,10 +74,16 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 form.reset();
                 if (close) close();
             } else {
-                const json = (await res.json()) as { errors?: { message: string }[] };
-                setErrorMessage(
-                    json.errors?.[0]?.message ?? "Something went wrong. Please try again.",
+                const json = (await res.json()) as {
+                    errors?: { field?: string; message: string }[];
+                };
+                const messages = json.errors?.map((err) =>
+                    err.field
+                        ? `${fieldLabels[err.field] ?? err.field}: ${err.message}`
+                        : err.message,
                 );
+
+                setErrorMessage(messages?.join(" ") || "Something went wrong. Please try again.");
                 setSubmitState("error");
             }
         } catch {
@@ -91,8 +109,17 @@ const ContactForm: React.FC<ContactFormProps> = ({
     }
 
     return (
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit}>
             <Fieldset className="flex flex-col gap-4">
+                <input
+                    type="text"
+                    name="_gotcha"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden
+                    className="hidden"
+                />
+
                 {/* Name row */}
                 <div className="grid grid-cols-2 gap-4">
                     <Field>
