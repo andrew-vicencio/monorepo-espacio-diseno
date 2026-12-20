@@ -4,6 +4,9 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
 import UpButton from "@/components/General/UpButton";
+import { ContactFormTextProvider } from "@/components/General/contact-form/ContactFormText";
+import { getCategoryPages } from "@/lib/products";
+import { getSiteSettings } from "@/lib/siteSettings";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
 
@@ -25,57 +28,42 @@ const sourceSans = Source_Sans_3({
     variable: "--font-source-sans",
 });
 
-export const metadata: Metadata = {
-    metadataBase: new URL("https://espaciodiseno.com.ph"),
-    title: {
-        default: "Espacio Diseño — Interior Design & Fit-Out Philippines",
-        template: "%s | Espacio Diseño",
-    },
-    description:
-        "Espacio Diseño, Inc. is a homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
-    keywords: [
-        "interior design Philippines",
-        "office fit-out Manila",
-        "commercial fit-out Philippines",
-        "corporate office design",
-        "office renovation Philippines",
-        "interior fit-out contractor",
-        "office furniture Philippines",
-        "Espacio Diseno",
-    ],
-    authors: [{ name: "Espacio Diseño, Inc." }],
-    creator: "Espacio Diseño, Inc.",
-    publisher: "Espacio Diseño, Inc.",
-    icons: {
-        icon: "/icon.png",
-    },
-    openGraph: {
-        type: "website",
-        locale: "en_PH",
-        siteName: "Espacio Diseño",
-        title: "Espacio Diseño — Interior Design & Fit-Out Philippines",
-        description:
-            "Espacio Diseño, Inc. is a homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
-        images: [
-            {
-                url: "/images/lounge.jpg",
-                width: 1200,
-                height: 630,
-                alt: "Espacio Diseño — Interior Design & Fit-Out Philippines",
-            },
-        ],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: "Espacio Diseño — Interior Design & Fit-Out Philippines",
-        description:
-            "Espacio Diseño, Inc. is a homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
-        images: ["/images/lounge.jpg"],
-    },
-    alternates: {
-        canonical: "https://espaciodiseno.com.ph",
-    },
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const { siteTitle, siteDescription, keywords, shareImage } = await getSiteSettings();
+
+    return {
+        metadataBase: new URL("https://espaciodiseno.com.ph"),
+        title: {
+            default: siteTitle,
+            template: "%s | Espacio Diseño",
+        },
+        description: siteDescription,
+        keywords,
+        authors: [{ name: "Espacio Diseño, Inc." }],
+        creator: "Espacio Diseño, Inc.",
+        publisher: "Espacio Diseño, Inc.",
+        icons: {
+            icon: "/icon.png",
+        },
+        openGraph: {
+            type: "website",
+            locale: "en_PH",
+            siteName: "Espacio Diseño",
+            title: siteTitle,
+            description: siteDescription,
+            images: [{ url: shareImage.src, width: 1200, height: 630, alt: shareImage.alt }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: siteTitle,
+            description: siteDescription,
+            images: [shareImage.src],
+        },
+        alternates: {
+            canonical: "https://espaciodiseno.com.ph",
+        },
+    };
+}
 
 const localBusinessJsonLd = {
     "@context": "https://schema.org",
@@ -113,7 +101,14 @@ const localBusinessJsonLd = {
     sameAs: [],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+    const [
+        { addressLines, phone, email, socialLinks, footerText, footerTagline, contactForm },
+        categories,
+    ] = await Promise.all([getSiteSettings(), getCategoryPages()]);
+
+    const productLabels = Object.fromEntries(categories.map(({ slug, title }) => [slug, title]));
+
     return (
         <html lang="en-PH" className={`${montserrat.variable} ${sourceSans.variable}`}>
             <head>
@@ -123,10 +118,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 />
             </head>
             <body className="min-h-screen flex flex-col">
-                <NavBar />
+                <NavBar productLabels={productLabels} />
                 {/* Grows on short pages so the footer stays at the bottom of the screen */}
-                <div className="flex-1">{children}</div>
-                <Footer />
+                <div className="flex-1">
+                    <ContactFormTextProvider text={contactForm}>{children}</ContactFormTextProvider>
+                </div>
+                <Footer
+                    addressLines={addressLines}
+                    phone={phone}
+                    email={email}
+                    socialLinks={socialLinks}
+                    footerText={footerText}
+                    footerTagline={footerTagline}
+                />
                 <UpButton />
             </body>
         </html>

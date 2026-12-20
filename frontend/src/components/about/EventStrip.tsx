@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FadeIn, revealViewport } from "@/components/animations/animations";
 
-export type CommunityEvent = { image: string; alt: string; name?: string };
+export type CommunityEvent = { image: string; alt: string; name?: string; position?: string };
 
 const arrowClass =
     "absolute top-1/2 -translate-y-1/2 z-10 hidden md:flex w-11 h-11 rounded-full bg-white/90 shadow-md items-center justify-center text-dark-grey hover:text-espacio-red transition-colors";
@@ -95,6 +95,7 @@ const EventStrip = ({ events }: { events: CommunityEvent[] }) => {
                             loading="lazy"
                             draggable={false}
                             className="absolute inset-0 w-full h-full object-cover"
+                            style={{ objectPosition: event.position }}
                         />
                         {event.name && (
                             <>

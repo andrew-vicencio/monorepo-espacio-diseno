@@ -18,6 +18,8 @@ export type ProductCard = {
     categorySlug: string;
     url: string;
     image?: string;
+    // The editor's focus point on the photo, as a CSS position.
+    imagePosition?: string;
     // Uncropped, for the modal.
     fullImage?: string;
     alt: string;
@@ -56,7 +58,7 @@ const pageNumbers = (current: number, count: number) => {
 };
 
 // Pulses as a placeholder until the photo has loaded, then fades the photo in.
-const ProductImage = ({ src, alt }: { src?: string; alt: string }) => {
+const ProductImage = ({ src, alt, position }: { src?: string; alt: string; position?: string }) => {
     const imgRef = useRef<HTMLImageElement>(null);
     const [loaded, setLoaded] = useState(false);
 
@@ -76,6 +78,7 @@ const ProductImage = ({ src, alt }: { src?: string; alt: string }) => {
                     alt={alt}
                     loading="lazy"
                     onLoad={() => setLoaded(true)}
+                    style={{ objectPosition: position }}
                     className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-105 ${loaded ? "opacity-100" : "opacity-0"}`}
                 />
             )}
@@ -399,7 +402,11 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
                                             setModalOpen(true);
                                         }}
                                     >
-                                        <ProductImage src={product.image} alt={product.alt} />
+                                        <ProductImage
+                                            src={product.image}
+                                            alt={product.alt}
+                                            position={product.imagePosition}
+                                        />
                                         <p className="font-source-sans text-xs uppercase tracking-[0.2em] text-espacio-red">
                                             {product.category}
                                         </p>

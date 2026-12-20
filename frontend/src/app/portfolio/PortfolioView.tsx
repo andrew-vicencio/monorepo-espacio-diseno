@@ -11,10 +11,12 @@ import {
     Stagger,
 } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
-import { urlFor } from "@/lib/sanityImage";
+import { focusPosition, urlFor } from "@/lib/sanityImage";
 import ProjectSlideshow, { type Slide } from "@/components/portfolio/ProjectSlideshow";
 import ExpandableText from "@/components/General/ExpandableText";
 import PageHero from "@/components/General/PageHero";
+import SimpleText from "@/components/General/SimpleText";
+import type { PortfolioPage } from "@/lib/portfolioPage";
 
 type BodyBlock = {
     _type: string;
@@ -55,6 +57,7 @@ const projectSlides = (project: SanityProject, width: number): Slide[] => {
                   {
                       src: urlFor(image).width(width).format("webp").quality(80).url(),
                       alt: image.alt ?? project.title,
+                      position: focusPosition(image),
                   },
               ]
             : [],
@@ -134,7 +137,13 @@ const placeholderProjects: SanityProject[] = [
     },
 ];
 
-const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[] }) => {
+const PortfolioView = ({
+    content,
+    projects: sanityProjects,
+}: {
+    content: PortfolioPage;
+    projects: SanityProject[];
+}) => {
     const projects = process.env.NODE_ENV === "development" ? placeholderProjects : sanityProjects;
 
     const featured = projects.filter((p) => p.featured);
@@ -143,38 +152,31 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
     return (
         <main>
             <PageHero
-                title="Our Portfolio"
-                image="/images/projects/intro.webp"
+                title={content.title}
+                image={content.heroImage.src}
                 imagePosition="object-bottom"
+                imageFocus={content.heroImage.position}
             >
-                <p>
-                    At Espacio Diseño, we take great pride in our impressive track record, with a
-                    remarkable{" "}
-                    <strong className="text-white font-semibold">80% rate of repeat clients</strong>
-                    . This has also led to numerous referrals, as satisfied clients recommend us to
-                    other companies, further expanding our network and reinforcing our standing as a
-                    trusted fit-out and furniture contractor within the industry.
-                </p>
-                <p className="italic">
-                    This enduring trust has established us as a reliable partner for our clients
-                    during every milestone, whether it be expansion, relocation, or renovation.
-                </p>
+                {content.intro && (
+                    <SimpleText value={content.intro} strongClassName="text-white font-semibold" />
+                )}
             </PageHero>
 
             {/* Featured projects */}
             {featured.length > 0 && (
                 <section
                     className="flex flex-col gap-10 pt-12 pb-16 md:pt-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
-                    aria-label="Featured projects"
+                    aria-labelledby="featured-heading"
                 >
                     <motion.h2
+                        id="featured-heading"
                         className="font-montserrat font-light text-3xl md:text-4xl"
                         variants={SlideUp}
                         initial="hidden"
                         whileInView="visible"
                         viewport={revealViewport}
                     >
-                        Featured Projects
+                        {content.featuredHeading}
                     </motion.h2>
                     <div className="flex flex-col gap-16">
                         {featured.map((project, i) => {
@@ -187,6 +189,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                       .url()
                                 : (project.coverSrc ?? null);
                             const imgAlt = project.coverImage?.alt ?? project.title;
+                            const imgPosition = focusPosition(project.coverImage);
                             const paragraphs = bodyParagraphs(project.body);
 
                             return (
@@ -217,6 +220,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
                                                 src={imgSrc}
                                                 alt={imgAlt}
                                                 className="w-full h-full object-cover"
+                                                style={{ objectPosition: imgPosition }}
                                             />
                                         ) : null}
                                     </motion.div>
@@ -249,16 +253,17 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
             {rest.length > 0 && (
                 <section
                     className="flex flex-col gap-10 pb-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
-                    aria-label="Project gallery"
+                    aria-labelledby="gallery-heading"
                 >
                     <motion.h2
+                        id="gallery-heading"
                         className="font-montserrat font-light text-3xl md:text-4xl"
                         variants={SlideUp}
                         initial="hidden"
                         whileInView="visible"
                         viewport={revealViewport}
                     >
-                        Project Gallery
+                        {content.galleryHeading}
                     </motion.h2>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {rest.map((proj) => (
@@ -291,7 +296,7 @@ const PortfolioView = ({ projects: sanityProjects }: { projects: SanityProject[]
 
             {projects.length === 0 && (
                 <div className="py-32 text-center text-dark-grey font-source-sans">
-                    Projects coming soon.
+                    {content.emptyText}
                 </div>
             )}
         </main>

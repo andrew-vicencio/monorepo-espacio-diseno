@@ -5,6 +5,8 @@ import { getInsights } from "@/lib/posts";
 import ArticleBody from "@/components/insights/ArticleBody";
 import PostCard, { PostDate } from "@/components/insights/PostCard";
 import CallToAction from "@/components/General/CTA/CallToAction";
+import { getSiteSettings } from "@/lib/siteSettings";
+import { getInsightsPage } from "@/lib/insightsPage";
 
 const SITE_URL = "https://espaciodiseno.com.ph";
 const pagePadding = "px-6 md:px-12 xl:px-24 2xl:px-36";
@@ -64,7 +66,11 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
 
 export default async function ArticlePage({ params }: InsightPageProps) {
     const { insight } = await params;
-    const { post, related } = await getData(insight);
+    const [{ post, related }, { consultation }, { articlePages }] = await Promise.all([
+        getData(insight),
+        getSiteSettings(),
+        getInsightsPage(),
+    ]);
 
     if (!post) notFound();
 
@@ -110,7 +116,10 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                             src={post.image}
                             alt=""
                             className="w-full h-[45vh] min-h-[300px] object-cover"
-                            style={{ filter: "brightness(0.6)" }}
+                            style={{
+                                filter: "brightness(0.6)",
+                                objectPosition: post.imagePosition,
+                            }}
                         />
                         <div
                             className={`absolute inset-0 flex flex-col items-start gap-4 pt-12 md:pt-20 ${pagePadding} animate-in fade-in slide-in-from-left-10 duration-700`}
@@ -119,7 +128,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                                 href="/insights"
                                 className="font-source-sans text-sm tracking-wide text-white/80 hover:text-white transition-colors"
                             >
-                                ← All insights
+                                {`← ${articlePages.backLabel}`}
                             </Link>
                             <h1 className="max-w-4xl font-montserrat text-white text-3xl md:text-5xl tracking-tight leading-tight">
                                 {post.title}
@@ -149,7 +158,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                             id="more-insights"
                             className="border-t border-slate-200 pt-12 font-montserrat text-2xl lg:text-3xl font-light"
                         >
-                            More insights
+                            {articlePages.relatedHeading}
                         </h2>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
                             {related.map((article) => (
@@ -161,7 +170,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                     </section>
                 )}
             </main>
-            <CallToAction />
+            <CallToAction consultation={consultation} />
         </>
     );
 }

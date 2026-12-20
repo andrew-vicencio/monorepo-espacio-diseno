@@ -3,12 +3,14 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
+import type { PortableTextBlock } from "@portabletext/react";
 import { FadeIn, revealViewport } from "@/components/animations/animations";
+import SimpleText from "@/components/General/SimpleText";
 
 type FeaturedEngagementProps = {
     title: string;
-    paragraphs: string[];
-    images: { src: string; alt: string }[];
+    text: PortableTextBlock[];
+    images: { src: string; alt: string; position?: string }[];
     // Photo on the left and text on the right, for alternating rows.
     reverse?: boolean;
 };
@@ -16,12 +18,7 @@ type FeaturedEngagementProps = {
 const SLIDE_MS = 5000;
 
 // Text beside a photo slideshow, with dots on the photo's outer edge.
-const FeaturedEngagement = ({
-    title,
-    paragraphs,
-    images,
-    reverse = false,
-}: FeaturedEngagementProps) => {
+const FeaturedEngagement = ({ title, text, images, reverse = false }: FeaturedEngagementProps) => {
     const [current, setCurrent] = useState(0);
     const [paused, setPaused] = useState(false);
 
@@ -51,11 +48,10 @@ const FeaturedEngagement = ({
                 <h3 className="text-2xl lg:text-3xl font-montserrat font-light leading-snug">
                     {title}
                 </h3>
-                {paragraphs.map((text, i) => (
-                    <p key={i} className="font-source-sans tracking-wide leading-7 text-dark-grey">
-                        {text}
-                    </p>
-                ))}
+                <SimpleText
+                    value={text}
+                    className="font-source-sans tracking-wide leading-7 text-dark-grey"
+                />
             </div>
 
             <div
@@ -74,6 +70,7 @@ const FeaturedEngagement = ({
                             alt={images[current].alt}
                             loading="lazy"
                             className="absolute inset-0 w-full h-full object-cover"
+                            style={{ objectPosition: images[current].position }}
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}

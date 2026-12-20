@@ -11,10 +11,13 @@ import {
     revealViewport,
 } from "@/components/animations/animations";
 import Link from "next/link";
-import { urlFor } from "@/lib/sanityImage";
 import type { SanityImageSource } from "@sanity/image-url";
+import type { Consultation } from "@/lib/siteSettings";
+import type { HomePage } from "@/lib/homePage";
 
-import TestimonialCarousel from "@/components/home/testimonials/TestimonialCarousel";
+import TestimonialCarousel, {
+    type ITestimonial,
+} from "@/components/home/testimonials/TestimonialCarousel";
 import ServicesCarousel from "@/components/home/ServicesCarousel";
 import CallToAction from "@/components/General/CTA/CallToAction";
 import ClientCarousel from "@/components/home/ClientCarousel";
@@ -23,12 +26,6 @@ import HeroComponent from "@/components/home/hero/hero";
 import RenderSection from "@/components/home/RenderSection";
 
 type SanityImage = SanityImageSource & { alt?: string };
-
-type HomePageData = {
-    breakImage1?: SanityImage;
-    breakImage2?: SanityImage;
-    ctaImage?: SanityImage;
-} | null;
 
 type SanityClient = {
     _id: string;
@@ -44,30 +41,27 @@ type SanityProductCategory = {
 };
 
 interface HomeViewProps {
-    homePageData?: HomePageData;
+    content: HomePage;
     clients?: SanityClient[];
     productCategories?: SanityProductCategory[];
+    testimonials: ITestimonial[];
+    consultation: Consultation;
 }
 
-function imgSrc(sanityImage: SanityImage | undefined, fallback: string): string {
-    if (sanityImage) {
-        return urlFor(sanityImage).width(1200).format("webp").quality(80).url();
-    }
-    return fallback;
-}
-
-export default function HomeView({ homePageData, clients, productCategories }: HomeViewProps) {
-    const break1Src = imgSrc(homePageData?.breakImage1, "/images/home/break-3.jpg");
-    const break1Alt = homePageData?.breakImage1?.alt ?? "Espacio Diseño office interior break area";
-    const break2Src = imgSrc(homePageData?.breakImage2, "/images/home/break-2.jpg");
-    const break2Alt =
-        homePageData?.breakImage2?.alt ?? "Espacio Diseño modern office interior design";
+export default function HomeView({
+    content,
+    clients,
+    productCategories,
+    testimonials,
+    consultation,
+}: HomeViewProps) {
+    const { intro, commitment, rendersSection } = content;
 
     return (
         <>
             <main>
                 {/* Hero */}
-                <HeroComponent />
+                <HeroComponent hero={content.hero} />
 
                 {/* Intro / Value prop break section */}
                 <motion.section
@@ -80,28 +74,30 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                 >
                     <motion.div className="flex flex-col justify-center gap-8 px-6 md:px-12 lg:px-0 lg:w-1/2 lg:gap-12">
                         <motion.div variants={SlideDown}>
-                            <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-4">
-                                Why Espacio Diseño
-                            </p>
+                            {intro.eyebrow && (
+                                <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-4">
+                                    {intro.eyebrow}
+                                </p>
+                            )}
                             <h2 className="font-montserrat font-light tracking-wide text-2xl lg:text-3xl 2xl:text-4xl leading-snug">
-                                Whether you are looking for innovative design ideas or technical
-                                expertise, we are here to elevate your space and create a truly{" "}
-                                remarkable environment.
+                                {intro.heading}
                             </h2>
                         </motion.div>
                         <motion.div variants={SlideUp} className="flex flex-col sm:flex-row gap-4">
                             <Link
-                                href="/contact-us"
+                                href={intro.primaryButton.href}
                                 className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
                             >
-                                Book a Free Consultation
+                                {intro.primaryButton.label}
                             </Link>
-                            <Link
-                                href="/about-us"
-                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-black rounded-md px-8 py-4 border-2 border-black hover:bg-black hover:text-white transition-colors duration-200"
-                            >
-                                Learn About Us
-                            </Link>
+                            {intro.secondaryButton && (
+                                <Link
+                                    href={intro.secondaryButton.href}
+                                    className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-black rounded-md px-8 py-4 border-2 border-black hover:bg-black hover:text-white transition-colors duration-200"
+                                >
+                                    {intro.secondaryButton.label}
+                                </Link>
+                            )}
                         </motion.div>
                     </motion.div>
                     <motion.div
@@ -109,28 +105,31 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                         variants={SlideLeft}
                     >
                         <img
-                            src={break1Src}
-                            alt={break1Alt}
+                            src={content.breakImage1.src}
+                            alt={content.breakImage1.alt}
                             className="h-full w-full object-cover"
+                            style={{ objectPosition: content.breakImage1.position }}
                             loading="lazy"
                         />
                     </motion.div>
                 </motion.section>
 
                 {/* Services */}
-                <ServicesCarousel />
+                <ServicesCarousel section={content.servicesSection} services={content.services} />
 
                 {/* 3D Render gallery */}
                 <section className="pb-20 bg-white" aria-label="Design renders">
                     <div className="px-6 md:px-12 xl:px-24 2xl:px-36 mb-10">
-                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
-                            Design Vision
-                        </p>
+                        {rendersSection.eyebrow && (
+                            <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
+                                {rendersSection.eyebrow}
+                            </p>
+                        )}
                         <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
-                            3D Design Renders
+                            {rendersSection.title}
                         </h2>
                     </div>
-                    <RenderSection />
+                    <RenderSection images={content.renders} />
                 </section>
 
                 {/* Second break section */}
@@ -147,20 +146,21 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                         variants={SlideDown}
                     >
                         <div>
-                            <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-4">
-                                Our Commitment
-                            </p>
+                            {commitment.eyebrow && (
+                                <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-4">
+                                    {commitment.eyebrow}
+                                </p>
+                            )}
                             <h2 className="font-montserrat font-light tracking-wide text-2xl lg:text-3xl 2xl:text-4xl leading-snug">
-                                With our expertise and commitment to excellence, you can trust us to
-                                deliver exceptional results that exceed your expectations.
+                                {commitment.heading}
                             </h2>
                         </div>
                         <motion.div variants={SlideUp}>
                             <Link
-                                href="/portfolio"
+                                href={commitment.button.href}
                                 className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
                             >
-                                See Our Projects
+                                {commitment.button.label}
                             </Link>
                         </motion.div>
                     </motion.div>
@@ -169,9 +169,10 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                         variants={SlideRight}
                     >
                         <img
-                            src={break2Src}
-                            alt={break2Alt}
+                            src={content.breakImage2.src}
+                            alt={content.breakImage2.alt}
                             className="h-full w-full object-cover"
+                            style={{ objectPosition: content.breakImage2.position }}
                             loading="lazy"
                         />
                     </motion.div>
@@ -179,7 +180,7 @@ export default function HomeView({ homePageData, clients, productCategories }: H
 
                 {/* Products */}
                 <section className="py-20">
-                    <ProductGrid categories={productCategories} />
+                    <ProductGrid heading={content.productsSection} categories={productCategories} />
                 </section>
 
                 {/* Products tagline */}
@@ -193,18 +194,20 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                         variants={SlideRight}
                         className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-green pl-6"
                     >
-                        Investing in our ergonomic &amp; office systems furniture means investing in
-                        productivity and well-being, as our thoughtfully designed pieces help create
-                        a healthier work environment.
+                        {content.productsTagline}
                     </motion.p>
                 </motion.div>
 
                 {/* Client logos */}
-                <ClientCarousel clients={clients} />
+                <ClientCarousel heading={content.clientsSection} clients={clients} />
 
                 {/* Testimonials */}
                 <div className="mt-20">
-                    <TestimonialCarousel />
+                    <TestimonialCarousel
+                        quotes={testimonials}
+                        eyebrow={content.testimonialsSection.eyebrow}
+                        title={content.testimonialsSection.title}
+                    />
                 </div>
 
                 {/* Closing tagline */}
@@ -218,14 +221,11 @@ export default function HomeView({ homePageData, clients, productCategories }: H
                         variants={SlideRight}
                         className="font-source-sans font-light tracking-widest leading-8 text-lg lg:text-xl text-dark-grey border-l-4 border-espacio-red pl-6"
                     >
-                        What sets us apart is our unwavering commitment to customer satisfaction. We
-                        believe that our success lies in the success of our clients. That&apos;s why
-                        we go above and beyond to ensure that every project is delivered on time,
-                        and to the highest standards of quality.
+                        {content.closingStatement}
                     </motion.p>
                 </motion.div>
             </main>
-            <CallToAction ctaImage={homePageData?.ctaImage} />
+            <CallToAction consultation={consultation} />
         </>
     );
 }

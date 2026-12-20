@@ -1,9 +1,12 @@
+import { cache } from "react";
 import type { SanityImageSource } from "@sanity/image-url";
 import type { FilterGroup, ProductCard } from "@/components/products/ProductCatalogue";
 import productsData from "@/data/products.json";
 import type { ProductsByCategory } from "@/data/types";
 import { getProductCategories, getProducts } from "@/lib/queries";
-import { urlFor } from "@/lib/sanityImage";
+import { client } from "@/lib/sanity";
+import { focusPosition, urlFor } from "@/lib/sanityImage";
+import type { Seo } from "@/lib/seo";
 import { capitalize } from "@/utils/utils";
 
 type SanityProduct = {
@@ -16,6 +19,23 @@ type SanityProduct = {
 };
 
 type SanityCategory = { slug: { current: string } };
+
+export type CategoryPage = { slug: string; title: string; seo?: Seo | null };
+
+const CATEGORY_PAGES_QUERY = `*[_type == "productCategory" && defined(slug.current)] | order(_createdAt asc){
+  "slug": slug.current,
+  title,
+  "seo": select(defined(seo.title) => seo{ ..., "shareImage": select(defined(shareImage.asset) => shareImage) })
+}`;
+
+// One page per category; the local product list's categories stand in when Sanity has none.
+export const getCategoryPages = cache(async (): Promise<CategoryPage[]> => {
+    const categories: CategoryPage[] = await client.fetch(CATEGORY_PAGES_QUERY);
+
+    return categories.length > 0
+        ? categories
+        : Object.keys(productsData).map((slug) => ({ slug, title: capitalize(slug) }));
+});
 
 // Takes one product from each category in turn, so the fallback list is mixed.
 function interleavedLocalProducts(): ProductCard[] {
@@ -57,7 +77,7 @@ function filterGroups(products: ProductCard[], categoryOrder: string[]): FilterG
 }
 
 // Every product (newest first from Sanity, else mixed from the local data) and its filters.
-export async function getProductCatalogue() {
+export const getProductCatalogue = cache(async () => {
     const sanityProducts: SanityProduct[] = await getProducts();
     const useSanity = sanityProducts.length > 0;
 
@@ -68,9 +88,11 @@ export async function getProductCatalogue() {
               category: p.category?.title ?? "",
               categorySlug: p.category?.slug.current ?? "",
               url: p.category ? `/products/${p.category.slug.current}` : "/products",
+              // Not cropped: from tablet up the cards aren't square.
               image: p.image
-                  ? urlFor(p.image).width(600).height(600).format("webp").quality(80).url()
+                  ? urlFor(p.image).width(800).fit("max").format("webp").quality(80).url()
                   : undefined,
+              ...(focusPosition(p.image) ? { imagePosition: focusPosition(p.image) } : {}),
               fullImage: p.image
                   ? urlFor(p.image).width(1600).fit("max").format("webp").quality(80).url()
                   : undefined,
@@ -85,4 +107,4 @@ export async function getProductCatalogue() {
         : Object.keys(productsData);
 
     return { products, groups: filterGroups(products, categoryOrder) };
-}
+});

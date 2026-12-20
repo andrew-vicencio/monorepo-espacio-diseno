@@ -2,7 +2,7 @@ import type { SanityImageSource } from "@sanity/image-url";
 import postsData from "@/data/posts.json";
 import type { LocalPost, Post } from "@/data/types";
 import { getPosts } from "@/lib/queries";
-import { urlFor } from "@/lib/sanityImage";
+import { focusPosition, urlFor } from "@/lib/sanityImage";
 
 const PLACEHOLDER_COVER = "/images/posts/placeholder.jpg";
 
@@ -23,14 +23,20 @@ export async function getInsights(): Promise<Post[]> {
             .sort(newestFirst);
     }
 
-    return posts.map(({ coverImage, body, ...post }) => ({
-        ...post,
-        body: body ?? [],
-        image: coverImage
-            ? urlFor(coverImage).width(2000).fit("max").auto("format").url()
-            : PLACEHOLDER_COVER,
-        thumbnail: coverImage
-            ? urlFor(coverImage).width(1200).height(800).auto("format").url()
-            : PLACEHOLDER_COVER,
-    }));
+    return posts.map(({ coverImage, body, ...post }) => {
+        const imagePosition = focusPosition(coverImage);
+
+        return {
+            ...post,
+            body: body ?? [],
+            image: coverImage
+                ? urlFor(coverImage).width(2000).fit("max").auto("format").url()
+                : PLACEHOLDER_COVER,
+            ...(imagePosition ? { imagePosition } : {}),
+            // Sanity crops this around the focus point.
+            thumbnail: coverImage
+                ? urlFor(coverImage).width(1200).height(800).auto("format").url()
+                : PLACEHOLDER_COVER,
+        };
+    });
 }

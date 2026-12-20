@@ -1,11 +1,5 @@
 import { client } from "./sanity";
 
-export const HOME_PAGE_QUERY = `*[_type == "homePage"][0]{
-  breakImage1{ ..., "alt": alt },
-  breakImage2{ ..., "alt": alt },
-  ctaImage{ ..., "alt": alt }
-}`;
-
 export const CLIENTS_QUERY = `*[_type == "client"] | order(_createdAt asc) {
   _id,
   name,
@@ -18,10 +12,6 @@ export const PRODUCT_CATEGORIES_QUERY = `*[_type == "productCategory"] | order(_
   slug,
   image{ ..., "alt": alt }
 }`;
-
-export async function getHomePageData() {
-    return client.fetch(HOME_PAGE_QUERY);
-}
 
 export async function getClients() {
     return client.fetch(CLIENTS_QUERY);
@@ -49,7 +39,8 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc) {
   body
 }`;
 
-export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc) {
+// Newest first; the id keeps products added together (like the first import) in a set order.
+export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc, _id asc) {
   _id,
   name,
   tags,

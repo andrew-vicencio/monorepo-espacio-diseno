@@ -1,0 +1,59 @@
+{
+    "title": "Our Portfolio",
+    "heroImage": {
+        "src": "/images/projects/intro.webp"
+    },
+    "intro": [
+        {
+            "_type": "block",
+            "_key": "intro1",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+                {
+                    "_type": "span",
+                    "_key": "intro1s0",
+                    "text": "At Espacio Diseño, we take great pride in our impressive track record, with a remarkable ",
+                    "marks": []
+                },
+                {
+                    "_type": "span",
+                    "_key": "intro1s1",
+                    "text": "80% rate of repeat clients",
+                    "marks": ["strong"]
+                },
+                {
+                    "_type": "span",
+                    "_key": "intro1s2",
+                    "text": ". This has also led to numerous referrals, as satisfied clients recommend us to other companies, further expanding our network and reinforcing our standing as a trusted fit-out and furniture contractor within the industry.",
+                    "marks": []
+                }
+            ]
+        },
+        {
+            "_type": "block",
+            "_key": "intro2",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+                {
+                    "_type": "span",
+                    "_key": "intro2s0",
+                    "text": "This enduring trust has established us as a reliable partner for our clients during every milestone, whether it be expansion, relocation, or renovation.",
+                    "marks": ["em"]
+                }
+            ]
+        }
+    ],
+    "featuredHeading": "Featured Projects",
+    "galleryHeading": "Project Gallery",
+    "emptyText": "Projects coming soon.",
+    "seo": {
+        "title": "Portfolio",
+        "description": "Explore Espacio Diseño's portfolio of completed interior design and office fit-out projects across the Philippines — from corporate headquarters to retail environments.",
+        "shareImage": {
+            "src": "/images/lounge.jpg",
+            "alt": "Espacio Diseño portfolio projects"
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "eyebrow": "Get in Touch",
+    "title": "Reach Out for a Consultation",
+    "text": "Let's dive into an exploratory discussion on your plan for expansion, relocation, or renovation. Allow us to transform your space.",
+    "image": {
+        "src": "/images/lounge.jpg",
+        "alt": "Espacio Diseño lounge interior design"
+    },
+    "quote": {
+        "text": "Your Space, Our Masterpiece.",
+        "source": "Espacio Diseño"
+    },
+    "seo": {
+        "title": "Contact Us",
+        "description": "Get in touch with Espacio Diseño for a free consultation on your office fit-out or interior design project in the Philippines. Talk to us about expansion, relocation, or renovation.",
+        "shareImage": {
+            "src": "/images/lounge.jpg",
+            "alt": "Espacio Diseño lounge interior"
+        }
+    }
+}

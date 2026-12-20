@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { Post } from "@/data/types";
+import type { InsightsPage } from "@/lib/insightsPage";
 import PostCard, { PostDate, PostImage, postUrl } from "@/components/insights/PostCard";
 import {
     FadeIn,
@@ -14,7 +15,7 @@ import {
 
 const pagePadding = "px-6 md:px-12 xl:px-24 2xl:px-36";
 
-const InsightsView = ({ insights }: { insights: Post[] }) => {
+const InsightsView = ({ insights, content }: { insights: Post[]; content: InsightsPage }) => {
     const [latest, ...rest] = insights;
 
     return (
@@ -23,8 +24,8 @@ const InsightsView = ({ insights }: { insights: Post[] }) => {
             <div className="relative overflow-hidden">
                 <img
                     className="w-full h-[40vh] min-h-[240px] object-cover object-[50%_75%]"
-                    style={{ filter: "brightness(0.75)" }}
-                    src="/images/CTA.jpg"
+                    style={{ filter: "brightness(0.75)", objectPosition: content.banner.position }}
+                    src={content.banner.src}
                     alt=""
                 />
                 <motion.div
@@ -34,7 +35,7 @@ const InsightsView = ({ insights }: { insights: Post[] }) => {
                     transition={{ delay: 0.2, duration: 0.8 }}
                 >
                     <h1 className="font-montserrat text-white text-4xl md:text-5xl tracking-tight leading-tight">
-                        Insights
+                        {content.title}
                     </h1>
                 </motion.div>
             </div>

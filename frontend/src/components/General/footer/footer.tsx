@@ -4,15 +4,46 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { SlideUp } from "@/components/animations/animations";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
     faInstagram,
     faFacebookSquare,
     faLinkedin,
     faTiktok,
+    faXTwitter,
+    faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import Link from "next/link";
+import type { SiteSettings, SocialPlatform } from "@/lib/siteSettings";
 
-const Footer = () => {
+const socialIcons: Record<SocialPlatform, { icon: IconDefinition; label: string }> = {
+    instagram: { icon: faInstagram, label: "Instagram" },
+    facebook: { icon: faFacebookSquare, label: "Facebook" },
+    linkedin: { icon: faLinkedin, label: "LinkedIn" },
+    tiktok: { icon: faTiktok, label: "TikTok" },
+    youtube: { icon: faYoutube, label: "YouTube" },
+    x: { icon: faXTwitter, label: "X" },
+};
+
+// Keeps commas readable in the map's search, as the address was written before.
+const mapQuery = (lines: string[]) =>
+    encodeURIComponent(lines.join(" ")).replace(/%20/g, "+").replace(/%2C/g, ",");
+
+type FooterProps = Pick<
+    SiteSettings,
+    "addressLines" | "phone" | "email" | "socialLinks" | "footerText" | "footerTagline"
+>;
+
+const Footer = ({
+    addressLines,
+    phone,
+    email,
+    socialLinks,
+    footerText,
+    footerTagline,
+}: FooterProps) => {
+    const [emailUser, emailDomain] = email.split("@");
+
     const navLinks = [
         { label: "Home", href: "/" },
         { label: "Services", href: "/services" },
@@ -22,29 +53,6 @@ const Footer = () => {
         { label: "Careers", href: "/careers" },
         { label: "About Us", href: "/about-us" },
         { label: "Contact Us", href: "/contact-us" },
-    ];
-
-    const socialLinks = [
-        {
-            icon: faInstagram,
-            label: "Instagram",
-            href: "https://www.instagram.com/espaciodisenoinc",
-        },
-        {
-            icon: faFacebookSquare,
-            label: "Facebook",
-            href: "https://www.facebook.com/p/Espacio-Dise%C3%B1o-Inc-100065583576897/",
-        },
-        {
-            icon: faLinkedin,
-            label: "LinkedIn",
-            href: "https://www.linkedin.com/in/espacio-dise%C5%84o-inc-9ba58270/",
-        },
-        {
-            icon: faTiktok,
-            label: "TikTok",
-            href: "#",
-        },
     ];
 
     return (
@@ -67,22 +75,20 @@ const Footer = () => {
                             />
                         </Link>
                         <p className="font-source-sans text-slate-400 text-sm leading-relaxed font-light text-center">
-                            A proudly homegrown Filipino interior design and fit-out contractor,
-                            specializing in corporate offices and commercial environments across the
-                            Philippines.
+                            {footerText}
                         </p>
                         {/* Social icons */}
                         <div className="flex gap-5 justify-center">
-                            {socialLinks.map(({ icon, label, href }) => (
+                            {socialLinks.map(({ platform, url }, i) => (
                                 <a
-                                    key={label}
-                                    href={href}
-                                    aria-label={label}
+                                    key={`${platform}-${i}`}
+                                    href={url ?? "#"}
+                                    aria-label={socialIcons[platform].label}
                                     className="text-slate-400 hover:text-white transition-colors duration-200 text-xl"
-                                    target={href !== "#" ? "_blank" : undefined}
-                                    rel={href !== "#" ? "noopener noreferrer" : undefined}
+                                    target={url ? "_blank" : undefined}
+                                    rel={url ? "noopener noreferrer" : undefined}
                                 >
-                                    <FontAwesomeIcon icon={icon} />
+                                    <FontAwesomeIcon icon={socialIcons[platform].icon} />
                                 </a>
                             ))}
                         </div>
@@ -114,27 +120,28 @@ const Footer = () => {
                         </h3>
                         <address className="not-italic grid grid-cols-2 md:grid-cols-1 gap-x-6 gap-y-3">
                             <p className="font-source-sans text-slate-400 text-sm font-light leading-relaxed">
-                                22nd Floor, Mega Tower,
-                                <br />
-                                Edsa, corner Julia Vargas,
-                                <br />
-                                Mandaluyong City
+                                {addressLines.map((line, i) => (
+                                    <React.Fragment key={i}>
+                                        {i > 0 && <br />}
+                                        {line}
+                                    </React.Fragment>
+                                ))}
                             </p>
                             <div className="flex flex-col gap-3">
                                 <a
-                                    href="tel:09568673872"
+                                    href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                                     className="font-source-sans text-espacio-green text-sm hover:text-espacio-green/75 transition-colors"
                                 >
-                                    09568673872
+                                    {phone}
                                 </a>
                                 {/* Lets the address wrap after the @ on narrow phones. */}
                                 <a
-                                    href="mailto:info@espaciodiseno.com.ph"
+                                    href={`mailto:${email}`}
                                     className="font-source-sans text-espacio-green text-sm hover:text-espacio-green/75 transition-colors"
                                 >
-                                    info@
+                                    {`${emailUser}@`}
                                     <wbr />
-                                    espaciodiseno.com.ph
+                                    {emailDomain}
                                 </a>
                             </div>
                         </address>
@@ -148,7 +155,7 @@ const Footer = () => {
                         <div className="w-full h-36 rounded-lg overflow-hidden bg-slate-800">
                             <iframe
                                 className="border-0 h-full w-full"
-                                src="https://www.google.com/maps/embed/v1/place?q=22nd+Floor,+Mega+Tower,+Edsa,+corner+Julia+Vargas,+Mandaluyong+City&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+                                src={`https://www.google.com/maps/embed/v1/place?q=${mapQuery(addressLines)}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8`}
                                 title="Espacio Diseño office location"
                                 loading="lazy"
                             />
@@ -161,9 +168,9 @@ const Footer = () => {
                     <p className="font-source-sans text-slate-500 text-xs">
                         © {new Date().getFullYear()} Espacio Diseño, Inc. All rights reserved.
                     </p>
-                    <p className="font-source-sans text-slate-500 text-xs">
-                        Interior Design &amp; Fit-Out · Philippines
-                    </p>
+                    {footerTagline && (
+                        <p className="font-source-sans text-slate-500 text-xs">{footerTagline}</p>
+                    )}
                 </div>
             </motion.div>
         </footer>

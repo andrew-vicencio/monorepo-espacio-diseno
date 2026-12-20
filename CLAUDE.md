@@ -35,7 +35,7 @@ npm run typecheck  # tsc --noEmit
 cd cms
 npm install
 npm run dev        # sanity dev → local Studio (localhost:3333)
-npm run deploy     # sanity deploy (hosted Studio; not deployed yet, no studio URL set)
+npm run deploy     # sanity deploy (unused: the Studio is hosted on Cloudflare Pages)
 npx sanity schema validate   # check schemas
 npx sanity schema deploy     # push schemas to the dataset; rerun after any schema change so the Sanity MCP server/agents see it
 
@@ -51,12 +51,14 @@ There is no test suite and no linter. Prettier (root `.prettierrc.json`, install
 
 Content comes from two places, and which one a page uses matters:
 
-- **Sanity** (project `lcurog0l`, dataset `production`): home page images (`homePage` singleton), clients, product categories, services, portfolio projects.
-- **Local JSON in `frontend/src/data/`** (typed by `data/types.ts`): insights/blog posts (`posts.json`), product detail pages (`products.json`, keyed by category slug), careers (`jobs.json`). The sitemap also reads these files.
+- **Sanity** (project `lcurog0l`, dataset `production`): site-wide settings (`siteSettings` singleton: contact details, social links, footer text, the consultation banner, the contact form's button, "How did you hear about us?" options and thank-you message, default SEO), all Home page copy, images and SEO (`homePage` singleton; its services row shows the `service` documents marked `showOnHome`, and its Furniture heading also heads the products pages), all About page copy, images and SEO (`aboutPage` singleton; its company values also show on the Careers page), the Services, Portfolio, Products, Insights, Careers and Contact pages' copy, images and SEO (`servicesPage`, `portfolioPage`, `productsPage`, `insightsPage`, `careersPage` and `contactPage` singletons; `careersPage` also holds the team testimonials and the open positions, which link out to job boards; `insightsPage` also holds the article pages' "All insights" and "More insights" labels), the 404 page's text (`notFoundPage`), client testimonials (`testimonial` documents, all shown on the Home page in display order; the heading above them is on `homePage`), clients, product categories (each with optional SEO for its page), products (`products.json` is only their fallback), services, portfolio projects, insights posts (`posts.json` is only their fallback).
+- **Local JSON in `frontend/src/data/`** (typed by `data/types.ts`): only fallbacks now, `products.json` (keyed by category slug) and `posts.json`, used when Sanity has no products or posts.
 
-The CMS already has `post`, `product` and `testimonial` schemas, but the frontend does not read them yet — moving the remaining JSON-backed pages to Sanity is the unfinished part of the migration.
+The goal is for every piece of page copy and imagery to be editable in Sanity, so clients can change the site without code changes; text still written into components is the unfinished part of the migration.
 
-Note that home-page `ProductGrid` links come from Sanity `productCategory` slugs, while `/products/[product]` pages are generated from the keys of `products.json`; a category slug that is not also a key in `products.json` will link to a 404.
+Singletons follow one pattern: a fetch helper in `frontend/src/lib/` (e.g. `getSiteSettings()`, `getHomePage()`) returns the Sanity document, or, only when the whole document is missing (or, for page singletons, has no text yet), today's content from `frontend/src/content/<name>.json`. That JSON has the same shape as the query result, with images as `{ "src": "/path/under/public", "alt": "…" }`, and is also the source for seeding the document into Sanity. `resolveImage()` in `lib/sanityImage.ts` turns either kind of image into a `{ src, alt }`. Page SEO is a `seo` object on the page's singleton, turned into Next metadata by `pageMetadata()` in `lib/seo.ts`; shared Studio fields (links, alt text, headings) live in `cms/schemaTypes/fields.ts` and the `pageLink` type. Page copy that needs paragraphs, bold or italic uses the `simpleText` type, rendered by `components/General/SimpleText.tsx`. Pass `resolveImage()` a width for large photos: Sanity then serves a resized WebP (never enlarged) instead of the original upload. Photos cut to a shape (`object-cover`) take their CSS position from the editor's hotspot: `position` from `resolveImage()`, or `focusPosition()` for images built with `urlFor()`, set as an inline `objectPosition` that overrides the component's own `object-*` class only when a hotspot is set. Give new cropped photo fields `options: { hotspot: true }`.
+
+Product category pages (`/products/[product]`) are generated from the `productCategory` documents, and the menu's Products links take their labels from the category titles. The menu's links and order stay in code (`components/General/nav/navbar.tsx`), so its five category slugs (desking, panels, seating, storage, custom) must not change; Studio locks them and hides those categories' Delete and Unpublish (`isMenuCategory` in `cms/schemaTypes/productCategory.ts`). Products are listed newest first; ties (products created together, like the first import) fall back to `_id` order.
 
 ### Server page → client View pattern
 
@@ -70,11 +72,13 @@ Because the site is a static export, content edited in Sanity Studio only appear
 
 `next.config.ts` sets `output: "export"`, `images.unoptimized: true` (plain `<img>`, no Image Optimization) and `trailingSlash: true`. There is no SSR and there are no API routes. Dynamic routes (`products/[product]`, `insights/[insight]`) must define `generateStaticParams()`. Metadata routes (`robots.ts`, `sitemap.ts`) need `export const dynamic = "force-static"` or the export build fails.
 
-The contact form posts directly from the browser to Formspree. The hero video is hosted on Cloudflare R2, not in `public/`.
+The contact form posts directly from the browser to Formspree. Its Site Settings text reaches every form, including the one in the consultation pop-up, through `ContactFormTextProvider` in `layout.tsx`. The hero video is hosted on Cloudflare R2, not in `public/`.
 
 ### Sanity Studio (`cms/`)
 
-Schemas live in `cms/schemaTypes/` and must be registered in `schemaTypes/index.ts`. The desk structure in `sanity.config.ts` groups types into Editorial / Catalogue / Site sections; a new document type also needs a list item there to show up in Studio. `homePage` is a singleton pinned to `documentId('homePage')` — its list item id must stay different from that document id (`homePageSingleton`) or it disappears from the Site section.
+Schemas live in `cms/schemaTypes/` and must be registered in `schemaTypes/index.ts`. The desk structure in `cms/structure.ts` puts Site Settings first, then a Pages folder of page singletons, then Editorial / Catalogue / Clients & Testimonials folders; a new document type also needs a list item there to show up in Studio. Singletons (`siteSettings` and the page documents: `homePage`, `aboutPage`, `servicesPage`, `portfolioPage`, `productsPage`, `insightsPage`, `careersPage`, `contactPage`, `notFoundPage`) are pinned to a document id equal to their type name; each list item id must stay different from that document id (`<type>Singleton`) or it disappears. A new singleton also goes in `singletonTypes` in `structure.ts`, which keeps it out of "Create new" and removes its delete, duplicate and unpublish actions.
+
+The Services page's advantage icons are free Font Awesome solid icons, saved by name. `cms/components/IconPicker.tsx` shows a grid of 20 quick picks (listed in `cms/schemaTypes/advantageIcons.ts`) and a box for typing the name of any other free solid icon; the site draws whichever icon is saved (`frontend/src/lib/solidIcon.ts`), so a new icon needs no code change. The Studio only accepts icons its own `@fortawesome/free-solid-svg-icons` has, so that version (pinned exactly in `cms/package.json`) must never be newer than the frontend's, or editors could pick icons the site can't draw.
 
 ### Frontend conventions
 
@@ -97,4 +101,6 @@ None are committed; the root `.gitignore` ignores `.env*` everywhere (except `.e
 
 ## Deployment
 
-The frontend deploys to **Cloudflare Pages** as a static build: build command `npm run build` in `frontend/`, output directory `out/`. Build settings and env vars live in the Cloudflare dashboard (there is no deploy config file in the repo). Cloudflare builds with Node 22 / npm 10, which is why `frontend/.npmrc` needs `legacy-peer-deps=true`. The Sanity Studio is deployed separately with `npm run deploy` in `cms/`.
+The frontend deploys to **Cloudflare Pages** as a static build: build command `npm run build` in `frontend/`, output directory `out/`. Build settings and env vars live in the Cloudflare dashboard (there is no deploy config file in the repo). Cloudflare builds with Node 22 / npm 10, which is why `frontend/.npmrc` needs `legacy-peer-deps=true`. The Sanity Studio is a second Cloudflare Pages project (`cms`) at https://cms-6mz.pages.dev, deployed from `main` with a preview Studio for every branch; the Vision query tool is only added when running it locally (`isDev` in `sanity.config.ts`).
+
+Builds read Sanity without its CDN (`useCdn: false` in `lib/sanity.ts`), so a build started by a publish sees that publish. The plan is for a Sanity webhook to call a Cloudflare deploy hook on every publish; `docs/handover.md` lists that and the other handover steps (inviting editors, publishing the 16 draft products), and `docs/editor-guide.md` is the guide for the client's editors. Update the guide when Studio fields change.
