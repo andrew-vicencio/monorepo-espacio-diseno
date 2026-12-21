@@ -1,6 +1,12 @@
 import * as React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getNotFoundPage } from "@/lib/notFoundPage";
+
+// No canonical: the layout's points at the home page.
+export async function generateMetadata(): Promise<Metadata> {
+    return { title: (await getNotFoundPage()).title, alternates: { canonical: null } };
+}
 
 export default async function NotFound() {
     const { title, text, buttonLabel } = await getNotFoundPage();

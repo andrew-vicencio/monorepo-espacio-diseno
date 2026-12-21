@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Source_Sans_3 } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
@@ -8,7 +9,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { ContactFormTextProvider } from "@/components/General/contact-form/ContactFormText";
 import { getCategoryPages } from "@/lib/products";
 import { OPEN_GRAPH_BASE } from "@/lib/seo";
-import { getSiteSettings } from "@/lib/siteSettings";
+import { getSiteSettings, type SiteSettings } from "@/lib/siteSettings";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
 
@@ -65,7 +66,13 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-const localBusinessJsonLd = {
+const localBusinessJsonLd = ({
+    addressLines,
+    phone,
+    email,
+    socialLinks,
+    shareImage,
+}: SiteSettings) => ({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": "https://espaciodiseno.com.ph/#business",
@@ -75,10 +82,14 @@ const localBusinessJsonLd = {
         "A homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
     url: "https://espaciodiseno.com.ph",
     logo: "https://espaciodiseno.com.ph/logo.png",
-    image: "https://espaciodiseno.com.ph/images/lounge.jpg",
+    image: new URL(shareImage.src, "https://espaciodiseno.com.ph").href,
+    // Search engines want the country code: 0956… becomes +63956…
+    telephone: phone.replace(/[^\d+]/g, "").replace(/^0/, "+63"),
+    email,
     priceRange: "$$",
     address: {
         "@type": "PostalAddress",
+        streetAddress: addressLines.join(" "),
         addressCountry: "PH",
         addressRegion: "Metro Manila",
     },
@@ -98,14 +109,14 @@ const localBusinessJsonLd = {
         "Office Furniture",
         "Corporate Office Design",
     ],
-    sameAs: [],
-};
+    sameAs: socialLinks.flatMap(({ url }) => url ?? []),
+});
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-    const [
-        { addressLines, phone, email, socialLinks, footerText, footerTagline, contactForm },
-        categories,
-    ] = await Promise.all([getSiteSettings(), getCategoryPages()]);
+    const [settings, categories] = await Promise.all([getSiteSettings(), getCategoryPages()]);
+
+    const { addressLines, phone, email, socialLinks, footerText, footerTagline, contactForm } =
+        settings;
 
     const productLabels = Object.fromEntries(categories.map(({ slug, title }) => [slug, title]));
 
@@ -114,33 +125,39 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <head>
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(localBusinessJsonLd(settings)),
+                    }}
                 />
             </head>
             <body className="min-h-screen flex flex-col">
-                <NavBar productLabels={productLabels} />
-                {/* Grows on short pages so the footer stays at the bottom of the screen */}
-                <div className="flex-1">
-                    <ContactFormTextProvider text={contactForm}>{children}</ContactFormTextProvider>
-                </div>
-                <Footer
-                    addressLines={addressLines}
-                    phone={phone}
-                    email={email}
-                    socialLinks={socialLinks}
-                    footerText={footerText}
-                    footerTagline={footerTagline}
-                />
-                <UpButton />
-                {/* On phones it sits above the up button */}
-                <Toaster
-                    theme="light"
-                    position="bottom-right"
-                    duration={8000}
-                    closeButton
-                    mobileOffset={{ bottom: 88 }}
-                    style={{ fontFamily: "var(--font-source-sans)" }}
-                />
+                <MotionConfig reducedMotion="user">
+                    <NavBar productLabels={productLabels} />
+                    {/* Grows on short pages so the footer stays at the bottom of the screen */}
+                    <div className="flex-1">
+                        <ContactFormTextProvider text={contactForm}>
+                            {children}
+                        </ContactFormTextProvider>
+                    </div>
+                    <Footer
+                        addressLines={addressLines}
+                        phone={phone}
+                        email={email}
+                        socialLinks={socialLinks}
+                        footerText={footerText}
+                        footerTagline={footerTagline}
+                    />
+                    <UpButton />
+                    {/* On phones it sits above the up button */}
+                    <Toaster
+                        theme="light"
+                        position="bottom-right"
+                        duration={8000}
+                        closeButton
+                        mobileOffset={{ bottom: 88 }}
+                        style={{ fontFamily: "var(--font-source-sans)" }}
+                    />
+                </MotionConfig>
             </body>
         </html>
     );
