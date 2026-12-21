@@ -12,6 +12,7 @@ module.exports = {
                 "espacio-red": "#ec2027",
                 "espacio-black": "#000",
                 "espacio-green": "#68be5e",
+                "mid-grey": "#737373",
                 "light-grey": "#999",
                 "dark-grey": "#666",
                 "iced-green": "#edf5eb",

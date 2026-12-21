@@ -142,7 +142,7 @@ const FilterColumn = ({ groups, selectedTags, onChange }: FilterColumnProps) => 
                                 </span>
                                 <FontAwesomeIcon
                                     icon={faChevronDown}
-                                    className={`text-xs text-light-grey transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                                    className={`text-xs text-mid-grey transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                                 />
                             </button>
                             <AnimatePresence initial={false}>
@@ -201,7 +201,7 @@ const Pagination = ({ current, count, onChange }: PaginationProps) => (
         </button>
         {pageNumbers(current, count).map((n, i) =>
             n === null ? (
-                <span key={`gap-${i}`} className="px-1 text-light-grey">
+                <span key={`gap-${i}`} className="px-1 text-mid-grey">
                     …
                 </span>
             ) : (

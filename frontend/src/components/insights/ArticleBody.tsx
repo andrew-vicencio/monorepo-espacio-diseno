@@ -107,7 +107,7 @@ const components: PortableTextComponents = {
                     className={clsx("w-full", value.size !== "full" && "rounded-xl")}
                 />
                 {value.caption && (
-                    <figcaption className="px-6 font-source-sans text-sm text-light-grey text-center">
+                    <figcaption className="px-6 font-source-sans text-sm text-mid-grey text-center">
                         {value.caption}
                     </figcaption>
                 )}

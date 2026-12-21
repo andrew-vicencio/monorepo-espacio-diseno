@@ -50,7 +50,7 @@ export default async function ContactPage() {
                             </span>
                             <a
                                 href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-                                className="text-espacio-green hover:underline"
+                                className="text-black underline decoration-espacio-green decoration-2 underline-offset-4 hover:text-dark-grey"
                             >
                                 {phone}
                             </a>

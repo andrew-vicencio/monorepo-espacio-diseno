@@ -92,7 +92,7 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                 <motion.h2
                     id="join-heading"
                     variants={FadeIn}
-                    className="px-6 text-center font-montserrat text-white text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
+                    className="px-6 text-center font-montserrat text-black text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
                 >
                     <Lines text={joinBand.heading} />
                 </motion.h2>
@@ -167,7 +167,7 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                                         <span className="flex-1 font-montserrat text-lg group-hover:text-espacio-red transition-colors">
                                             {title}
                                         </span>
-                                        <span className="sm:w-48 font-source-sans text-sm text-light-grey">
+                                        <span className="sm:w-48 font-source-sans text-sm text-mid-grey">
                                             {department}
                                         </span>
                                         <span className="font-source-sans text-sm font-semibold text-espacio-red">

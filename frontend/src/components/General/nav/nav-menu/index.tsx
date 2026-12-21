@@ -52,7 +52,7 @@ const Caret = ({ active, open = false }: { active: boolean; open?: boolean }) =>
         icon={faCaretDown}
         className={clsx(
             "text-xs transition-[color,transform] duration-300",
-            active ? "text-espacio-red" : "text-light-grey",
+            active ? "text-espacio-red" : "text-mid-grey",
             open && "rotate-180",
         )}
     />

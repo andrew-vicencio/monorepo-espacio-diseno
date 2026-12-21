@@ -17,9 +17,9 @@ type SubmitState = "idle" | "loading" | "success" | "error";
 
 const inputBase = clsx(
     "mt-1 block w-full rounded-md py-2.5 px-3.5 text-sm",
-    "bg-white text-dark-grey placeholder:text-light-grey",
-    "border border-slate-200",
-    "focus:outline-none focus:ring-2 focus:ring-espacio-green/50 focus:border-espacio-green",
+    "bg-white text-dark-grey placeholder:text-mid-grey",
+    "border border-mid-grey/80",
+    "focus:outline-none focus:ring-2 focus:ring-espacio-green focus:border-black",
     "transition-colors duration-150",
 );
 
@@ -115,7 +115,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                     {text.thankYouHeading}
                 </p>
                 {text.thankYouText && (
-                    <p className="mt-2 font-source-sans text-sm text-dark-grey/80">
+                    <p className="mt-2 font-source-sans text-sm text-dark-grey">
                         {text.thankYouText}
                     </p>
                 )}
