@@ -63,7 +63,7 @@ export const siteSettings = defineType({
                             name: "url",
                             title: "Link",
                             type: "url",
-                            description: "Leave empty to show the icon without a link.",
+                            description: "Leave empty to hide the icon.",
                         }),
                     ],
                     preview: { select: { title: "platform", subtitle: "url" } },

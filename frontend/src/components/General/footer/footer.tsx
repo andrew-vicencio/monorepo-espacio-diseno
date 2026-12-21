@@ -43,6 +43,7 @@ const Footer = ({
     footerTagline,
 }: FooterProps) => {
     const [emailUser, emailDomain] = email.split("@");
+    const linkedSocials = socialLinks.filter(({ url }) => url);
 
     const navLinks = [
         { label: "Home", href: "/" },
@@ -79,14 +80,14 @@ const Footer = ({
                         </p>
                         {/* Social icons */}
                         <div className="flex gap-5 justify-center">
-                            {socialLinks.map(({ platform, url }, i) => (
+                            {linkedSocials.map(({ platform, url }, i) => (
                                 <a
                                     key={`${platform}-${i}`}
-                                    href={url ?? "#"}
+                                    href={url}
                                     aria-label={socialIcons[platform].label}
                                     className="text-slate-400 hover:text-white transition-colors duration-200 text-xl"
-                                    target={url ? "_blank" : undefined}
-                                    rel={url ? "noopener noreferrer" : undefined}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     <FontAwesomeIcon icon={socialIcons[platform].icon} />
                                 </a>
