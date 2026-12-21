@@ -95,7 +95,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
             >
                 <motion.h2
                     variants={FadeIn}
-                    className="px-6 text-center font-montserrat text-black text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
+                    className="px-6 text-center font-montserrat text-charcoal text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
                 >
                     <Lines text={careersBand.heading} />
                 </motion.h2>
