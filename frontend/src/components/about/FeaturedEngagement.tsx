@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
 import type { PortableTextBlock } from "@portabletext/react";
 import { FadeIn, revealViewport } from "@/components/animations/animations";
+import PauseButton from "@/components/General/PauseButton";
 import SimpleText from "@/components/General/SimpleText";
 
 type FeaturedEngagementProps = {
@@ -20,11 +21,20 @@ const SLIDE_MS = 5000;
 // Text beside a photo slideshow, with dots on the photo's outer edge.
 const FeaturedEngagement = ({ title, text, images, reverse = false }: FeaturedEngagementProps) => {
     const [current, setCurrent] = useState(0);
-    const [paused, setPaused] = useState(false);
+    const [held, setHeld] = useState(false);
+    const [stopped, setStopped] = useState(false);
 
-    // Moves on every few seconds, unless hovered or the visitor prefers less motion.
+    // Waits while the photo or dots are in use; the pause button stops it for good.
+    const hold = {
+        onMouseEnter: () => setHeld(true),
+        onMouseLeave: () => setHeld(false),
+        onFocus: () => setHeld(true),
+        onBlur: () => setHeld(false),
+    };
+
+    // Moves on every few seconds, unless the visitor prefers less motion.
     useEffect(() => {
-        if (images.length < 2 || paused) return;
+        if (images.length < 2 || held || stopped) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
         const timer = window.setInterval(
@@ -33,7 +43,7 @@ const FeaturedEngagement = ({ title, text, images, reverse = false }: FeaturedEn
         );
 
         return () => window.clearInterval(timer);
-    }, [images.length, paused]);
+    }, [images.length, held, stopped]);
 
     return (
         <motion.section
@@ -56,13 +66,14 @@ const FeaturedEngagement = ({ title, text, images, reverse = false }: FeaturedEn
 
             <div
                 className={clsx(
-                    "flex items-center gap-4",
+                    "flex items-center gap-2",
                     reverse && "lg:order-1 flex-row-reverse",
                 )}
-                onMouseEnter={() => setPaused(true)}
-                onMouseLeave={() => setPaused(false)}
             >
-                <div className="relative flex-1 aspect-[3/2] rounded-xl overflow-hidden shadow-md bg-light-grey/20">
+                <div
+                    className="relative flex-1 aspect-[3/2] rounded-xl overflow-hidden shadow-md bg-light-grey/20"
+                    {...hold}
+                >
                     <AnimatePresence initial={false}>
                         <motion.img
                             key={images[current].src}
@@ -80,25 +91,33 @@ const FeaturedEngagement = ({ title, text, images, reverse = false }: FeaturedEn
                 </div>
 
                 {images.length > 1 && (
-                    <div
-                        className="flex flex-col gap-2"
-                        role="group"
-                        aria-label={`${title} photos`}
-                    >
-                        {images.map((image, i) => (
-                            <button
-                                key={image.src}
-                                className={clsx(
-                                    "w-2.5 h-2.5 rounded-full transition-colors",
-                                    i === current
-                                        ? "bg-espacio-red"
-                                        : "bg-light-grey/50 hover:bg-light-grey",
-                                )}
-                                aria-label={`Photo ${i + 1} of ${images.length}`}
-                                aria-current={i === current}
-                                onClick={() => setCurrent(i)}
-                            />
-                        ))}
+                    <div className="flex flex-col gap-2">
+                        <div role="group" aria-label={`${title} photos`} {...hold}>
+                            {images.map((image, i) => (
+                                <button
+                                    key={image.src}
+                                    className="group flex w-6 h-6 items-center justify-center"
+                                    aria-label={`Photo ${i + 1} of ${images.length}`}
+                                    aria-current={i === current}
+                                    onClick={() => setCurrent(i)}
+                                >
+                                    <span
+                                        className={clsx(
+                                            "w-2.5 h-2.5 rounded-full transition-colors",
+                                            i === current
+                                                ? "bg-espacio-red"
+                                                : "bg-light-grey/50 group-hover:bg-light-grey",
+                                        )}
+                                    />
+                                </button>
+                            ))}
+                        </div>
+                        <PauseButton
+                            paused={stopped}
+                            onToggle={() => setStopped(!stopped)}
+                            label={`${title} photos`}
+                            className="w-6 h-6 text-xs"
+                        />
                     </div>
                 )}
             </div>
