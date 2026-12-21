@@ -57,10 +57,7 @@ export default async function ContactPage() {
                         </div>
                     </div>
 
-                    <ContactForm
-                        primary
-                        className="border border-slate-200 focus:border-espacio-green text-black rounded-md"
-                    />
+                    <ContactForm primary />
                 </div>
             </div>
 

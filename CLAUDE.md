@@ -84,7 +84,7 @@ The Services page's advantage icons are free Font Awesome solid icons, saved by 
 
 - `@/` maps to `frontend/src/`.
 - `components/animations/animations.ts` holds the shared Framer Motion variants (FadeIn, SlideUp, SlideDown, SlideLeft, SlideRight, StaggeredFadeIn). Use these with `whileInView` for scroll effects rather than one-off configs.
-- `components/General/` holds shared layout pieces (nav, footer, CTA, cards, breadcrumbs, contact form); `layout.tsx` wraps every route with NavBar + Footer and owns the page's one `<main>`, so pages don't add their own.
+- `components/General/` holds shared layout pieces (nav, footer, CTA, cards, contact form); `layout.tsx` wraps every route with NavBar + Footer and owns the page's one `<main>`, so pages don't add their own.
 - Styling is Tailwind first (SASS is available). Use the custom tokens from `tailwind.config.js` instead of raw hex: `espacio-red` (#ec2027, primary/CTAs), `espacio-green` (#68be5e), `iced-green` (#edf5eb, light section backgrounds), `espacio-black`, `light-grey`, `mid-grey` (small grey text and input outlines; `light-grey` is too faint for text), `dark-grey`. Fonts: `font-montserrat` for headings, `font-source-sans` for body/buttons (loaded with `next/font/google` in `app/layout.tsx` as the `--font-montserrat` / `--font-source-sans` variables; don't add Google Fonts `@import`s to CSS, as they end up after Tailwind's rules and browsers ignore them). shadcn/ui components use the HSL CSS variables in `global.css`.
 
 ## Environment Variables

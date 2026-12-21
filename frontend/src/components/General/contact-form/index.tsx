@@ -6,7 +6,7 @@ import clsx from "clsx";
 import { slugify } from "@/utils/utils";
 import { useContactFormText } from "./ContactFormText";
 
-interface ContactFormProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ContactFormProps {
     primary?: boolean;
     secondary?: boolean;
     // When set, the parent confirms the send (the pop-up's toast) instead of the inline message.
@@ -37,7 +37,6 @@ const ContactForm: React.FC<ContactFormProps> = ({
     onSent,
     primary = false,
     secondary = false,
-    ...props
 }) => {
     const text = useContactFormText();
     const [submitState, setSubmitState] = useState<SubmitState>("idle");
