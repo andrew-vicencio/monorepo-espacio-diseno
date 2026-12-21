@@ -4,10 +4,21 @@
     --swiper-navigation-sides-offset: 8px;
     --swiper-pagination-color: #fff;
     --swiper-pagination-bullet-size: 6px;
-    --swiper-pagination-bullet-horizontal-gap: 3px;
+    --swiper-pagination-bullet-horizontal-gap: 9px;
     --swiper-pagination-bullet-inactive-color: #fff;
     --swiper-pagination-bullet-inactive-opacity: 0.5;
     --swiper-pagination-bottom: 8px;
+}
+
+/* A 24px tap area around each 6px dot. */
+.project-slideshow .swiper-pagination-bullet {
+    position: relative;
+}
+
+.project-slideshow .swiper-pagination-bullet::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
 }
 
 .project-slideshow .swiper-button-prev,
