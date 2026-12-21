@@ -40,7 +40,7 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
             {/* Banner hero */}
             <div className="relative overflow-hidden">
                 <img
-                    className="w-full h-[40vh] min-h-[240px] object-cover object-[50%_31%]"
+                    className="w-full h-[min(40vh,96vw)] min-h-[240px] object-cover object-[50%_31%]"
                     style={{ filter: "brightness(0.75)", objectPosition: heroImage.position }}
                     src={heroImage.src}
                     alt={heroImage.alt}

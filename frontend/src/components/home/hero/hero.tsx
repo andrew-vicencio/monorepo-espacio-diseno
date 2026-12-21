@@ -10,7 +10,7 @@ const HeroComponent = ({ hero }: { hero: HomeHero }) => {
 
     return (
         <div className="relative [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]">
-            <div className="relative w-full h-svh overflow-hidden">
+            <div className="relative w-full h-[min(100svh,240vw)] overflow-hidden">
                 <video loop autoPlay muted playsInline className="w-full h-full object-cover">
                     <source src={videoUrl} type="video/webm" />
                 </video>

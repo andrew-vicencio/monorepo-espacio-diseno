@@ -30,7 +30,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
             {/* Banner hero */}
             <div className="relative overflow-hidden">
                 <img
-                    className="w-full max-h-[45vh] min-h-[32vh] object-cover object-[50%_31%]"
+                    className="w-full max-h-[45vh] min-h-[min(32vh,77vw)] object-cover object-[50%_31%]"
                     style={{ filter: "brightness(0.75)", objectPosition: content.banner.position }}
                     src={content.banner.src}
                     alt={content.banner.alt}
