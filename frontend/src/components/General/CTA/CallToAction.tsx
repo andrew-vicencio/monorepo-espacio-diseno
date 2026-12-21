@@ -37,7 +37,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
                     >
                         <div>
                             {eyebrow && (
-                                <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white/70 mb-3">
+                                <p className="font-source-sans uppercase tracking-[0.2em] text-sm font-semibold text-white mb-3">
                                     {eyebrow}
                                 </p>
                             )}
@@ -46,7 +46,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
                             </h2>
                         </div>
                         {text && (
-                            <p className="font-source-sans text-white/85 leading-relaxed text-lg">
+                            <p className="font-source-sans text-white leading-relaxed text-lg">
                                 {text}
                             </p>
                         )}
@@ -84,14 +84,14 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
                                     {formTitle}
                                 </DialogTitle>
                                 {formText && (
-                                    <Description className="mt-2 font-source-sans text-white/80 text-sm md:text-base">
+                                    <Description className="mt-2 font-source-sans text-white text-sm md:text-base">
                                         {formText}
                                     </Description>
                                 )}
                             </div>
                             <button
                                 onClick={() => setIsOpen(false)}
-                                className="text-white/60 hover:text-white text-2xl ml-4 flex-shrink-0 transition-colors"
+                                className="text-white text-2xl ml-4 flex-shrink-0"
                                 aria-label="Close dialog"
                             >
                                 ×

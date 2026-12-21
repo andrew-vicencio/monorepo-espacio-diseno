@@ -140,7 +140,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Name row */}
                 <div className="grid grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             First Name *
                         </label>
                         <Input
@@ -154,7 +154,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Last Name *
                         </label>
                         <Input
@@ -172,7 +172,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Email + phone row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Email *
                         </label>
                         <Input
@@ -187,7 +187,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Phone *
                         </label>
                         <Input
@@ -206,7 +206,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Company + referral row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Company
                         </label>
                         <Input
@@ -218,7 +218,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             How did you hear about us?
                         </label>
                         <Select
@@ -238,7 +238,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
 
                 {/* Message */}
                 <Field>
-                    <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                    <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                         Message *
                     </label>
                     <Textarea

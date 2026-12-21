@@ -165,11 +165,11 @@ const Footer = ({
 
                 {/* Bottom bar */}
                 <div className="border-t border-white/10 px-6 py-5 md:px-12 xl:px-24 2xl:px-36 flex flex-col sm:flex-row justify-between items-center gap-2">
-                    <p className="font-source-sans text-slate-500 text-xs">
+                    <p className="font-source-sans text-slate-400 text-xs">
                         © {new Date().getFullYear()} Espacio Diseño, Inc. All rights reserved.
                     </p>
                     {footerTagline && (
-                        <p className="font-source-sans text-slate-500 text-xs">{footerTagline}</p>
+                        <p className="font-source-sans text-slate-400 text-xs">{footerTagline}</p>
                     )}
                 </div>
             </motion.div>
