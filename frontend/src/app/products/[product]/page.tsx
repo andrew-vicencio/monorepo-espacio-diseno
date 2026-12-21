@@ -91,25 +91,8 @@ export default async function AllProductsPage({ params }: ProductPageProps) {
         itemListElement: products.map((item, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            item: {
-                "@type": "Product",
-                name: item.name,
-                image: item.fullImage ?? firstImage,
-                brand: {
-                    "@type": "Brand",
-                    name: "Espacio Diseño",
-                },
-                offers: {
-                    "@type": "Offer",
-                    url: `${SITE_URL}/products/${product}`,
-                    priceCurrency: "PHP",
-                    availability: "https://schema.org/InStock",
-                    seller: {
-                        "@type": "Organization",
-                        name: "Espacio Diseño, Inc.",
-                    },
-                },
-            },
+            name: item.name,
+            image: item.fullImage ?? firstImage,
         })),
     };
 
