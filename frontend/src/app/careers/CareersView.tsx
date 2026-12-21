@@ -171,7 +171,9 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                                             {department}
                                         </span>
                                         <span className="font-source-sans text-sm font-semibold text-espacio-red">
-                                            {board ? `View on ${board}` : "View job"} ↗
+                                            {board ? `View on ${board}` : "View job"}{" "}
+                                            <span aria-hidden>↗</span>
+                                            <span className="sr-only">(opens in a new tab)</span>
                                         </span>
                                     </a>
                                 </li>

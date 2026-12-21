@@ -77,7 +77,7 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
                         href={heading.link.href}
                         className="font-source-sans text-sm font-semibold uppercase tracking-wider text-espacio-red hover:underline underline-offset-4 whitespace-nowrap"
                     >
-                        {`${heading.link.label} →`}
+                        {heading.link.label} <span aria-hidden>→</span>
                     </Link>
                 )}
             </div>

@@ -84,7 +84,7 @@ const Footer = ({
                                 <a
                                     key={`${platform}-${i}`}
                                     href={url}
-                                    aria-label={socialIcons[platform].label}
+                                    aria-label={`${socialIcons[platform].label} (opens in a new tab)`}
                                     className="text-slate-400 hover:text-white transition-colors duration-200 text-xl"
                                     target="_blank"
                                     rel="noopener noreferrer"

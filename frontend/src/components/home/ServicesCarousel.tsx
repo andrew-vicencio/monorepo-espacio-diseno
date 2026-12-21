@@ -39,7 +39,8 @@ const ServicesCarousel = ({ section, services }: ServicesCarouselProps) => {
                 {/* Bold, so white on the brand red (4.4:1) counts as large text. */}
                 <h3 className="font-montserrat text-xl text-white font-bold leading-snug">
                     {/* Non-breaking space keeps the arrow with the last word. */}
-                    {`${allServices.label}\u00a0→`}
+                    {`${allServices.label}\u00a0`}
+                    <span aria-hidden>→</span>
                 </h3>
                 {allServices.cardText && (
                     <p className="font-source-sans text-white text-sm mt-1">
@@ -77,7 +78,7 @@ const ServicesCarousel = ({ section, services }: ServicesCarouselProps) => {
                         href="/services"
                         className="font-source-sans text-sm font-semibold uppercase tracking-wider text-espacio-red hover:underline underline-offset-4 whitespace-nowrap"
                     >
-                        {`${allServices.label} →`}
+                        {allServices.label} <span aria-hidden>→</span>
                     </Link>
                 )}
             </motion.div>

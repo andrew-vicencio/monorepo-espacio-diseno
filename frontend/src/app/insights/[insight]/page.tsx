@@ -131,7 +131,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                                 href="/insights"
                                 className="font-source-sans text-sm tracking-wide text-white/80 hover:text-white transition-colors"
                             >
-                                {`← ${articlePages.backLabel}`}
+                                <span aria-hidden>←</span> {articlePages.backLabel}
                             </Link>
                             <h1 className="max-w-4xl font-montserrat text-white text-3xl md:text-5xl tracking-tight leading-tight">
                                 {post.title}
