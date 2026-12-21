@@ -112,7 +112,10 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
             </div>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-base font-light tracking-wide">
+            <nav
+                aria-label="Main"
+                className="hidden md:flex items-center gap-8 lg:gap-10 text-base font-light tracking-wide"
+            >
                 {navMap.map((navItem, i) => (
                     <NavMenu menu={navItem} key={i} />
                 ))}
@@ -135,6 +138,7 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
                 {isOpen && (
                     <motion.nav
                         key="mobile-nav"
+                        aria-label="Main"
                         className="flex md:hidden flex-col w-full gap-1 pb-4 max-h-[calc(100svh-5.5rem)] overflow-y-auto"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}

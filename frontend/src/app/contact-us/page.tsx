@@ -39,11 +39,15 @@ export default async function ContactPage() {
                     {/* Contact details */}
                     <div className="flex flex-col gap-3 text-dark-grey font-source-sans text-sm">
                         <div className="flex items-start gap-3">
-                            <span className="text-espacio-red mt-0.5">📍</span>
+                            <span aria-hidden className="text-espacio-red mt-0.5">
+                                📍
+                            </span>
                             <span>{addressLines.join(" ")}</span>
                         </div>
                         <div className="flex items-center gap-3">
-                            <span className="text-espacio-red">📞</span>
+                            <span aria-hidden className="text-espacio-red">
+                                📞
+                            </span>
                             <a
                                 href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                                 className="text-espacio-green hover:underline"

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Input, Field, Textarea, Fieldset, Button, Select } from "@headlessui/react";
+import { Input, Field, Label, Textarea, Fieldset, Button, Select } from "@headlessui/react";
 import clsx from "clsx";
 import { slugify } from "@/utils/utils";
 import { useContactFormText } from "./ContactFormText";
@@ -140,9 +140,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Name row */}
                 <div className="grid grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             First Name *
-                        </label>
+                        </Label>
                         <Input
                             name="firstName"
                             autoComplete="given-name"
@@ -154,9 +154,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Last Name *
-                        </label>
+                        </Label>
                         <Input
                             name="lastName"
                             autoComplete="family-name"
@@ -172,9 +172,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Email + phone row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Email *
-                        </label>
+                        </Label>
                         <Input
                             aria-required
                             required
@@ -187,9 +187,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Phone *
-                        </label>
+                        </Label>
                         <Input
                             aria-required
                             required
@@ -206,9 +206,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Company + referral row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Company
-                        </label>
+                        </Label>
                         <Input
                             name="company"
                             autoComplete="organization"
@@ -218,9 +218,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             How did you hear about us?
-                        </label>
+                        </Label>
                         <Select
                             name="referral"
                             disabled={submitState === "loading"}
@@ -238,9 +238,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
 
                 {/* Message */}
                 <Field>
-                    <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
+                    <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                         Message *
-                    </label>
+                    </Label>
                     <Textarea
                         aria-required
                         required
