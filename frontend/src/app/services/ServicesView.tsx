@@ -155,7 +155,7 @@ const ServicesView = ({
 
     return (
         <>
-            <main>
+            <div>
                 <PageHero
                     title={content.title}
                     image={content.heroImage.src}
@@ -245,7 +245,7 @@ const ServicesView = ({
                         ))}
                     </div>
                 </section>
-            </main>
+            </div>
             <CallToAction consultation={consultation} />
         </>
     );

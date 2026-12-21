@@ -40,7 +40,7 @@ const InsightsView = ({ insights, content }: { insights: Post[]; content: Insigh
                 </motion.div>
             </div>
 
-            <main className={`flex flex-col gap-12 lg:gap-16 py-12 lg:py-16 ${pagePadding}`}>
+            <div className={`flex flex-col gap-12 lg:gap-16 py-12 lg:py-16 ${pagePadding}`}>
                 {/* The newest post leads as a wide row. */}
                 {latest && (
                     <motion.article
@@ -82,7 +82,7 @@ const InsightsView = ({ insights, content }: { insights: Post[]; content: Insigh
                         ))}
                     </motion.ul>
                 )}
-            </main>
+            </div>
         </>
     );
 };

@@ -150,7 +150,7 @@ const PortfolioView = ({
     const rest = projects.filter((p) => !p.featured);
 
     return (
-        <main>
+        <div>
             <PageHero
                 title={content.title}
                 image={content.heroImage.src}
@@ -299,7 +299,7 @@ const PortfolioView = ({
                     {content.emptyText}
                 </div>
             )}
-        </main>
+        </div>
     );
 };
 

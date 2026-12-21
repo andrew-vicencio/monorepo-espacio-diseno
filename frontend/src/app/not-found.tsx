@@ -12,7 +12,7 @@ export default async function NotFound() {
     const { title, text, buttonLabel } = await getNotFoundPage();
 
     return (
-        <main className="flex flex-col items-start gap-6 px-6 md:px-12 xl:px-24 2xl:px-36 py-16 lg:py-24">
+        <div className="flex flex-col items-start gap-6 px-6 md:px-12 xl:px-24 2xl:px-36 py-16 lg:py-24">
             <h1 className="font-montserrat text-4xl md:text-5xl font-light leading-tight">
                 {title}
             </h1>
@@ -27,6 +27,6 @@ export default async function NotFound() {
             >
                 {buttonLabel}
             </Link>
-        </main>
+        </div>
     );
 }

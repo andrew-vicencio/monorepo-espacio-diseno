@@ -102,10 +102,10 @@ export default async function AllProductsPage({ params }: ProductPageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(productCategoryJsonLd) }}
             />
-            <main className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
+            <div className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
                 <ProductGrid heading={productsSection} categories={categories} compact />
                 <ProductCatalogue title={title} products={products} groups={groups} />
-            </main>
+            </div>
         </>
     );
 }

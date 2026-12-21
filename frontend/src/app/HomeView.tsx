@@ -59,7 +59,7 @@ export default function HomeView({
 
     return (
         <>
-            <main>
+            <div>
                 {/* Hero */}
                 <HeroComponent hero={content.hero} />
 
@@ -224,7 +224,7 @@ export default function HomeView({
                         {content.closingStatement}
                     </motion.p>
                 </motion.div>
-            </main>
+            </div>
             <CallToAction consultation={consultation} />
         </>
     );

@@ -35,7 +35,7 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
     const { title, heroImage, team, culture, joinBand, benefits, positions } = content;
 
     return (
-        <main className="w-full">
+        <div className="w-full">
             {/* Banner hero */}
             <div className="relative overflow-hidden">
                 <img
@@ -195,7 +195,7 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                     </p>
                 )}
             </section>
-        </main>
+        </div>
     );
 };
 

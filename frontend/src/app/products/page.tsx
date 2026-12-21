@@ -20,9 +20,9 @@ export default async function ProductsPage() {
     ]);
 
     return (
-        <main className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
+        <div className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
             <ProductGrid heading={productsSection} categories={categories} compact />
             <ProductCatalogue title={content.title} products={products} groups={groups} />
-        </main>
+        </div>
     );
 }

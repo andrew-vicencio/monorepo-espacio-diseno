@@ -131,14 +131,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 />
             </head>
             <body className="min-h-screen flex flex-col">
+                <a
+                    href="#main"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-black focus:px-5 focus:py-3 font-source-sans font-semibold text-white"
+                >
+                    Skip to content
+                </a>
                 <MotionConfig reducedMotion="user">
                     <NavBar productLabels={productLabels} />
                     {/* Grows on short pages so the footer stays at the bottom of the screen */}
-                    <div className="flex-1">
+                    <main id="main" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">
                         <ContactFormTextProvider text={contactForm}>
                             {children}
                         </ContactFormTextProvider>
-                    </div>
+                    </main>
                     <Footer
                         addressLines={addressLines}
                         phone={phone}

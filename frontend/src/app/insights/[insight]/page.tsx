@@ -110,7 +110,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
             />
-            <main>
+            <div>
                 <article>
                     {/* Banner: the cover photo, darkened, with the title over it. */}
                     <header className="relative overflow-hidden">
@@ -171,7 +171,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                         </ul>
                     </section>
                 )}
-            </main>
+            </div>
             <CallToAction consultation={consultation} />
         </>
     );

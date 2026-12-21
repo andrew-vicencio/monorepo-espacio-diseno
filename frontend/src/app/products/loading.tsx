@@ -5,9 +5,9 @@ const Block = ({ className }: { className: string }) => (
 // Shown while a products page loads: the page's layout in pulsing placeholders.
 export default function ProductsLoading() {
     return (
-        <main
+        <div
+            role="status"
             className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20 px-6 md:px-12 xl:px-24 2xl:px-36"
-            aria-busy="true"
             aria-label="Loading products"
         >
             <div className="flex flex-col gap-10">
@@ -41,6 +41,6 @@ export default function ProductsLoading() {
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

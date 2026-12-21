@@ -25,7 +25,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
     const { tagline, values, careersBand, community, affiliations } = content;
 
     return (
-        <main className="w-full">
+        <div className="w-full">
             {/* Banner hero */}
             <div className="relative overflow-hidden">
                 <img
@@ -208,7 +208,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                     ))}
                 </ul>
             </section>
-        </main>
+        </div>
     );
 };
 
