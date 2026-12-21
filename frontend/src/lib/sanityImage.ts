@@ -50,3 +50,12 @@ export function resolveImage(image: ContentImage, width?: number): ResolvedImage
 
     return position ? { src, alt: image.alt, position } : { src, alt: image.alt };
 }
+
+// Cropped around the editor's focus point to the 1200×630 share size, as JPEG for every social site.
+export function resolveShareImage(image: ContentImage): ResolvedImage {
+    if ("src" in image) return image;
+
+    const src = urlFor(image).width(1200).height(630).fit("crop").format("jpg").quality(80).url();
+
+    return { src, alt: image.alt };
+}

@@ -5,7 +5,7 @@ import ProductCatalogue from "@/components/products/ProductCatalogue";
 import { getHomePage } from "@/lib/homePage";
 import { getCategoryPages, getProductCatalogue } from "@/lib/products";
 import { getProductCategories } from "@/lib/queries";
-import { pageMetadata } from "@/lib/seo";
+import { OPEN_GRAPH_BASE, pageMetadata } from "@/lib/seo";
 
 const SITE_URL = "https://espaciodiseno.com.ph";
 
@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
             canonical: canonicalUrl,
         },
         openGraph: {
+            ...OPEN_GRAPH_BASE,
             title: `${title} | Espacio Diseño`,
             description: `Shop ${title} from Espacio Diseño — ergonomic and commercial-grade office furniture designed for Philippine workplaces.`,
             url: canonicalUrl,

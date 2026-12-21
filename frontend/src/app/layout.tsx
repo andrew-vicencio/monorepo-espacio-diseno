@@ -7,6 +7,7 @@ import UpButton from "@/components/General/UpButton";
 import { Toaster } from "@/components/ui/sonner";
 import { ContactFormTextProvider } from "@/components/General/contact-form/ContactFormText";
 import { getCategoryPages } from "@/lib/products";
+import { OPEN_GRAPH_BASE } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/siteSettings";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/global.css";
@@ -47,9 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
             icon: "/icon.png",
         },
         openGraph: {
-            type: "website",
-            locale: "en_PH",
-            siteName: "Espacio Diseño",
+            ...OPEN_GRAPH_BASE,
             title: siteTitle,
             description: siteDescription,
             images: [{ url: shareImage.src, width: 1200, height: 630, alt: shareImage.alt }],
