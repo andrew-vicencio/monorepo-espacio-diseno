@@ -23,7 +23,7 @@ const RenderSection = ({ images }: { images: ResolvedImage[] }) => {
                         whileInView="visible"
                         viewport={{ once: true, margin: "0px 0px -5% 0px" }}
                     >
-                        <img src={src} alt={alt} className="opacity-95" />
+                        <img src={src} alt={alt} className="opacity-95" loading="lazy" />
                     </motion.div>
                 ))}
             </div>

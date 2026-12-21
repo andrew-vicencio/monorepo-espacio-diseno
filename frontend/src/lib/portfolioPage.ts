@@ -2,7 +2,13 @@ import { cache } from "react";
 import type { PortableTextBlock } from "@portabletext/react";
 import defaults from "@/content/portfolioPage.json";
 import { client } from "./sanity";
-import { resolveImage, withAlt, type BareImage, type ResolvedImage } from "./sanityImage";
+import {
+    BANNER_WIDTH,
+    resolveImage,
+    withAlt,
+    type BareImage,
+    type ResolvedImage,
+} from "./sanityImage";
 import type { Seo } from "./seo";
 
 interface PortfolioPageContent {
@@ -35,5 +41,5 @@ export const getPortfolioPage = cache(async (): Promise<PortfolioPage> => {
     const content = doc?.title ? doc : (defaults as PortfolioPageContent);
 
     // The photo sits behind the heading, so screen readers skip it.
-    return { ...content, heroImage: resolveImage(withAlt(content.heroImage, "")) };
+    return { ...content, heroImage: resolveImage(withAlt(content.heroImage, ""), BANNER_WIDTH) };
 });

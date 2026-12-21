@@ -10,6 +10,7 @@ import {
     type BareImage,
     type ContentImage,
     type ResolvedImage,
+    BANNER_WIDTH,
 } from "./sanityImage";
 import type { Seo } from "./seo";
 
@@ -87,11 +88,11 @@ export const getAboutPage = cache(async (): Promise<AboutPage> => {
 
     return {
         ...content,
-        banner: resolveImage(content.banner),
+        banner: resolveImage(content.banner, BANNER_WIDTH),
         storyImage: resolveImage(content.storyImage, PHOTO_WIDTH),
-        communityImage: resolveImage(content.communityImage),
+        communityImage: resolveImage(content.communityImage, BANNER_WIDTH),
         events: (content.events ?? []).map(({ name, ...image }) => {
-            const { src, alt, position } = resolveImage(image as ContentImage);
+            const { src, alt, position } = resolveImage(image as ContentImage, 600);
             return { image: src, alt, name, ...(position ? { position } : {}) };
         }),
         engagements: (content.engagements ?? []).map(({ photos, ...engagement }) => ({

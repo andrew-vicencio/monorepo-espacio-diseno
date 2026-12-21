@@ -3,7 +3,13 @@ import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import type { PortableTextBlock } from "@portabletext/react";
 import defaults from "@/content/servicesPage.json";
 import { client } from "./sanity";
-import { resolveImage, withAlt, type BareImage, type ResolvedImage } from "./sanityImage";
+import {
+    BANNER_WIDTH,
+    resolveImage,
+    withAlt,
+    type BareImage,
+    type ResolvedImage,
+} from "./sanityImage";
 import type { Seo } from "./seo";
 import { solidIcon } from "./solidIcon";
 
@@ -44,7 +50,7 @@ export const getServicesPage = cache(async (): Promise<ServicesPage> => {
     return {
         ...content,
         // The photo sits behind the heading, so screen readers skip it.
-        heroImage: resolveImage(withAlt(heroImage, "")),
+        heroImage: resolveImage(withAlt(heroImage, ""), BANNER_WIDTH),
         advantages: {
             ...advantages,
             items: advantages.items?.map((item) => ({ ...item, icon: solidIcon(item.icon) })),

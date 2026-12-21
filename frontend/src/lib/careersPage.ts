@@ -3,7 +3,13 @@ import type { PortableTextBlock } from "@portabletext/react";
 import defaults from "@/content/careersPage.json";
 import type { ITestimonial } from "@/components/home/testimonials/TestimonialCarousel";
 import { client } from "./sanity";
-import { resolveImage, withAlt, type BareImage, type ResolvedImage } from "./sanityImage";
+import {
+    BANNER_WIDTH,
+    resolveImage,
+    withAlt,
+    type BareImage,
+    type ResolvedImage,
+} from "./sanityImage";
 import type { Seo } from "./seo";
 import { toTestimonial, type TestimonialContent } from "./testimonials";
 
@@ -47,7 +53,7 @@ export const getCareersPage = cache(async (): Promise<CareersPage> => {
     return {
         ...content,
         // The banner sits behind the heading, so screen readers skip it.
-        heroImage: resolveImage(withAlt(content.heroImage, "")),
+        heroImage: resolveImage(withAlt(content.heroImage, ""), BANNER_WIDTH),
         team: { ...content.team, items: content.team.items.map(toTestimonial) },
         positions: { ...content.positions, jobs: content.positions.jobs ?? [] },
     };

@@ -36,6 +36,8 @@ export function focusPosition(image: unknown) {
     return `${percent(x)} ${percent(y)}`;
 }
 
+export const BANNER_WIDTH = 2400;
+
 // Sized (never enlarged) and compressed when given a width, otherwise the original file.
 export function resolveImage(image: ContentImage, width?: number): ResolvedImage {
     if ("src" in image) return image;
