@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { bannerEnter } from "@/components/animations/animations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getInsights } from "@/lib/posts";
@@ -7,6 +8,7 @@ import PostCard, { PostDate } from "@/components/insights/PostCard";
 import CallToAction from "@/components/General/CTA/CallToAction";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { getInsightsPage } from "@/lib/insightsPage";
+import { OPEN_GRAPH_BASE } from "@/lib/seo";
 
 const SITE_URL = "https://espaciodiseno.com.ph";
 const pagePadding = "px-6 md:px-12 xl:px-24 2xl:px-36";
@@ -46,6 +48,7 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
             canonical: canonicalUrl,
         },
         openGraph: {
+            ...OPEN_GRAPH_BASE,
             title: post.title,
             description: post.excerpt,
             url: canonicalUrl,
@@ -108,7 +111,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
             />
-            <main>
+            <div>
                 <article>
                     {/* Banner: the cover photo, darkened, with the title over it. */}
                     <header className="relative overflow-hidden">
@@ -122,13 +125,13 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                             }}
                         />
                         <div
-                            className={`absolute inset-0 flex flex-col items-start gap-4 pt-12 md:pt-20 ${pagePadding} animate-in fade-in slide-in-from-left-10 duration-700`}
+                            className={`absolute inset-0 flex flex-col items-start gap-4 pt-12 md:pt-20 ${pagePadding} ${bannerEnter}`}
                         >
                             <Link
                                 href="/insights"
                                 className="font-source-sans text-sm tracking-wide text-white/80 hover:text-white transition-colors"
                             >
-                                {`← ${articlePages.backLabel}`}
+                                <span aria-hidden>←</span> {articlePages.backLabel}
                             </Link>
                             <h1 className="max-w-4xl font-montserrat text-white text-3xl md:text-5xl tracking-tight leading-tight">
                                 {post.title}
@@ -169,7 +172,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                         </ul>
                     </section>
                 )}
-            </main>
+            </div>
             <CallToAction consultation={consultation} />
         </>
     );

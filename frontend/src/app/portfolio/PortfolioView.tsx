@@ -150,7 +150,7 @@ const PortfolioView = ({
     const rest = projects.filter((p) => !p.featured);
 
     return (
-        <main>
+        <div>
             <PageHero
                 title={content.title}
                 image={content.heroImage.src}
@@ -207,10 +207,10 @@ const PortfolioView = ({
                                     >
                                         {mediaSrc ? (
                                             <video
-                                                loop
-                                                autoPlay
-                                                muted
+                                                controls
                                                 playsInline
+                                                poster={imgSrc ?? undefined}
+                                                aria-label={project.title}
                                                 className="w-full h-full object-cover"
                                             >
                                                 <source src={mediaSrc} />
@@ -278,7 +278,11 @@ const PortfolioView = ({
                             >
                                 <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md">
                                     {proj.videoUrl ? (
-                                        <video className="w-full h-full object-cover" controls>
+                                        <video
+                                            controls
+                                            aria-label={proj.title}
+                                            className="w-full h-full object-cover"
+                                        >
                                             <source src={proj.videoUrl} />
                                         </video>
                                     ) : (
@@ -299,7 +303,7 @@ const PortfolioView = ({
                     {content.emptyText}
                 </div>
             )}
-        </main>
+        </div>
     );
 };
 

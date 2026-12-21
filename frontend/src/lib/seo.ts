@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { resolveImage, type ContentImage } from "./sanityImage";
+import { resolveShareImage, type ContentImage } from "./sanityImage";
 import { getSiteSettings } from "./siteSettings";
 
 export type Seo = {
@@ -12,18 +12,27 @@ export type Seo = {
 
 const SITE_URL = "https://espaciodiseno.com.ph";
 
+// A page's openGraph replaces the layout's instead of merging, so every page spreads these in.
+export const OPEN_GRAPH_BASE = {
+    siteName: "Espacio Diseño",
+    locale: "en_PH",
+    type: "website",
+} as const;
+
 // Path is "" for the home page, otherwise like "/services".
 export async function pageMetadata(seo: Seo, path: string): Promise<Metadata> {
     const url = `${SITE_URL}${path}`;
     const image = seo.shareImage
-        ? resolveImage(seo.shareImage)
+        ? resolveShareImage(seo.shareImage)
         : (await getSiteSettings()).shareImage;
 
     return {
-        title: seo.title,
+        // The layout's title template skips the home page, which shares its segment.
+        title: path ? seo.title : { absolute: `${seo.title} | Espacio Diseño` },
         description: seo.description,
         alternates: { canonical: url },
         openGraph: {
+            ...OPEN_GRAPH_BASE,
             title: seo.shareTitle ?? `${seo.title} | Espacio Diseño`,
             description: seo.shareDescription ?? seo.description,
             url,

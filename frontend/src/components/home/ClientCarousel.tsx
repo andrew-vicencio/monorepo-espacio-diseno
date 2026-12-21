@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { revealViewport, SlideLeft, SlideUp, Stagger } from "@/components/animations/animations";
 import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 import type { SectionHeading } from "@/lib/homePage";
+import PauseButton from "@/components/General/PauseButton";
 
 type SanityClient = {
     _id: string;
@@ -31,6 +32,8 @@ interface ClientCarouselProps {
 }
 
 const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
+    const [paused, setPaused] = useState(false);
+
     const items =
         clients && clients.length > 0
             ? clients.map((c) => ({
@@ -49,15 +52,26 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
             variants={Stagger}
         >
             <div className="flex flex-col gap-10">
-                <motion.div variants={SlideUp} className="px-6 md:px-0">
-                    {heading.eyebrow && (
-                        <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
-                            {heading.eyebrow}
-                        </p>
-                    )}
-                    <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
-                        {heading.title}
-                    </h2>
+                <motion.div
+                    variants={SlideUp}
+                    className="flex items-end justify-between gap-4 px-6 md:px-0"
+                >
+                    <div>
+                        {heading.eyebrow && (
+                            <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
+                                {heading.eyebrow}
+                            </p>
+                        )}
+                        <h2 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide">
+                            {heading.title}
+                        </h2>
+                    </div>
+                    <PauseButton
+                        paused={paused}
+                        onToggle={() => setPaused(!paused)}
+                        label="client logos"
+                        className="w-10 h-10 border border-slate-300"
+                    />
                 </motion.div>
                 <motion.div variants={SlideLeft} className="relative overflow-hidden">
                     <div
@@ -69,10 +83,17 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
                         style={{ background: "linear-gradient(to left, white, transparent)" }}
                     />
                     {/* Two copies of the logos; the loop scrolls by one copy (-50%) */}
-                    <div className="flex w-max items-center animate-marquee md:[animation-duration:60s] motion-reduce:animate-none">
+                    <div
+                        className="flex w-max items-center animate-marquee md:[animation-duration:60s] motion-reduce:animate-none"
+                        style={{ animationPlayState: paused ? "paused" : "running" }}
+                    >
                         {[0, 1].map((copy) =>
                             items.map(({ img, name }, j) => (
-                                <div key={`${copy}-${j}`} className="flex-shrink-0 px-6 md:px-8">
+                                <div
+                                    key={`${copy}-${j}`}
+                                    aria-hidden={copy === 1 || undefined}
+                                    className="flex-shrink-0 px-6 md:px-8"
+                                >
                                     {img && (
                                         <img
                                             src={img}

@@ -50,12 +50,8 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
                   image: c.image
                       ? urlFor(c.image).width(400).height(400).format("webp").quality(80).url()
                       : "",
-                  alt: c.image?.alt ?? `Espacio Diseño ${c.title} office furniture Philippines`,
               }))
-            : staticCategories.map((c) => ({
-                  ...c,
-                  alt: `Espacio Diseño ${c.title} office furniture Philippines`,
-              }));
+            : staticCategories;
 
     return (
         <section
@@ -81,7 +77,7 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
                         href={heading.link.href}
                         className="font-source-sans text-sm font-semibold uppercase tracking-wider text-espacio-red hover:underline underline-offset-4 whitespace-nowrap"
                     >
-                        {`${heading.link.label} →`}
+                        {heading.link.label} <span aria-hidden>→</span>
                     </Link>
                 )}
             </div>
@@ -102,11 +98,12 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
                             className="block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 bg-white group"
                         >
                             <div className="relative overflow-hidden aspect-square">
+                                {/* The title below names the tile, so the photo has no alt. */}
                                 {item.image && (
                                     <img
                                         draggable="false"
                                         src={item.image}
-                                        alt={item.alt}
+                                        alt=""
                                         loading={i > 2 ? "lazy" : undefined}
                                         className="w-full h-full object-cover transition-transform duration-400 group-hover:scale-105"
                                     />

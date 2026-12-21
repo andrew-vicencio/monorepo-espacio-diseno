@@ -149,13 +149,13 @@ const ServicesView = ({
                       ? urlFor(s.image).width(800).format("webp").quality(80).url()
                       : undefined,
                   position: focusPosition(s.image),
-                  alt: s.image?.alt ?? s.title,
+                  alt: s.image?.alt ?? "",
               }))
-            : staticServices.map((s) => ({ ...s, alt: s.title }));
+            : staticServices.map((s) => ({ ...s, alt: "" }));
 
     return (
         <>
-            <main>
+            <div>
                 <PageHero
                     title={content.title}
                     image={content.heroImage.src}
@@ -245,7 +245,7 @@ const ServicesView = ({
                         ))}
                     </div>
                 </section>
-            </main>
+            </div>
             <CallToAction consultation={consultation} />
         </>
     );

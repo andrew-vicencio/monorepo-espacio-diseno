@@ -86,9 +86,9 @@ export const getHomePage = cache(async (): Promise<HomePage> => {
         breakImage2: resolveImage(content.breakImage2, 1200),
         services: content.services.slice(0, serviceSlots).map(({ title, image }) => ({
             title,
-            image: image && resolveImage(image),
+            image: image && resolveImage(image, 900),
         })),
-        renders: (content.renders ?? []).map((image) => resolveImage(image)),
+        renders: (content.renders ?? []).map((image) => resolveImage(image, 600)),
         // Added after the Home Page was first published, so older documents lack it.
         testimonialsSection: content.testimonialsSection ?? defaults.testimonialsSection,
     };

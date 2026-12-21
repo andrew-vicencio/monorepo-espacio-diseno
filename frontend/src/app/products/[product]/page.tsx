@@ -5,7 +5,7 @@ import ProductCatalogue from "@/components/products/ProductCatalogue";
 import { getHomePage } from "@/lib/homePage";
 import { getCategoryPages, getProductCatalogue } from "@/lib/products";
 import { getProductCategories } from "@/lib/queries";
-import { pageMetadata } from "@/lib/seo";
+import { OPEN_GRAPH_BASE, pageMetadata } from "@/lib/seo";
 
 const SITE_URL = "https://espaciodiseno.com.ph";
 
@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
             canonical: canonicalUrl,
         },
         openGraph: {
+            ...OPEN_GRAPH_BASE,
             title: `${title} | Espacio Diseño`,
             description: `Shop ${title} from Espacio Diseño — ergonomic and commercial-grade office furniture designed for Philippine workplaces.`,
             url: canonicalUrl,
@@ -90,25 +91,8 @@ export default async function AllProductsPage({ params }: ProductPageProps) {
         itemListElement: products.map((item, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            item: {
-                "@type": "Product",
-                name: item.name,
-                image: item.fullImage ?? firstImage,
-                brand: {
-                    "@type": "Brand",
-                    name: "Espacio Diseño",
-                },
-                offers: {
-                    "@type": "Offer",
-                    url: `${SITE_URL}/products/${product}`,
-                    priceCurrency: "PHP",
-                    availability: "https://schema.org/InStock",
-                    seller: {
-                        "@type": "Organization",
-                        name: "Espacio Diseño, Inc.",
-                    },
-                },
-            },
+            name: item.name,
+            image: item.fullImage ?? firstImage,
         })),
     };
 
@@ -118,10 +102,10 @@ export default async function AllProductsPage({ params }: ProductPageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(productCategoryJsonLd) }}
             />
-            <main className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
+            <div className="flex flex-col gap-16 md:gap-20 pt-24 pb-16 md:pb-20">
                 <ProductGrid heading={productsSection} categories={categories} compact />
                 <ProductCatalogue title={title} products={products} groups={groups} />
-            </main>
+            </div>
         </>
     );
 }

@@ -1,7 +1,13 @@
 import { cache } from "react";
 import defaults from "@/content/insightsPage.json";
 import { client } from "./sanity";
-import { resolveImage, withAlt, type BareImage, type ResolvedImage } from "./sanityImage";
+import {
+    BANNER_WIDTH,
+    resolveImage,
+    withAlt,
+    type BareImage,
+    type ResolvedImage,
+} from "./sanityImage";
 import type { Seo } from "./seo";
 
 interface InsightsPageContent {
@@ -26,5 +32,5 @@ export const getInsightsPage = cache(async (): Promise<InsightsPage> => {
     const content = doc?.title ? doc : (defaults as InsightsPageContent);
 
     // The banner sits behind the heading, so screen readers skip it.
-    return { ...content, banner: resolveImage(withAlt(content.banner, "")) };
+    return { ...content, banner: resolveImage(withAlt(content.banner, ""), BANNER_WIDTH) };
 });

@@ -61,6 +61,10 @@ export const SlideLeft: Variants = {
     visible: { opacity: 1, x: 0, transition: slideTransition },
 };
 
+// CSS rather than Framer Motion, so a banner's text shows before the page's JavaScript loads.
+export const bannerEnter =
+    "animate-in fade-in slide-in-from-left-10 duration-700 ease-out motion-reduce:animate-none";
+
 export const Stagger: Variants = {
     visible: { transition: { staggerChildren: 0.1 } },
 };

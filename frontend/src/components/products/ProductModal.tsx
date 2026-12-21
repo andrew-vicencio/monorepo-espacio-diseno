@@ -76,7 +76,7 @@ const ProductModal = ({ product, open, onClose }: ProductModalProps) => {
                                         href={product.url}
                                         className="mt-auto pt-4 font-source-sans text-sm font-semibold uppercase tracking-wider text-espacio-red hover:underline underline-offset-4"
                                     >
-                                        More {product.category} →
+                                        More {product.category} <span aria-hidden>→</span>
                                     </Link>
                                 )}
                             </div>

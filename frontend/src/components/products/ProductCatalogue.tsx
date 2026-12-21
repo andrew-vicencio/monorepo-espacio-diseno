@@ -8,7 +8,7 @@ import {
     faArrowUpShortWide,
     faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
-import { FadeIn, revealViewport, SlideUp } from "@/components/animations/animations";
+import { FadeIn, revealViewport } from "@/components/animations/animations";
 import ProductModal from "./ProductModal";
 
 export type ProductCard = {
@@ -142,7 +142,7 @@ const FilterColumn = ({ groups, selectedTags, onChange }: FilterColumnProps) => 
                                 </span>
                                 <FontAwesomeIcon
                                     icon={faChevronDown}
-                                    className={`text-xs text-light-grey transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                                    className={`text-xs text-mid-grey transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                                 />
                             </button>
                             <AnimatePresence initial={false}>
@@ -201,7 +201,7 @@ const Pagination = ({ current, count, onChange }: PaginationProps) => (
         </button>
         {pageNumbers(current, count).map((n, i) =>
             n === null ? (
-                <span key={`gap-${i}`} className="px-1 text-light-grey">
+                <span key={`gap-${i}`} className="px-1 text-mid-grey">
                     …
                 </span>
             ) : (
@@ -326,15 +326,9 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
             className="flex flex-col gap-10 px-6 md:px-12 xl:px-24 2xl:px-36 scroll-mt-28 md:h-[max(calc(100svh-8.5rem),30rem)]"
             aria-label={title}
         >
-            <motion.h2
-                className="font-montserrat font-light text-3xl md:text-4xl tracking-wide"
-                variants={SlideUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={revealViewport}
-            >
+            <h1 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide animate-in fade-in slide-in-from-bottom-10 duration-500 ease-out motion-reduce:animate-none">
                 {title}
-            </motion.h2>
+            </h1>
             <div className="flex flex-col md:flex-row items-start gap-8 md:gap-10 md:flex-1 md:min-h-0">
                 {groups.length > 0 && (
                     <FilterColumn
@@ -346,7 +340,7 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
 
                 <div className="flex-1 w-full flex flex-col gap-6 md:self-stretch">
                     <div className="flex items-center justify-between pb-3 border-b border-light-grey/30 font-source-sans text-xs uppercase tracking-[0.2em]">
-                        <p className="text-dark-grey">
+                        <p className="text-dark-grey" aria-live="polite">
                             {pageCount > 1 && (
                                 <span className="hidden md:inline">
                                     {firstIndex + 1}–{firstIndex + shownProducts.length} of{" "}
@@ -402,18 +396,19 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
                                             setModalOpen(true);
                                         }}
                                     >
+                                        {/* The name below labels the card, so the photo has no alt. */}
                                         <ProductImage
                                             src={product.image}
-                                            alt={product.alt}
+                                            alt=""
                                             position={product.imagePosition}
                                         />
-                                        <p className="font-source-sans text-xs uppercase tracking-[0.2em] text-espacio-red">
+                                        <span className="font-source-sans text-xs uppercase tracking-[0.2em] text-espacio-red">
                                             {product.category}
-                                        </p>
+                                        </span>
                                         {/* One line from tablet up, so the photos in a row stay level. */}
-                                        <h3 className="font-montserrat text-sm md:text-base font-light md:truncate">
+                                        <span className="font-montserrat text-sm md:text-base font-light md:truncate">
                                             {product.name}
-                                        </h3>
+                                        </span>
                                     </button>
                                 </motion.li>
                             ))}

@@ -1,7 +1,12 @@
 import { cache } from "react";
 import defaults from "@/content/siteSettings.json";
 import { client } from "./sanity";
-import { resolveImage, type ContentImage, type ResolvedImage } from "./sanityImage";
+import {
+    resolveImage,
+    resolveShareImage,
+    type ContentImage,
+    type ResolvedImage,
+} from "./sanityImage";
 
 export type SocialPlatform = "instagram" | "facebook" | "linkedin" | "tiktok" | "youtube" | "x";
 export type SocialLink = { platform: SocialPlatform; url?: string };
@@ -84,7 +89,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
             ...content.consultation,
             image: resolveImage(content.consultation.image, 900),
         },
-        shareImage: resolveImage(content.shareImage),
+        shareImage: resolveShareImage(content.shareImage),
         keywords: content.keywords ?? [],
     };
 });

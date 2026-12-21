@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import clsx from "clsx";
 import {
+    bannerEnter,
     FadeIn,
     revealViewport,
     SlideDown,
@@ -25,7 +26,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
     const { tagline, values, careersBand, community, affiliations } = content;
 
     return (
-        <main className="w-full">
+        <div className="w-full">
             {/* Banner hero */}
             <div className="relative overflow-hidden">
                 <img
@@ -34,26 +35,16 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                     src={content.banner.src}
                     alt={content.banner.alt}
                 />
-                <motion.div
-                    className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding}`}
-                    initial={{ opacity: 0, x: -40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2, duration: 0.8 }}
-                >
+                <div className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding} ${bannerEnter}`}>
                     <h1 className="font-montserrat text-white text-4xl md:text-5xl tracking-tight leading-tight">
                         {content.title}
                     </h1>
-                </motion.div>
+                </div>
             </div>
 
             {/* Tagline */}
             <section className={`flex justify-center mt-10 lg:mt-14 ${pagePadding}`}>
-                <motion.div
-                    className="font-montserrat font-light tracking-wider flex flex-col gap-4 lg:gap-6 lg:w-2/3"
-                    initial={{ opacity: 0, y: -30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3, duration: 0.8 }}
-                >
+                <div className="font-montserrat font-light tracking-wider flex flex-col gap-4 lg:gap-6 lg:w-2/3 animate-in fade-in slide-in-from-top-8 duration-700 ease-out motion-reduce:animate-none">
                     <h2 className="text-2xl lg:text-4xl leading-tight">
                         <Lines text={tagline.heading} breakClass="lg:hidden" />
                     </h2>
@@ -62,7 +53,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                             {tagline.text}
                         </p>
                     )}
-                </motion.div>
+                </div>
             </section>
 
             {/* Company story */}
@@ -104,7 +95,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
             >
                 <motion.h2
                     variants={FadeIn}
-                    className="px-6 text-center font-montserrat text-white text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
+                    className="px-6 text-center font-montserrat text-charcoal text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
                 >
                     <Lines text={careersBand.heading} />
                 </motion.h2>
@@ -208,7 +199,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                     ))}
                 </ul>
             </section>
-        </main>
+        </div>
     );
 };
 

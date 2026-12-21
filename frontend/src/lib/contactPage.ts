@@ -29,5 +29,5 @@ export const getContactPage = cache(async (): Promise<ContactPage> => {
     const doc: ContactPageContent | null = await client.fetch(CONTACT_PAGE_QUERY);
     const content = doc?.title ? doc : (defaults as ContactPageContent);
 
-    return { ...content, image: resolveImage(content.image) };
+    return { ...content, image: resolveImage(content.image, 1600) };
 });

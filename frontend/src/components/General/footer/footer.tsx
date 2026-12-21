@@ -43,6 +43,7 @@ const Footer = ({
     footerTagline,
 }: FooterProps) => {
     const [emailUser, emailDomain] = email.split("@");
+    const linkedSocials = socialLinks.filter(({ url }) => url);
 
     const navLinks = [
         { label: "Home", href: "/" },
@@ -79,14 +80,14 @@ const Footer = ({
                         </p>
                         {/* Social icons */}
                         <div className="flex gap-5 justify-center">
-                            {socialLinks.map(({ platform, url }, i) => (
+                            {linkedSocials.map(({ platform, url }, i) => (
                                 <a
                                     key={`${platform}-${i}`}
-                                    href={url ?? "#"}
-                                    aria-label={socialIcons[platform].label}
+                                    href={url}
+                                    aria-label={`${socialIcons[platform].label} (opens in a new tab)`}
                                     className="text-slate-400 hover:text-white transition-colors duration-200 text-xl"
-                                    target={url ? "_blank" : undefined}
-                                    rel={url ? "noopener noreferrer" : undefined}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     <FontAwesomeIcon icon={socialIcons[platform].icon} />
                                 </a>
@@ -165,11 +166,11 @@ const Footer = ({
 
                 {/* Bottom bar */}
                 <div className="border-t border-white/10 px-6 py-5 md:px-12 xl:px-24 2xl:px-36 flex flex-col sm:flex-row justify-between items-center gap-2">
-                    <p className="font-source-sans text-slate-500 text-xs">
+                    <p className="font-source-sans text-slate-400 text-xs">
                         © {new Date().getFullYear()} Espacio Diseño, Inc. All rights reserved.
                     </p>
                     {footerTagline && (
-                        <p className="font-source-sans text-slate-500 text-xs">{footerTagline}</p>
+                        <p className="font-source-sans text-slate-400 text-xs">{footerTagline}</p>
                     )}
                 </div>
             </motion.div>

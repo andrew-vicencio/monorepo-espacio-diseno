@@ -1,0 +1,6 @@
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Cloudflare garbles the "&" in photo addresses, so browsers download banners twice.
+/*
+  ! Link

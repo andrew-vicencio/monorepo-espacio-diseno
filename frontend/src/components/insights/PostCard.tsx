@@ -21,7 +21,7 @@ export const PostImage = ({ post, className }: { post: Post; className?: string 
 export const PostDate = ({ date, className }: { date: string; className?: string }) => (
     <time
         dateTime={date}
-        className={clsx("font-source-sans text-sm text-light-grey tracking-wide", className)}
+        className={clsx("font-source-sans text-sm text-mid-grey tracking-wide", className)}
     >
         {formatDate(date)}
     </time>

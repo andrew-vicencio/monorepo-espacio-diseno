@@ -30,6 +30,8 @@ const useMenuState = ({ url, submenus = [] }: IMenu) => {
     return {
         isActive: (url !== undefined && isCurrent(url)) || currentSub !== undefined,
         currentSub,
+        // An article sits in the Insights section, but isn't the Insights page itself.
+        ariaCurrent: pathname === (currentSub?.url ?? url) ? ("page" as const) : true,
     };
 };
 
@@ -50,7 +52,7 @@ const Caret = ({ active, open = false }: { active: boolean; open?: boolean }) =>
         icon={faCaretDown}
         className={clsx(
             "text-xs transition-[color,transform] duration-300",
-            active ? "text-espacio-red" : "text-light-grey",
+            active ? "text-espacio-red" : "text-mid-grey",
             open && "rotate-180",
         )}
     />
@@ -59,11 +61,15 @@ const Caret = ({ active, open = false }: { active: boolean; open?: boolean }) =>
 // Desktop: submenus open in a floating dropdown.
 const NavMenu = ({ menu }: { menu: IMenu }) => {
     const { name, submenus, url } = menu;
-    const { isActive, currentSub } = useMenuState(menu);
+    const { isActive, currentSub, ariaCurrent } = useMenuState(menu);
 
     if (!submenus) {
         return url ? (
-            <Link href={url} className={clsx("py-1", menuClass(isActive))}>
+            <Link
+                href={url}
+                aria-current={isActive ? ariaCurrent : undefined}
+                className={clsx("py-1", menuClass(isActive))}
+            >
                 {name}
             </Link>
         ) : null;
@@ -71,7 +77,10 @@ const NavMenu = ({ menu }: { menu: IMenu }) => {
 
     return (
         <Popover className="relative">
-            <PopoverButton className={clsx("flex items-center gap-1 py-1", menuClass(isActive))}>
+            <PopoverButton
+                aria-current={isActive || undefined}
+                className={clsx("flex items-center gap-1 py-1", menuClass(isActive))}
+            >
                 {name}
                 <Caret active={isActive} />
             </PopoverButton>
@@ -89,6 +98,7 @@ const NavMenu = ({ menu }: { menu: IMenu }) => {
                                 {/* Closes the dropdown too, since moving between pages doesn't. */}
                                 <Link
                                     href={sub.url}
+                                    aria-current={sub === currentSub ? ariaCurrent : undefined}
                                     className={submenuClass(sub === currentSub)}
                                     onClick={() => close()}
                                 >
@@ -108,12 +118,13 @@ const panelTiming = { duration: 0.25, ease: "easeOut" } as const;
 // Phones: submenus expand inline, and the current page's section starts open.
 export const MobileNavMenu = ({ menu, onNavigate }: { menu: IMenu; onNavigate: () => void }) => {
     const { name, submenus, url } = menu;
-    const { isActive, currentSub } = useMenuState(menu);
+    const { isActive, currentSub, ariaCurrent } = useMenuState(menu);
 
     if (!submenus) {
         return url ? (
             <Link
                 href={url}
+                aria-current={isActive ? ariaCurrent : undefined}
                 className={clsx("block py-2", menuClass(isActive))}
                 onClick={onNavigate}
             >
@@ -127,6 +138,7 @@ export const MobileNavMenu = ({ menu, onNavigate }: { menu: IMenu; onNavigate: (
             {({ open }) => (
                 <>
                     <DisclosureButton
+                        aria-current={isActive || undefined}
                         className={clsx(
                             "w-full flex items-center justify-between py-2",
                             menuClass(isActive),
@@ -151,6 +163,9 @@ export const MobileNavMenu = ({ menu, onNavigate }: { menu: IMenu; onNavigate: (
                                         <li key={sub.url}>
                                             <Link
                                                 href={sub.url}
+                                                aria-current={
+                                                    sub === currentSub ? ariaCurrent : undefined
+                                                }
                                                 className={submenuClass(sub === currentSub)}
                                                 onClick={onNavigate}
                                             >

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
+    bannerEnter,
     FadeIn,
     revealViewport,
     SlideUp,
@@ -34,13 +35,8 @@ type CareersViewProps = { content: CareersPage; values: AboutPage["values"]; ema
 const CareersView = ({ content, values, email }: CareersViewProps) => {
     const { title, heroImage, team, culture, joinBand, benefits, positions } = content;
 
-    const scrollToPositions = (event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault();
-        document.getElementById("open-positions")?.scrollIntoView({ behavior: "smooth" });
-    };
-
     return (
-        <main className="w-full">
+        <div className="w-full">
             {/* Banner hero */}
             <div className="relative overflow-hidden">
                 <img
@@ -49,16 +45,11 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                     src={heroImage.src}
                     alt={heroImage.alt}
                 />
-                <motion.div
-                    className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding}`}
-                    initial={{ opacity: 0, x: -40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2, duration: 0.8 }}
-                >
+                <div className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding} ${bannerEnter}`}>
                     <h1 className="font-montserrat text-white text-4xl md:text-5xl tracking-tight leading-tight">
                         {title}
                     </h1>
-                </motion.div>
+                </div>
             </div>
 
             {/* Company Values */}
@@ -101,14 +92,13 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                 <motion.h2
                     id="join-heading"
                     variants={FadeIn}
-                    className="px-6 text-center font-montserrat text-white text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
+                    className="px-6 text-center font-montserrat text-charcoal text-3xl md:text-4xl lg:text-5xl font-light leading-tight"
                 >
                     <Lines text={joinBand.heading} />
                 </motion.h2>
                 <motion.div variants={SlideUp}>
                     <a
                         href="#open-positions"
-                        onClick={scrollToPositions}
                         className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-white hover:text-espacio-red transition-colors duration-200"
                     >
                         {joinBand.buttonLabel}
@@ -177,11 +167,13 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                                         <span className="flex-1 font-montserrat text-lg group-hover:text-espacio-red transition-colors">
                                             {title}
                                         </span>
-                                        <span className="sm:w-48 font-source-sans text-sm text-light-grey">
+                                        <span className="sm:w-48 font-source-sans text-sm text-mid-grey">
                                             {department}
                                         </span>
                                         <span className="font-source-sans text-sm font-semibold text-espacio-red">
-                                            {board ? `View on ${board}` : "View job"} ↗
+                                            {board ? `View on ${board}` : "View job"}{" "}
+                                            <span aria-hidden>↗</span>
+                                            <span className="sr-only">(opens in a new tab)</span>
                                         </span>
                                     </a>
                                 </li>
@@ -201,7 +193,7 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                     </p>
                 )}
             </section>
-        </main>
+        </div>
     );
 };
 

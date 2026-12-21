@@ -1,24 +1,25 @@
 "use client";
 
-import React, { useState } from "react";
-import { Input, Field, Textarea, Fieldset, Button, Select } from "@headlessui/react";
+import React, { useEffect, useRef, useState } from "react";
+import { Input, Field, Label, Textarea, Fieldset, Button, Select } from "@headlessui/react";
 import clsx from "clsx";
 import { slugify } from "@/utils/utils";
 import { useContactFormText } from "./ContactFormText";
 
-interface ContactFormProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ContactFormProps {
     primary?: boolean;
     secondary?: boolean;
-    close?: () => void;
+    // When set, the parent confirms the send (the pop-up's toast) instead of the inline message.
+    onSent?: () => void;
 }
 
 type SubmitState = "idle" | "loading" | "success" | "error";
 
 const inputBase = clsx(
     "mt-1 block w-full rounded-md py-2.5 px-3.5 text-sm",
-    "bg-white text-dark-grey placeholder:text-light-grey",
-    "border border-slate-200",
-    "focus:outline-none focus:ring-2 focus:ring-espacio-green/50 focus:border-espacio-green",
+    "bg-white text-dark-grey placeholder:text-mid-grey",
+    "border border-mid-grey/80",
+    "focus:outline-none focus:ring-2 focus:ring-espacio-green focus:border-black",
     "transition-colors duration-150",
 );
 
@@ -33,14 +34,19 @@ const fieldLabels: Record<string, string> = {
 };
 
 const ContactForm: React.FC<ContactFormProps> = ({
-    close,
+    onSent,
     primary = false,
     secondary = false,
-    ...props
 }) => {
     const text = useContactFormText();
     const [submitState, setSubmitState] = useState<SubmitState>("idle");
     const [errorMessage, setErrorMessage] = useState<string>("");
+    const thankYouRef = useRef<HTMLDivElement>(null);
+
+    // The form it replaces had focus, so focus moves to the message and screen readers read it.
+    useEffect(() => {
+        if (submitState === "success") thankYouRef.current?.focus();
+    }, [submitState]);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -73,9 +79,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
             );
 
             if (res.ok) {
-                setSubmitState("success");
                 form.reset();
-                if (close) close();
+                setSubmitState(onSent ? "idle" : "success");
+                onSent?.();
             } else {
                 const json = (await res.json()) as {
                     errors?: { field?: string; message: string }[];
@@ -99,12 +105,16 @@ const ContactForm: React.FC<ContactFormProps> = ({
 
     if (submitState === "success") {
         return (
-            <div className="rounded-lg border border-espacio-green/30 bg-iced-green px-6 py-8 text-center">
+            <div
+                ref={thankYouRef}
+                tabIndex={-1}
+                className="rounded-lg border border-espacio-green/30 bg-iced-green px-6 py-8 text-center focus:outline-none"
+            >
                 <p className="font-montserrat text-lg font-light text-dark-grey">
                     {text.thankYouHeading}
                 </p>
                 {text.thankYouText && (
-                    <p className="mt-2 font-source-sans text-sm text-dark-grey/80">
+                    <p className="mt-2 font-source-sans text-sm text-dark-grey">
                         {text.thankYouText}
                     </p>
                 )}
@@ -115,6 +125,8 @@ const ContactForm: React.FC<ContactFormProps> = ({
     return (
         <form onSubmit={handleSubmit}>
             <Fieldset className="flex flex-col gap-4">
+                <p className="font-source-sans text-sm">Fields marked * are required.</p>
+
                 <input
                     type="text"
                     name="_gotcha"
@@ -127,11 +139,12 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Name row */}
                 <div className="grid grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             First Name *
-                        </label>
+                        </Label>
                         <Input
                             name="firstName"
+                            autoComplete="given-name"
                             aria-required
                             required
                             disabled={submitState === "loading"}
@@ -140,11 +153,12 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Last Name *
-                        </label>
+                        </Label>
                         <Input
                             name="lastName"
+                            autoComplete="family-name"
                             aria-required
                             required
                             disabled={submitState === "loading"}
@@ -157,13 +171,14 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Email + phone row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Email *
-                        </label>
+                        </Label>
                         <Input
                             aria-required
                             required
                             name="Email"
+                            autoComplete="email"
                             type="email"
                             disabled={submitState === "loading"}
                             className={inputBase}
@@ -171,13 +186,14 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Phone *
-                        </label>
+                        </Label>
                         <Input
                             aria-required
                             required
                             name="phone"
+                            autoComplete="tel"
                             type="tel"
                             disabled={submitState === "loading"}
                             className={inputBase}
@@ -189,20 +205,21 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {/* Company + referral row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             Company
-                        </label>
+                        </Label>
                         <Input
                             name="company"
+                            autoComplete="organization"
                             disabled={submitState === "loading"}
                             className={inputBase}
                             placeholder="Your company"
                         />
                     </Field>
                     <Field>
-                        <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                        <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                             How did you hear about us?
-                        </label>
+                        </Label>
                         <Select
                             name="referral"
                             disabled={submitState === "loading"}
@@ -220,9 +237,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
 
                 {/* Message */}
                 <Field>
-                    <label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current opacity-70 mb-1 block">
+                    <Label className="font-source-sans text-xs font-semibold uppercase tracking-wider text-current mb-1 block">
                         Message *
-                    </label>
+                    </Label>
                     <Textarea
                         aria-required
                         required

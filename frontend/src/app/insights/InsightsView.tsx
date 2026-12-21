@@ -7,6 +7,7 @@ import type { Post } from "@/data/types";
 import type { InsightsPage } from "@/lib/insightsPage";
 import PostCard, { PostDate, PostImage, postUrl } from "@/components/insights/PostCard";
 import {
+    bannerEnter,
     FadeIn,
     revealViewport,
     SlideUp,
@@ -28,19 +29,14 @@ const InsightsView = ({ insights, content }: { insights: Post[]; content: Insigh
                     src={content.banner.src}
                     alt=""
                 />
-                <motion.div
-                    className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding}`}
-                    initial={{ opacity: 0, x: -40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2, duration: 0.8 }}
-                >
+                <div className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding} ${bannerEnter}`}>
                     <h1 className="font-montserrat text-white text-4xl md:text-5xl tracking-tight leading-tight">
                         {content.title}
                     </h1>
-                </motion.div>
+                </div>
             </div>
 
-            <main className={`flex flex-col gap-12 lg:gap-16 py-12 lg:py-16 ${pagePadding}`}>
+            <div className={`flex flex-col gap-12 lg:gap-16 py-12 lg:py-16 ${pagePadding}`}>
                 {/* The newest post leads as a wide row. */}
                 {latest && (
                     <motion.article
@@ -82,7 +78,7 @@ const InsightsView = ({ insights, content }: { insights: Post[]; content: Insigh
                         ))}
                     </motion.ul>
                 )}
-            </main>
+            </div>
         </>
     );
 };
