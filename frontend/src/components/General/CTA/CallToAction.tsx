@@ -2,15 +2,23 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { revealViewport, SlideLeft, SlideRight, Stagger } from "@/components/animations/animations";
 import type { Consultation } from "@/lib/siteSettings";
 
 import { Description, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import ContactForm from "../contact-form/index";
+import { useContactFormText } from "../contact-form/ContactFormText";
 
 const CallToAction = ({ consultation }: { consultation: Consultation }) => {
     const { eyebrow, heading, text, buttonLabel, image, formTitle, formText } = consultation;
-    let [open, setIsOpen] = useState(false);
+    const { thankYouHeading, thankYouText } = useContactFormText();
+    const [open, setIsOpen] = useState(false);
+
+    const confirmSent = () => {
+        setIsOpen(false);
+        toast.success(thankYouHeading, { description: thankYouText });
+    };
 
     return (
         <>
@@ -67,8 +75,9 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
             </motion.section>
 
             <Dialog open={open} onClose={() => setIsOpen(false)} className="relative z-50">
-                <div className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <DialogPanel className="w-full max-w-2xl space-y-6 bg-espacio-red p-6 py-10 md:p-12 text-white rounded-2xl shadow-2xl">
+                {/* Full screen on phones; from tablets up, a card that scrolls inside itself on short screens. */}
+                <div className="fixed inset-0 flex md:items-center md:justify-center md:p-6 bg-black/60 backdrop-blur-sm">
+                    <DialogPanel className="w-full h-full overflow-y-auto overscroll-contain space-y-6 bg-espacio-red p-6 pt-8 text-white shadow-2xl md:h-auto md:max-h-full md:max-w-2xl md:p-12 md:rounded-2xl">
                         <div className="flex justify-between items-start">
                             <div>
                                 <DialogTitle className="font-montserrat font-bold text-2xl md:text-4xl uppercase">
@@ -88,7 +97,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
                                 ×
                             </button>
                         </div>
-                        <ContactForm secondary close={() => setIsOpen(false)} />
+                        <ContactForm secondary onSent={confirmSent} />
                     </DialogPanel>
                 </div>
             </Dialog>

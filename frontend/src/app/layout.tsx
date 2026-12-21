@@ -4,6 +4,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import NavBar from "@/components/General/nav/navbar";
 import Footer from "@/components/General/footer/footer";
 import UpButton from "@/components/General/UpButton";
+import { Toaster } from "@/components/ui/sonner";
 import { ContactFormTextProvider } from "@/components/General/contact-form/ContactFormText";
 import { getCategoryPages } from "@/lib/products";
 import { getSiteSettings } from "@/lib/siteSettings";
@@ -132,6 +133,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     footerTagline={footerTagline}
                 />
                 <UpButton />
+                {/* On phones it sits above the up button */}
+                <Toaster
+                    theme="light"
+                    position="bottom-right"
+                    duration={8000}
+                    closeButton
+                    mobileOffset={{ bottom: 88 }}
+                    style={{ fontFamily: "var(--font-source-sans)" }}
+                />
             </body>
         </html>
     );

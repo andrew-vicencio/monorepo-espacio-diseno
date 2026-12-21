@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Input, Field, Textarea, Fieldset, Button, Select } from "@headlessui/react";
 import clsx from "clsx";
 import { slugify } from "@/utils/utils";
@@ -9,7 +9,8 @@ import { useContactFormText } from "./ContactFormText";
 interface ContactFormProps extends React.HTMLAttributes<HTMLDivElement> {
     primary?: boolean;
     secondary?: boolean;
-    close?: () => void;
+    // When set, the parent confirms the send (the pop-up's toast) instead of the inline message.
+    onSent?: () => void;
 }
 
 type SubmitState = "idle" | "loading" | "success" | "error";
@@ -33,7 +34,7 @@ const fieldLabels: Record<string, string> = {
 };
 
 const ContactForm: React.FC<ContactFormProps> = ({
-    close,
+    onSent,
     primary = false,
     secondary = false,
     ...props
@@ -41,6 +42,12 @@ const ContactForm: React.FC<ContactFormProps> = ({
     const text = useContactFormText();
     const [submitState, setSubmitState] = useState<SubmitState>("idle");
     const [errorMessage, setErrorMessage] = useState<string>("");
+    const thankYouRef = useRef<HTMLDivElement>(null);
+
+    // The form it replaces had focus, so focus moves to the message and screen readers read it.
+    useEffect(() => {
+        if (submitState === "success") thankYouRef.current?.focus();
+    }, [submitState]);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -73,9 +80,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
             );
 
             if (res.ok) {
-                setSubmitState("success");
                 form.reset();
-                if (close) close();
+                setSubmitState(onSent ? "idle" : "success");
+                onSent?.();
             } else {
                 const json = (await res.json()) as {
                     errors?: { field?: string; message: string }[];
@@ -99,7 +106,11 @@ const ContactForm: React.FC<ContactFormProps> = ({
 
     if (submitState === "success") {
         return (
-            <div className="rounded-lg border border-espacio-green/30 bg-iced-green px-6 py-8 text-center">
+            <div
+                ref={thankYouRef}
+                tabIndex={-1}
+                className="rounded-lg border border-espacio-green/30 bg-iced-green px-6 py-8 text-center focus:outline-none"
+            >
                 <p className="font-montserrat text-lg font-light text-dark-grey">
                     {text.thankYouHeading}
                 </p>
