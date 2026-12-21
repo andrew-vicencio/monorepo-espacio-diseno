@@ -326,7 +326,7 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
             className="flex flex-col gap-10 px-6 md:px-12 xl:px-24 2xl:px-36 scroll-mt-28 md:h-[max(calc(100svh-8.5rem),30rem)]"
             aria-label={title}
         >
-            <motion.h2
+            <motion.h1
                 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide"
                 variants={SlideUp}
                 initial="hidden"
@@ -334,7 +334,7 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
                 viewport={revealViewport}
             >
                 {title}
-            </motion.h2>
+            </motion.h1>
             <div className="flex flex-col md:flex-row items-start gap-8 md:gap-10 md:flex-1 md:min-h-0">
                 {groups.length > 0 && (
                     <FilterColumn
