@@ -126,6 +126,8 @@ const ContactForm: React.FC<ContactFormProps> = ({
     return (
         <form onSubmit={handleSubmit}>
             <Fieldset className="flex flex-col gap-4">
+                <p className="font-source-sans text-sm">Fields marked * are required.</p>
+
                 <input
                     type="text"
                     name="_gotcha"
@@ -143,6 +145,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         </label>
                         <Input
                             name="firstName"
+                            autoComplete="given-name"
                             aria-required
                             required
                             disabled={submitState === "loading"}
@@ -156,6 +159,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         </label>
                         <Input
                             name="lastName"
+                            autoComplete="family-name"
                             aria-required
                             required
                             disabled={submitState === "loading"}
@@ -175,6 +179,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                             aria-required
                             required
                             name="Email"
+                            autoComplete="email"
                             type="email"
                             disabled={submitState === "loading"}
                             className={inputBase}
@@ -189,6 +194,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                             aria-required
                             required
                             name="phone"
+                            autoComplete="tel"
                             type="tel"
                             disabled={submitState === "loading"}
                             className={inputBase}
@@ -205,6 +211,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         </label>
                         <Input
                             name="company"
+                            autoComplete="organization"
                             disabled={submitState === "loading"}
                             className={inputBase}
                             placeholder="Your company"

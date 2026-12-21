@@ -34,11 +34,6 @@ type CareersViewProps = { content: CareersPage; values: AboutPage["values"]; ema
 const CareersView = ({ content, values, email }: CareersViewProps) => {
     const { title, heroImage, team, culture, joinBand, benefits, positions } = content;
 
-    const scrollToPositions = (event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault();
-        document.getElementById("open-positions")?.scrollIntoView({ behavior: "smooth" });
-    };
-
     return (
         <main className="w-full">
             {/* Banner hero */}
@@ -108,7 +103,6 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                 <motion.div variants={SlideUp}>
                     <a
                         href="#open-positions"
-                        onClick={scrollToPositions}
                         className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-white hover:text-espacio-red transition-colors duration-200"
                     >
                         {joinBand.buttonLabel}

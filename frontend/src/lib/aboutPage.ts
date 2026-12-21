@@ -104,7 +104,8 @@ export const getAboutPage = cache(async (): Promise<AboutPage> => {
             title: content.affiliations.title,
             items: (content.affiliations.items ?? []).map(({ logo, ...affiliation }) => ({
                 ...affiliation,
-                logo: resolveImage(withAlt(logo, `${affiliation.name} logo`)),
+                // The name is the heading right below, so screen readers skip the logo.
+                logo: resolveImage(withAlt(logo, "")),
             })),
         },
     };

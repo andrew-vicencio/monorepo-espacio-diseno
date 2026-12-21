@@ -346,7 +346,7 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
 
                 <div className="flex-1 w-full flex flex-col gap-6 md:self-stretch">
                     <div className="flex items-center justify-between pb-3 border-b border-light-grey/30 font-source-sans text-xs uppercase tracking-[0.2em]">
-                        <p className="text-dark-grey">
+                        <p className="text-dark-grey" aria-live="polite">
                             {pageCount > 1 && (
                                 <span className="hidden md:inline">
                                     {firstIndex + 1}–{firstIndex + shownProducts.length} of{" "}
@@ -402,18 +402,19 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
                                             setModalOpen(true);
                                         }}
                                     >
+                                        {/* The name below labels the card, so the photo has no alt. */}
                                         <ProductImage
                                             src={product.image}
-                                            alt={product.alt}
+                                            alt=""
                                             position={product.imagePosition}
                                         />
-                                        <p className="font-source-sans text-xs uppercase tracking-[0.2em] text-espacio-red">
+                                        <span className="font-source-sans text-xs uppercase tracking-[0.2em] text-espacio-red">
                                             {product.category}
-                                        </p>
+                                        </span>
                                         {/* One line from tablet up, so the photos in a row stay level. */}
-                                        <h3 className="font-montserrat text-sm md:text-base font-light md:truncate">
+                                        <span className="font-montserrat text-sm md:text-base font-light md:truncate">
                                             {product.name}
-                                        </h3>
+                                        </span>
                                     </button>
                                 </motion.li>
                             ))}

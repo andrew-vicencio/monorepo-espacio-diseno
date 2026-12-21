@@ -22,7 +22,9 @@
 }
 
 .project-slideshow:hover .swiper-button-prev,
-.project-slideshow:hover .swiper-button-next {
+.project-slideshow:hover .swiper-button-next,
+.project-slideshow:focus-within .swiper-button-prev,
+.project-slideshow:focus-within .swiper-button-next {
     opacity: 1;
 }
 
