@@ -10,7 +10,7 @@ interface LongRoundedCardProps {
 
 // The title's link stretches over the whole card, so the link's name is just the title.
 const LongRoundedCard = ({ title, image, href }: LongRoundedCardProps) => (
-    <div className="relative isolate flex h-[60vh] flex-col justify-end md:rounded-xl overflow-hidden shadow-lg bg-dark-grey group has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-espacio-red has-[:focus-visible]:ring-offset-2">
+    <div className="relative isolate flex h-56 md:h-[60vh] flex-col justify-end rounded-xl overflow-hidden shadow-lg bg-dark-grey group has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-espacio-red has-[:focus-visible]:ring-offset-2">
         {image && (
             <img
                 src={image.src}
@@ -28,8 +28,8 @@ const LongRoundedCard = ({ title, image, href }: LongRoundedCardProps) => (
                     "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 75%)",
             }}
         />
-        <div className="p-6 pb-8">
-            <h3 className="font-montserrat text-xl text-white font-medium leading-snug">
+        <div className="p-4 md:p-6 md:pb-8">
+            <h3 className="font-montserrat text-base md:text-xl text-white font-medium leading-snug">
                 <Link href={href} className="outline-none after:absolute after:inset-0">
                     {title}
                 </Link>

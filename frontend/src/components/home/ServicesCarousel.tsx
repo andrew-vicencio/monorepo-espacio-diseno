@@ -15,8 +15,8 @@ interface ServicesCarouselProps {
 }
 
 const ServicesCarousel = ({ section, services }: ServicesCarouselProps) => {
-    // Matches the grid's md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5.
-    const columns = useColumnCount({ base: 1, md: 2, lg: 3, xl: 5 });
+    // Matches the grid's grid-cols-2 lg:grid-cols-3 xl:grid-cols-5.
+    const columns = useColumnCount({ base: 2, lg: 3, xl: 5 });
 
     const { eyebrow, title, allServices } = section;
 
@@ -34,7 +34,7 @@ const ServicesCarousel = ({ section, services }: ServicesCarouselProps) => {
             <Link
                 key="all-services"
                 href="/services"
-                className="flex h-[60vh] flex-col justify-end md:rounded-xl bg-espacio-red p-6 pb-8 shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-espacio-red focus-visible:ring-offset-2"
+                className="flex h-56 md:h-[60vh] flex-col justify-end rounded-xl bg-espacio-red p-4 md:p-6 md:pb-8 shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-espacio-red focus-visible:ring-offset-2"
             >
                 {/* Bold, so white on the brand red (4.4:1) counts as large text. */}
                 <h3 className="font-montserrat text-xl text-white font-bold leading-snug">
@@ -82,11 +82,12 @@ const ServicesCarousel = ({ section, services }: ServicesCarouselProps) => {
                     </Link>
                 )}
             </motion.div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 xl:grid-cols-5 xl:gap-6">
+            <div className="grid grid-cols-2 gap-3 px-6 md:gap-6 md:px-0 lg:grid-cols-3 lg:gap-8 xl:grid-cols-5 xl:gap-6">
                 {cards.map((card, i) => (
                     // Own trigger per card; cards in the same row stagger left to right.
                     <motion.div
                         key={i}
+                        className="max-md:odd:last:col-span-2"
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={revealViewport}
