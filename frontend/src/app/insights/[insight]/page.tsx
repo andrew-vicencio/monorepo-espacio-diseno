@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { bannerEnter } from "@/components/animations/animations";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getInsights } from "@/lib/posts";
@@ -124,7 +125,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                             }}
                         />
                         <div
-                            className={`absolute inset-0 flex flex-col items-start gap-4 pt-12 md:pt-20 ${pagePadding} animate-in fade-in slide-in-from-left-10 duration-700`}
+                            className={`absolute inset-0 flex flex-col items-start gap-4 pt-12 md:pt-20 ${pagePadding} ${bannerEnter}`}
                         >
                             <Link
                                 href="/insights"

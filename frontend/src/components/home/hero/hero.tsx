@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import "./styles.css";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import type { HomeHero } from "@/lib/homePage";
 
@@ -20,12 +19,7 @@ const HeroComponent = ({ hero }: { hero: HomeHero }) => {
                 <div className="hero-scrim absolute inset-0" />
 
                 {/* Hero content */}
-                <motion.div
-                    className="absolute inset-0 flex flex-col justify-end pb-12 px-6 md:px-12 xl:px-24 2xl:px-36 lg:pb-20"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
-                >
+                <div className="absolute inset-0 flex flex-col justify-end pb-12 px-6 md:px-12 xl:px-24 2xl:px-36 lg:pb-20 animate-in fade-in slide-in-from-bottom-8 duration-500 ease-out motion-reduce:animate-none">
                     <div className="max-w-2xl">
                         {eyebrow && (
                             <p className="font-source-sans text-espacio-green uppercase tracking-[0.25em] text-sm md:text-base font-semibold mb-3">
@@ -68,7 +62,7 @@ const HeroComponent = ({ hero }: { hero: HomeHero }) => {
                             )}
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </div>
     );

@@ -8,7 +8,7 @@ import {
     faArrowUpShortWide,
     faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
-import { FadeIn, revealViewport, SlideUp } from "@/components/animations/animations";
+import { FadeIn, revealViewport } from "@/components/animations/animations";
 import ProductModal from "./ProductModal";
 
 export type ProductCard = {
@@ -326,15 +326,9 @@ const ProductCatalogue = ({ title, products, groups }: ProductCatalogueProps) =>
             className="flex flex-col gap-10 px-6 md:px-12 xl:px-24 2xl:px-36 scroll-mt-28 md:h-[max(calc(100svh-8.5rem),30rem)]"
             aria-label={title}
         >
-            <motion.h1
-                className="font-montserrat font-light text-3xl md:text-4xl tracking-wide"
-                variants={SlideUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={revealViewport}
-            >
+            <h1 className="font-montserrat font-light text-3xl md:text-4xl tracking-wide animate-in fade-in slide-in-from-bottom-10 duration-500 ease-out motion-reduce:animate-none">
                 {title}
-            </motion.h1>
+            </h1>
             <div className="flex flex-col md:flex-row items-start gap-8 md:gap-10 md:flex-1 md:min-h-0">
                 {groups.length > 0 && (
                     <FilterColumn

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
+    bannerEnter,
     FadeIn,
     revealViewport,
     SlideUp,
@@ -44,16 +45,11 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                     src={heroImage.src}
                     alt={heroImage.alt}
                 />
-                <motion.div
-                    className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding}`}
-                    initial={{ opacity: 0, x: -40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2, duration: 0.8 }}
-                >
+                <div className={`absolute inset-0 pt-12 md:pt-20 ${pagePadding} ${bannerEnter}`}>
                     <h1 className="font-montserrat text-white text-4xl md:text-5xl tracking-tight leading-tight">
                         {title}
                     </h1>
-                </motion.div>
+                </div>
             </div>
 
             {/* Company Values */}
