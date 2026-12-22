@@ -7,6 +7,7 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 import type { SectionHeading } from "@/lib/homePage";
 import PauseButton from "@/components/General/PauseButton";
+import ClientLogoSlider from "./ClientLogoSlider";
 
 type SanityClient = {
     _id: string;
@@ -73,7 +74,10 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
                         className="w-10 h-10 border border-slate-300"
                     />
                 </motion.div>
-                <motion.div variants={SlideLeft} className="relative overflow-hidden">
+                <motion.div
+                    variants={SlideLeft}
+                    className="relative overflow-hidden motion-reduce:hidden"
+                >
                     <div
                         className="pointer-events-none absolute inset-y-0 left-0 w-16 z-10"
                         style={{ background: "linear-gradient(to right, white, transparent)" }}
@@ -84,7 +88,7 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
                     />
                     {/* Two copies of the logos; the loop scrolls by one copy (-50%) */}
                     <div
-                        className="flex w-max items-center animate-marquee md:[animation-duration:60s] motion-reduce:animate-none"
+                        className="flex w-max items-center animate-marquee md:[animation-duration:60s]"
                         style={{ animationPlayState: paused ? "paused" : "running" }}
                     >
                         {[0, 1].map((copy) =>
@@ -107,6 +111,8 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
                         )}
                     </div>
                 </motion.div>
+                {/* Replaces the moving row when animations are turned off */}
+                <ClientLogoSlider items={items} className="hidden motion-reduce:flex" />
             </div>
         </motion.section>
     );
