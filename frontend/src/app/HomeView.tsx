@@ -8,8 +8,8 @@ import {
     SlideRight,
     SlideLeft,
     SlideDown,
-    revealFrom,
     revealViewport,
+    slowly,
 } from "@/components/animations/animations";
 import Link from "next/link";
 import type { SanityImageSource } from "@sanity/image-url";
@@ -41,6 +41,12 @@ type SanityProductCategory = {
     image?: SanityImage;
 };
 
+const slowFadeIn = slowly(FadeIn);
+const slowSlideDown = slowly(SlideDown);
+const slowSlideUp = slowly(SlideUp);
+const slowSlideLeft = slowly(SlideLeft);
+const slowSlideRight = slowly(SlideRight);
+
 interface HomeViewProps {
     content: HomePage;
     clients?: SanityClient[];
@@ -70,11 +76,11 @@ export default function HomeView({
                     aria-label="About Espacio Diseño"
                     initial="hidden"
                     whileInView="visible"
-                    variants={FadeIn}
-                    viewport={revealFrom(35)}
+                    variants={slowFadeIn}
+                    viewport={revealViewport}
                 >
                     <motion.div className="flex flex-col justify-center gap-8 px-6 md:px-12 lg:px-0 lg:w-1/2 lg:gap-12">
-                        <motion.div variants={SlideDown}>
+                        <motion.div variants={slowSlideDown}>
                             {intro.eyebrow && (
                                 <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-4">
                                     {intro.eyebrow}
@@ -84,7 +90,10 @@ export default function HomeView({
                                 {intro.heading}
                             </h2>
                         </motion.div>
-                        <motion.div variants={SlideUp} className="flex flex-col sm:flex-row gap-4">
+                        <motion.div
+                            variants={slowSlideUp}
+                            className="flex flex-col sm:flex-row gap-4"
+                        >
                             <Link
                                 href={intro.primaryButton.href}
                                 className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
@@ -103,7 +112,7 @@ export default function HomeView({
                     </motion.div>
                     <motion.div
                         className="hidden lg:block flex-1 relative min-h-[50vh] bg-top bg-cover rounded-tl-xl rounded-tr-[90px] rounded-br-xl rounded-bl-[90px] overflow-hidden"
-                        variants={SlideLeft}
+                        variants={slowSlideLeft}
                     >
                         <img
                             src={content.breakImage1.src}
@@ -139,12 +148,12 @@ export default function HomeView({
                     aria-label="Our commitment"
                     initial="hidden"
                     whileInView="visible"
-                    viewport={revealFrom(35)}
-                    variants={FadeIn}
+                    viewport={revealViewport}
+                    variants={slowFadeIn}
                 >
                     <motion.div
                         className="flex flex-col justify-center gap-8 px-6 md:px-12 lg:px-0 lg:w-1/2 lg:gap-12 lg:order-2"
-                        variants={SlideDown}
+                        variants={slowSlideDown}
                     >
                         <div>
                             {commitment.eyebrow && (
@@ -156,7 +165,7 @@ export default function HomeView({
                                 {commitment.heading}
                             </h2>
                         </div>
-                        <motion.div variants={SlideUp}>
+                        <motion.div variants={slowSlideUp}>
                             <Link
                                 href={commitment.button.href}
                                 className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
@@ -167,7 +176,7 @@ export default function HomeView({
                     </motion.div>
                     <motion.div
                         className="hidden lg:block flex-1 relative min-h-[50vh] bg-top bg-cover rounded-tl-xl rounded-tr-[90px] rounded-br-xl rounded-bl-[90px] overflow-hidden lg:order-1"
-                        variants={SlideRight}
+                        variants={slowSlideRight}
                     >
                         <img
                             src={content.breakImage2.src}

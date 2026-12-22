@@ -26,7 +26,7 @@ const RenderSection = ({ images }: { images: ResolvedImage[] }) => {
                         variants={itemVariant}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={revealFrom(5)}
+                        viewport={revealFrom(5, 10)}
                     >
                         <img src={src} alt={alt} className="opacity-95" loading="lazy" />
                     </motion.div>

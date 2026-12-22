@@ -1,6 +1,12 @@
-import { easeIn, easeOut, type UseInViewOptions, Variants } from "framer-motion";
+import {
+    easeIn,
+    easeOut,
+    type TargetAndTransition,
+    type UseInViewOptions,
+    Variants,
+} from "framer-motion";
 
-// People scroll faster by touch, so reveals there start sooner and finish quicker.
+// People scroll faster by touch, so reveals there finish quicker.
 export const onTouch =
     typeof window !== "undefined" &&
     window.matchMedia("(pointer: coarse), (max-width: 767px)").matches;
@@ -68,6 +74,21 @@ export const SlideLeft: Variants = {
     visible: { opacity: 1, x: 0, transition: slideTransition },
 };
 
+// A slower version of a reveal, for large text. Touch screens keep the quick one.
+export const slowly = ({ hidden, visible }: Variants): Variants => ({
+    hidden,
+    visible: onTouch
+        ? visible
+        : {
+              ...(visible as TargetAndTransition),
+              transition: {
+                  duration: 0.8,
+                  ease: easeOut,
+                  opacity: { duration: 1.4, ease: easeOut },
+              },
+          },
+});
+
 // CSS rather than Framer Motion, so a banner's text shows before the page's JavaScript loads.
 export const bannerEnter =
     "animate-in fade-in slide-in-from-left-10 duration-700 ease-out motion-reduce:animate-none";
@@ -76,11 +97,11 @@ export const Stagger: Variants = {
     visible: { transition: { staggerChildren: onTouch ? 0.05 : 0.1 } },
 };
 
-// Scroll trigger: starts once a section is this far up the screen, or just before it appears on touch.
-export const revealFrom = (percent: number): UseInViewOptions => ({
+// Scroll trigger: starts once a section is this far up the screen.
+export const revealFrom = (touchPercent: number, desktopPercent = 25): UseInViewOptions => ({
     once: true,
-    margin: `0px 0px ${onTouch ? 10 : -percent}% 0px`,
+    margin: `0px 0px ${onTouch ? -touchPercent : -desktopPercent}% 0px`,
 });
 
 // Default scroll trigger for reveal sections.
-export const revealViewport = revealFrom(25);
+export const revealViewport = revealFrom(20);
