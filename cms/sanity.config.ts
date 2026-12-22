@@ -1,6 +1,8 @@
 import { defineConfig, isDev } from "sanity";
+import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
+import { presentationOptions } from "./previewConfig";
 import { schemaTypes } from "./schemaTypes";
 import { isMenuCategory } from "./schemaTypes/productCategory";
 import { singletonTypes, structure } from "./structure";
@@ -13,7 +15,11 @@ export default defineConfig({
     projectId: process.env.SANITY_STUDIO_PROJECT_ID || "replace-me",
     dataset: process.env.SANITY_STUDIO_DATASET || "production",
     // Vision (the query tool) is for developers, so the deployed Studio leaves it out.
-    plugins: [structureTool({ structure }), ...(isDev ? [visionTool()] : [])],
+    plugins: [
+        structureTool({ structure }),
+        presentationTool(presentationOptions),
+        ...(isDev ? [visionTool()] : []),
+    ],
     schema: {
         types: schemaTypes,
         // Singletons open from the sidebar only, never from "Create new".

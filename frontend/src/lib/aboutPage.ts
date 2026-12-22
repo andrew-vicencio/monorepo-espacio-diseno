@@ -20,7 +20,7 @@ export type Engagement = { title: string; text: PortableTextBlock[]; photos: Res
 
 export type Affiliation = { name: string; logo: ResolvedImage; description?: string };
 
-interface AboutPageContent {
+export interface AboutPageContent {
     banner: ContentImage;
     title: string;
     tagline: { heading: string; text?: string };
@@ -60,7 +60,7 @@ export type AboutPage = Omit<
 };
 
 // Images without a file are left out, so the page never asks for a missing one.
-const ABOUT_PAGE_QUERY = `*[_id == "aboutPage"][0]{
+export const ABOUT_PAGE_QUERY = `*[_id == "aboutPage"][0]{
   banner,
   title,
   tagline,
@@ -82,8 +82,7 @@ const PHOTO_WIDTH = 1600;
 const STRIP_WIDTH = 2400;
 
 // Today's content stands in until the About Page document has its text.
-export const getAboutPage = cache(async (): Promise<AboutPage> => {
-    const doc: AboutPageContent | null = await client.fetch(ABOUT_PAGE_QUERY);
+export function toAboutPage(doc: AboutPageContent | null): AboutPage {
     const content = doc?.title ? doc : (defaults as AboutPageContent);
 
     return {
@@ -109,4 +108,6 @@ export const getAboutPage = cache(async (): Promise<AboutPage> => {
             })),
         },
     };
-});
+}
+
+export const getAboutPage = cache(async () => toAboutPage(await client.fetch(ABOUT_PAGE_QUERY)));
