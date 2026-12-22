@@ -8,6 +8,7 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 import type { ProductsHeading } from "@/lib/homePage";
 import { useColumnCount } from "@/utils/useColumnCount";
+import { onTouch, revealFrom } from "@/components/animations/animations";
 
 type SanityProductCategory = {
     _id: string;
@@ -90,8 +91,12 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         whileInView={{ opacity: 1, scale: 1, y: 0 }}
                         whileHover={{ y: -4, transition: { duration: 0.15 } }}
-                        transition={{ duration: 0.5, ease: "easeOut", delay: (i % columns) * 0.05 }}
-                        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                        transition={{
+                            duration: onTouch ? 0.3 : 0.5,
+                            ease: "easeOut",
+                            delay: (i % columns) * 0.05,
+                        }}
+                        viewport={revealFrom(10)}
                     >
                         <Link
                             href={item.url}

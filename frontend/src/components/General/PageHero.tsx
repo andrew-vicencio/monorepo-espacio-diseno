@@ -23,7 +23,7 @@ const PageHero = ({
     imageFocus,
     children,
 }: PageHeroProps) => (
-    <section className="relative isolate overflow-hidden min-h-[75svh] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36">
+    <section className="relative isolate overflow-hidden min-h-[min(75svh,180vw)] flex flex-col items-center justify-center text-center gap-5 py-16 md:py-20 lg:py-24 px-6 md:px-12 xl:px-24 2xl:px-36">
         <motion.img
             src={image}
             alt=""

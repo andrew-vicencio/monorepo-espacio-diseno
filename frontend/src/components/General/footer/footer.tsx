@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { SlideUp } from "@/components/animations/animations";
+import { revealFrom, SlideUp } from "@/components/animations/animations";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -62,7 +62,8 @@ const Footer = ({
                 variants={SlideUp}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                // Later than this, a short footer on a tall screen would never appear.
+                viewport={revealFrom(10, 10)}
             >
                 {/* Main footer grid */}
                 <div className="px-6 py-10 md:px-12 xl:px-24 2xl:px-36 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10">

@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
                         <img
                             src={post.image}
                             alt=""
-                            className="w-full h-[45vh] min-h-[300px] object-cover"
+                            className="w-full h-[min(45vh,108vw)] min-h-[300px] object-cover"
                             style={{
                                 filter: "brightness(0.6)",
                                 objectPosition: post.imagePosition,

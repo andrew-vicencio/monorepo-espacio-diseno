@@ -81,17 +81,15 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
     ];
 
     return (
-        <motion.header
+        <header
             className={clsx(
-                // Not transition-all: it fights Framer Motion's entrance animation.
                 "sticky top-0 z-50 w-full transition-[background-color,box-shadow,padding] duration-300",
+                // CSS, timed to match the hero text, so it doesn't wait for the JavaScript.
+                "animate-in fade-in slide-in-from-top-10 [animation-duration:500ms] ease-out motion-reduce:animate-none",
                 "flex flex-col md:flex-row gap-4 md:gap-14 items-center justify-between",
                 "px-6 md:px-12 xl:px-24 2xl:px-36",
                 scrolled ? "bg-white shadow-md py-3 md:py-4" : "bg-slate-100 py-4 md:py-5 lg:py-6",
             )}
-            initial={{ opacity: 0, y: -40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
         >
             <div className="flex w-full md:w-auto items-center justify-between gap-6">
                 <Link href="/" aria-label="Espacio Diseño home">
@@ -170,7 +168,7 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
                     </motion.nav>
                 )}
             </AnimatePresence>
-        </motion.header>
+        </header>
     );
 };
 

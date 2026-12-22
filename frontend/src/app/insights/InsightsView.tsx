@@ -24,7 +24,7 @@ const InsightsView = ({ insights, content }: { insights: Post[]; content: Insigh
             {/* Banner hero */}
             <div className="relative overflow-hidden">
                 <img
-                    className="w-full h-[40vh] min-h-[240px] object-cover object-[50%_75%]"
+                    className="w-full h-[min(40vh,96vw)] min-h-[240px] object-cover object-[50%_75%]"
                     style={{ filter: "brightness(0.75)", objectPosition: content.banner.position }}
                     src={content.banner.src}
                     alt=""

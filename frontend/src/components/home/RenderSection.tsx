@@ -2,12 +2,17 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { onTouch, revealFrom } from "@/components/animations/animations";
 import type { ResolvedImage } from "@/lib/sanityImage";
 
 // Each image triggers itself, so rows reveal as they scroll into view.
 const itemVariant = {
     hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: onTouch ? 0.3 : 0.5, ease: "easeOut" as const },
+    },
 };
 
 const RenderSection = ({ images }: { images: ResolvedImage[] }) => {
@@ -21,7 +26,7 @@ const RenderSection = ({ images }: { images: ResolvedImage[] }) => {
                         variants={itemVariant}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+                        viewport={revealFrom(5, 10)}
                     >
                         <img src={src} alt={alt} className="opacity-95" loading="lazy" />
                     </motion.div>

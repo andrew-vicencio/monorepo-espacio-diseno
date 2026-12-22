@@ -3,12 +3,21 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
-import { revealViewport, SlideLeft, SlideRight, Stagger } from "@/components/animations/animations";
+import {
+    revealViewport,
+    SlideLeft,
+    SlideRight,
+    slowly,
+    Stagger,
+} from "@/components/animations/animations";
 import type { Consultation } from "@/lib/siteSettings";
 
 import { Description, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import ContactForm from "../contact-form/index";
 import { useContactFormText } from "../contact-form/ContactFormText";
+
+const slowSlideRight = slowly(SlideRight);
+const slowSlideLeft = slowly(SlideLeft);
 
 const CallToAction = ({ consultation }: { consultation: Consultation }) => {
     const { eyebrow, heading, text, buttonLabel, image, formTitle, formText } = consultation;
@@ -32,7 +41,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
             >
                 <div className="flex flex-col lg:flex-row text-slate-50 gap-10 lg:gap-16 items-center">
                     <motion.div
-                        variants={SlideRight}
+                        variants={slowSlideRight}
                         className="w-full lg:w-2/5 flex flex-col gap-6"
                     >
                         <div>
@@ -60,7 +69,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
                         </div>
                     </motion.div>
                     <motion.div
-                        variants={SlideLeft}
+                        variants={slowSlideLeft}
                         className="flex-1 max-h-[40vh] w-full rounded-tl-xl rounded-tr-[90px] rounded-br-xl rounded-bl-[90px] overflow-hidden shadow-2xl border-2 border-white/20"
                     >
                         <img
