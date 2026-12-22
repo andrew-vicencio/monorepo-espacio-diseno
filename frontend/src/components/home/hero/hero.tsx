@@ -3,16 +3,44 @@
 import * as React from "react";
 import "./styles.css";
 import Link from "next/link";
+import PauseButton from "@/components/General/PauseButton";
 import type { HomeHero } from "@/lib/homePage";
 
 const HeroComponent = ({ hero }: { hero: HomeHero }) => {
     const { eyebrow, heading, text, primaryButton, secondaryButton, videoUrl } = hero;
 
+    const video = React.useRef<HTMLVideoElement>(null);
+    const [paused, setPaused] = React.useState(true);
+
+    // The video can start before the page's JavaScript, or be stopped by the phone's low power mode.
+    React.useEffect(() => setPaused(video.current?.paused ?? true), []);
+
+    const togglePlayback = () => {
+        if (video.current?.paused) video.current.play().catch(() => {});
+        else video.current?.pause();
+    };
+
     return (
         <div className="relative [--nav-h:72px] md:[--nav-h:88px] lg:[--nav-h:96px] -mt-[var(--nav-h)]">
             <div className="relative w-full h-[min(100svh,240vw)] overflow-hidden">
-                <video loop autoPlay muted playsInline className="w-full h-full object-cover">
-                    <source src={videoUrl} type="video/webm" />
+                {/* Visitors who prefer less motion get the poster: the source's media skips the video. */}
+                <video
+                    ref={video}
+                    loop
+                    autoPlay
+                    muted
+                    playsInline
+                    aria-hidden
+                    poster="/images/hero-poster.webp"
+                    onPlay={() => setPaused(false)}
+                    onPause={() => setPaused(true)}
+                    className="w-full h-full object-cover"
+                >
+                    <source
+                        src={videoUrl}
+                        type="video/webm"
+                        media="(prefers-reduced-motion: no-preference)"
+                    />
                 </video>
 
                 {/* Dark gradient overlay for text contrast */}
@@ -63,6 +91,13 @@ const HeroComponent = ({ hero }: { hero: HomeHero }) => {
                         </div>
                     </div>
                 </div>
+
+                <PauseButton
+                    paused={paused}
+                    onToggle={togglePlayback}
+                    label="background video"
+                    className="absolute right-6 top-[calc(var(--nav-h)+1rem)] md:top-auto md:right-12 md:bottom-12 lg:bottom-20 xl:right-24 2xl:right-36 w-11 h-11 bg-white/90"
+                />
             </div>
         </div>
     );
