@@ -81,13 +81,13 @@ export default async function AllProductsPage({ params }: ProductPageProps) {
         "@type": "ItemList",
         name: `${title} — Espacio Diseño`,
         description: `${title} products from Espacio Diseño, a Philippines-based interior design and fit-out company.`,
-        url: `${SITE_URL}/products/${product}`,
+        url: `${SITE_URL}/products/${product}/`,
         numberOfItems: products.length,
         itemListElement: products.map((item, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: item.name,
-            image: item.fullImage ?? firstImage,
+            image: new URL(item.fullImage ?? firstImage, SITE_URL).href,
         })),
     };
 

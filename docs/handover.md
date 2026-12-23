@@ -33,6 +33,16 @@ sanity.io/manage → the project → Members → Invite. Give editors a role tha
 
 Share `docs/editor-guide.md` and go through one real edit together: change a line of text, publish it, and watch it go live.
 
+## When the domain moves: clean up after the old site's hack
+
+The old WordPress site was hacked. In 2019 the Internet Archive saved over 100 spam pages on `espaciodiseno.com.ph`, and more spam-style addresses in August 2024. The new site doesn't share any files with it, but Google and the old server may still be affected.
+
+1. **Check Google Search Console first:** add the domain, then open Security Issues and Manual Actions. If either shows a problem, fix what it lists and request a review.
+2. **Leave the spam addresses as 404s:** don't add them to `frontend/public/_redirects`. Returning a 404 is how they drop out of Google. That file only covers the real old pages; add any others that Search Console shows still get visits.
+3. **Don't copy files from the old server without checking them:** the archive lists PHP files in its uploads folder, a common sign of a hack.
+4. **Find out where the company's email runs:** if it's on the old hosting, move it before closing anything.
+5. **Close the old WordPress hosting,** and change the passwords for the hosting account, WordPress and any email on that server.
+
 ## Later
 
 - When the site moves to espaciodiseno.com.ph, change `SANITY_STUDIO_PREVIEW_URL` in the Cloudflare `cms` project's Production settings to the new address and redeploy the Studio. Otherwise its previews keep loading the old one.
