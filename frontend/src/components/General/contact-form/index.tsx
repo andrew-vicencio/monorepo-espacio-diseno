@@ -17,9 +17,9 @@ type SubmitState = "idle" | "loading" | "success" | "error";
 
 const inputBase = clsx(
     "mt-1 block w-full rounded-md py-2.5 px-3.5 text-sm",
-    "bg-white text-dark-grey placeholder:text-mid-grey",
+    "bg-card text-dark-grey placeholder:text-mid-grey",
     "border border-mid-grey/80",
-    "focus:outline-none focus:ring-2 focus:ring-espacio-green focus:border-black",
+    "focus:outline-none focus:ring-2 focus:ring-espacio-green focus:border-espacio-black",
     "transition-colors duration-150",
 );
 
@@ -255,7 +255,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                 {submitState === "error" && (
                     <p
                         role="alert"
-                        className="font-source-sans text-sm text-espacio-red rounded-md border border-espacio-red/30 bg-red-50 px-4 py-2.5"
+                        className="font-source-sans text-sm text-espacio-red rounded-md border border-espacio-red/30 bg-red-50 dark:bg-card px-4 py-2.5"
                     >
                         {errorMessage}
                     </p>
@@ -269,7 +269,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         className={clsx(
                             "mt-2 w-full sm:w-auto font-source-sans font-semibold uppercase tracking-wider text-sm",
                             "text-white bg-espacio-red rounded-md px-8 py-3.5 border-2 border-espacio-red",
-                            "hover:bg-white hover:text-espacio-red transition-colors duration-200",
+                            "hover:bg-background hover:text-espacio-red transition-colors duration-200",
                             "disabled:opacity-60 disabled:cursor-not-allowed",
                         )}
                     >
@@ -283,7 +283,8 @@ const ContactForm: React.FC<ContactFormProps> = ({
                         className={clsx(
                             "mt-2 w-full font-source-sans font-semibold uppercase tracking-wider text-sm",
                             "text-white rounded-md px-8 py-3.5 border-2 border-white",
-                            "hover:bg-white hover:text-espacio-red transition-colors duration-200",
+                            "dark:bg-espacio-red dark:border-espacio-red dark:hover:bg-background",
+                            "hover:bg-background hover:text-espacio-red transition-colors duration-200",
                             "disabled:opacity-60 disabled:cursor-not-allowed",
                         )}
                     >

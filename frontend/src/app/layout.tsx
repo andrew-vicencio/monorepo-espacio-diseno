@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Source_Sans_3 } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { MotionConfig } from "framer-motion";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import NavBar from "@/components/General/nav/navbar";
@@ -121,7 +122,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     const productLabels = Object.fromEntries(categories.map(({ slug, title }) => [slug, title]));
 
     return (
-        <html lang="en-PH" className={`${montserrat.variable} ${sourceSans.variable}`}>
+        // next-themes sets the theme class before React loads, which would otherwise warn.
+        <html
+            lang="en-PH"
+            className={`${montserrat.variable} ${sourceSans.variable}`}
+            suppressHydrationWarning
+        >
             <head>
                 <script
                     type="application/ld+json"
@@ -137,33 +143,34 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 >
                     Skip to content
                 </a>
-                <MotionConfig reducedMotion="user">
-                    <NavBar productLabels={productLabels} />
-                    {/* Grows on short pages so the footer stays at the bottom of the screen */}
-                    <main id="main" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">
-                        <ContactFormTextProvider text={contactForm}>
-                            {children}
-                        </ContactFormTextProvider>
-                    </main>
-                    <Footer
-                        addressLines={addressLines}
-                        phone={phone}
-                        email={email}
-                        socialLinks={socialLinks}
-                        footerText={footerText}
-                        footerTagline={footerTagline}
-                    />
-                    <UpButton />
-                    {/* On phones it sits above the up button */}
-                    <Toaster
-                        theme="light"
-                        position="bottom-right"
-                        duration={8000}
-                        closeButton
-                        mobileOffset={{ bottom: 88 }}
-                        style={{ fontFamily: "var(--font-source-sans)" }}
-                    />
-                </MotionConfig>
+                <ThemeProvider attribute="class" disableTransitionOnChange>
+                    <MotionConfig reducedMotion="user">
+                        <NavBar productLabels={productLabels} />
+                        {/* Grows on short pages so the footer stays at the bottom of the screen */}
+                        <main id="main" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">
+                            <ContactFormTextProvider text={contactForm}>
+                                {children}
+                            </ContactFormTextProvider>
+                        </main>
+                        <Footer
+                            addressLines={addressLines}
+                            phone={phone}
+                            email={email}
+                            socialLinks={socialLinks}
+                            footerText={footerText}
+                            footerTagline={footerTagline}
+                        />
+                        <UpButton />
+                        {/* On phones it sits above the up button */}
+                        <Toaster
+                            position="bottom-right"
+                            duration={8000}
+                            closeButton
+                            mobileOffset={{ bottom: 88 }}
+                            style={{ fontFamily: "var(--font-source-sans)" }}
+                        />
+                    </MotionConfig>
+                </ThemeProvider>
             </body>
         </html>
     );

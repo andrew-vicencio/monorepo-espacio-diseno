@@ -202,7 +202,7 @@ const PortfolioView = ({
                                     viewport={revealViewport}
                                 >
                                     <motion.div
-                                        className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
+                                        className={`w-full lg:w-[340px] aspect-[3/2] rounded-xl overflow-hidden shadow-lg dark:bg-white flex-shrink-0 ${i % 2 ? "lg:order-2" : ""}`}
                                         variants={i % 2 ? SlideLeft : SlideRight}
                                     >
                                         {mediaSrc ? (
@@ -276,7 +276,7 @@ const PortfolioView = ({
                                 whileInView="visible"
                                 viewport={revealViewport}
                             >
-                                <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md">
+                                <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md dark:bg-white">
                                     {proj.videoUrl ? (
                                         <video
                                             controls

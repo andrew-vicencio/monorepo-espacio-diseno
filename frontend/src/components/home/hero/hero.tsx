@@ -76,7 +76,7 @@ const HeroComponent = ({ hero }: { hero: HomeHero }) => {
                         <div className="flex flex-col sm:flex-row gap-4">
                             <Link
                                 href={primaryButton.href}
-                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
+                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-background hover:text-espacio-red transition-colors duration-200"
                             >
                                 {primaryButton.label}
                             </Link>
@@ -96,7 +96,7 @@ const HeroComponent = ({ hero }: { hero: HomeHero }) => {
                     paused={paused}
                     onToggle={togglePlayback}
                     label="background video"
-                    className="absolute right-6 top-[calc(var(--nav-h)+1rem)] md:top-auto md:right-12 md:bottom-12 lg:bottom-20 xl:right-24 2xl:right-36 w-11 h-11 bg-white/90"
+                    className="absolute right-6 top-[calc(var(--nav-h)+1rem)] md:top-auto md:right-12 md:bottom-12 lg:bottom-20 xl:right-24 2xl:right-36 w-11 h-11 bg-background/90"
                 />
             </div>
         </div>

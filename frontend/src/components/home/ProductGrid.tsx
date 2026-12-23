@@ -100,7 +100,7 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
                     >
                         <Link
                             href={item.url}
-                            className="block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 bg-white group"
+                            className="block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 bg-card group"
                         >
                             <div className="relative overflow-hidden aspect-square">
                                 {/* The title below names the tile, so the photo has no alt. */}

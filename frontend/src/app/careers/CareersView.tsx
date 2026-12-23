@@ -99,7 +99,7 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                 <motion.div variants={SlideUp}>
                     <a
                         href="#open-positions"
-                        className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-white hover:text-espacio-red transition-colors duration-200"
+                        className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-background hover:text-espacio-red transition-colors duration-200"
                     >
                         {joinBand.buttonLabel}
                     </a>
@@ -148,11 +148,11 @@ const CareersView = ({ content, values, email }: CareersViewProps) => {
                 id="open-positions"
                 className={`scroll-mt-28 flex flex-col gap-6 pb-16 lg:pb-24 ${pagePadding}`}
             >
-                <h2 className={`${headingClass} border-t border-slate-200 pt-12 lg:pt-16`}>
+                <h2 className={`${headingClass} border-t border-line pt-12 lg:pt-16`}>
                     {positions.title}
                 </h2>
                 {positions.jobs.length > 0 ? (
-                    <ul className="flex flex-col divide-y divide-slate-200 border-y border-slate-200">
+                    <ul className="flex flex-col divide-y divide-line border-y border-line">
                         {positions.jobs.map(({ _key, title, department, url }) => {
                             const board = boardName(url);
 

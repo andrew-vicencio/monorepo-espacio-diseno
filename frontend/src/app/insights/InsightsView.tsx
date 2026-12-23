@@ -65,7 +65,7 @@ const InsightsView = ({ insights, content }: { insights: Post[]; content: Insigh
 
                 {rest.length > 0 && (
                     <motion.ul
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 border-t border-slate-200 pt-12 lg:pt-16"
+                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 border-t border-line pt-12 lg:pt-16"
                         variants={StaggeredFadeIn}
                         initial="hidden"
                         whileInView="visible"

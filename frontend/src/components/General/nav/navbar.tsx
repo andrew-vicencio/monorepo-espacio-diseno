@@ -8,6 +8,8 @@ import "./styles.css";
 import { IMenu } from "@/types/IMenu.d";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import SiteLogo from "@/components/General/SiteLogo";
+import ThemeToggle from "@/components/General/ThemeToggle";
 import { FaBars, FaTimes } from "react-icons/fa";
 import clsx from "clsx";
 
@@ -88,25 +90,24 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
                 "animate-in fade-in slide-in-from-top-10 [animation-duration:500ms] ease-out motion-reduce:animate-none",
                 "flex flex-col md:flex-row gap-4 md:gap-14 items-center justify-between",
                 "px-6 md:px-12 xl:px-24 2xl:px-36",
-                scrolled ? "bg-white shadow-md py-3 md:py-4" : "bg-slate-100 py-4 md:py-5 lg:py-6",
+                scrolled ? "bg-card shadow-md py-3 md:py-4" : "bg-nav py-4 md:py-5 lg:py-6",
             )}
         >
             <div className="flex w-full md:w-auto items-center justify-between gap-6">
                 <Link href="/" aria-label="Espacio Diseño home">
-                    <img
-                        src="/logo.png"
-                        alt="Espacio Diseño logo"
-                        className="h-10 md:h-12 w-auto object-contain"
-                    />
+                    <SiteLogo alt="Espacio Diseño logo" className="h-10 md:h-12" />
                 </Link>
-                <button
-                    className="md:hidden p-2 text-dark-grey hover:text-black transition-colors"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? "Close menu" : "Open menu"}
-                    aria-expanded={isOpen}
-                >
-                    {isOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
-                </button>
+                <div className="flex items-center gap-2 md:hidden">
+                    <ThemeToggle />
+                    <button
+                        className="p-2 text-dark-grey hover:text-espacio-black transition-colors"
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isOpen}
+                    >
+                        {isOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
+                    </button>
+                </div>
             </div>
 
             {/* Desktop nav */}
@@ -117,13 +118,14 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
                 {navMap.map((navItem, i) => (
                     <NavMenu menu={navItem} key={i} />
                 ))}
+                <ThemeToggle />
                 <Link
                     href="/contact-us"
                     className={clsx(
                         "font-source-sans font-semibold tracking-wide text-sm uppercase",
                         "text-white bg-espacio-red",
                         "rounded-md px-5 py-2.5 border-2 border-espacio-red",
-                        "hover:bg-white hover:text-espacio-red transition-colors duration-200",
+                        "hover:bg-background hover:text-espacio-red transition-colors duration-200",
                         "whitespace-nowrap",
                     )}
                 >
@@ -145,7 +147,7 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
                     >
                         <div className="flex flex-col text-base font-light tracking-wide gap-1">
                             {navMap.map((navItem, i) => (
-                                <div key={i} className="border-b border-slate-200 py-1">
+                                <div key={i} className="border-b border-line py-1">
                                     <MobileNavMenu
                                         menu={navItem}
                                         onNavigate={() => setIsOpen(false)}
@@ -160,7 +162,7 @@ const NavBar = ({ productLabels = {} }: { productLabels?: Record<string, string>
                                 "mt-3 w-full text-center font-semibold tracking-wide text-sm uppercase",
                                 "text-white bg-espacio-red",
                                 "rounded-md px-5 py-3 border-2 border-espacio-red",
-                                "hover:bg-white hover:text-espacio-red transition-colors duration-200",
+                                "hover:bg-background hover:text-espacio-red transition-colors duration-200",
                             )}
                         >
                             Talk to Us

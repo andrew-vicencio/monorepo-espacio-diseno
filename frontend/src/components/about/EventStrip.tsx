@@ -10,7 +10,7 @@ import { FadeIn, revealViewport } from "@/components/animations/animations";
 export type CommunityEvent = { image: string; alt: string; name?: string; position?: string };
 
 const arrowClass =
-    "absolute top-1/2 -translate-y-1/2 z-10 hidden md:flex w-11 h-11 rounded-full bg-white/90 shadow-md items-center justify-center text-dark-grey hover:text-espacio-red transition aria-disabled:opacity-40 aria-disabled:pointer-events-none";
+    "absolute top-1/2 -translate-y-1/2 z-10 hidden md:flex w-11 h-11 rounded-full bg-background/90 shadow-md items-center justify-center text-dark-grey hover:text-espacio-red transition aria-disabled:opacity-40 aria-disabled:pointer-events-none";
 
 // A sideways-scrolling row of event photos; a name shows only when one is given.
 const EventStrip = ({ events }: { events: CommunityEvent[] }) => {
