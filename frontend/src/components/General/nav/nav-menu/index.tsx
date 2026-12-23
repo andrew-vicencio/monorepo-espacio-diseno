@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown } from "@fortawesome/free-solid-svg-icons";
@@ -15,11 +14,11 @@ import {
     PopoverPanel,
 } from "@headlessui/react";
 import clsx from "clsx";
+import { usePublicPathname } from "@/lib/previewPaths";
 import { IMenu } from "@/types/IMenu.d";
 
 const useMenuState = ({ url, submenus = [] }: IMenu) => {
-    // Pages are served with a trailing slash; compare paths without it.
-    const pathname = usePathname().replace(/(.)\/$/, "$1");
+    const pathname = usePublicPathname();
     const isCurrent = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
     // The most specific match, so a category page marks its category rather than All products.

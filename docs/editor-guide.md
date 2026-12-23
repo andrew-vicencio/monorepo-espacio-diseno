@@ -8,11 +8,21 @@ Open the Studio at https://cms-6mz.pages.dev and sign in with the account your i
 
 ## How a change reaches the website
 
-1. **Edit.** Every change saves itself as a **draft** straight away. Drafts never appear on the website.
+1. **Edit.** Every change saves itself as a **draft** straight away. Drafts never appear on the website, but you can see them in the **Preview** (below).
 2. **Publish.** Press **Publish** (bottom right) when you're happy. To undo unpublished edits instead, use **Discard changes** in the menu next to it.
 3. **Wait a few minutes.** Publishing starts a rebuild of the website. Your change is live a few minutes later, so refresh the page after that.
 
 Each document keeps a history (the clock icon at the top right), so earlier versions can be restored.
+
+## Seeing your changes before you publish
+
+Click **Preview** at the top of Studio. The website is on the left, with your drafts in it, and the document you're editing is on the right. The preview updates as you type.
+
+- **To go to another page,** use the menu and links in the preview, or open a document and click a page under **Used on** at its top.
+- **To edit something else on the page,** close the document on the right to see the list of documents on this page. Articles and product categories don't open by themselves, so pick them from that list or use their **Used on** links.
+- **"Showing the last version that worked"** means a required photo or text is empty. Fill it in and the preview catches up.
+- **The menu and footer** show what's published, not your drafts.
+- **The contact form** shows its thank-you message in the preview but doesn't send anything.
 
 ## Where things are
 

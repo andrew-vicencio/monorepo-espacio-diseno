@@ -28,12 +28,14 @@ export const INSIGHTS_PAGE_QUERY = `*[_id == "insightsPage"][0]{
 
 // Today's content stands in until the Insights Page document has its text.
 export function toInsightsPage(doc: InsightsPageContent | null): InsightsPage {
-    const content = doc?.title ? doc : (defaults as InsightsPageContent);
+    const content = doc ?? (defaults as InsightsPageContent);
 
     // The banner sits behind the heading, so screen readers skip it.
     return { ...content, banner: resolveImage(withAlt(content.banner, ""), BANNER_WIDTH) };
 }
 
-export const getInsightsPage = cache(async () =>
-    toInsightsPage(await client.fetch(INSIGHTS_PAGE_QUERY)),
-);
+export const getInsightsPage = cache(async () => {
+    const doc: InsightsPageContent | null = await client.fetch(INSIGHTS_PAGE_QUERY);
+
+    return toInsightsPage(doc?.title ? doc : null);
+});

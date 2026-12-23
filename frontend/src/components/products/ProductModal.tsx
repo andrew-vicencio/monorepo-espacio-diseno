@@ -2,10 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { usePublicPathname } from "@/lib/previewPaths";
 import type { ProductCard } from "./ProductCatalogue";
 
 type ProductModalProps = {
@@ -17,7 +17,7 @@ type ProductModalProps = {
 
 // The whole photo, uncropped, with the product's details beside it.
 const ProductModal = ({ product, open, onClose }: ProductModalProps) => {
-    const onCategoryPage = usePathname()?.replace(/\/$/, "") === product?.url;
+    const onCategoryPage = usePublicPathname() === product?.url;
 
     return (
         <Dialog open={open} onClose={onClose} className="relative z-50">

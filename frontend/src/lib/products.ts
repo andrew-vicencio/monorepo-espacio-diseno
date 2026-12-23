@@ -115,3 +115,12 @@ export const getProductCatalogue = cache(async () => {
 
     return toProductCatalogue(products, categories);
 });
+
+// One category's part of the catalogue.
+export const inCategory = (
+    { products, groups }: ReturnType<typeof toProductCatalogue>,
+    slug: string,
+) => ({
+    products: products.filter((p) => p.categorySlug === slug),
+    groups: groups.filter((g) => g.slug === slug),
+});

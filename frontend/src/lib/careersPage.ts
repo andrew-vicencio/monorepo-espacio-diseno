@@ -47,7 +47,7 @@ export const CAREERS_PAGE_QUERY = `*[_id == "careersPage"][0]{
 
 // Today's content stands in until the Careers Page document has its text.
 export function toCareersPage(doc: CareersPageContent | null): CareersPage {
-    const content = doc?.title ? doc : (defaults as CareersPageContent);
+    const content = doc ?? (defaults as CareersPageContent);
 
     return {
         ...content,
@@ -58,6 +58,8 @@ export function toCareersPage(doc: CareersPageContent | null): CareersPage {
     };
 }
 
-export const getCareersPage = cache(async () =>
-    toCareersPage(await client.fetch(CAREERS_PAGE_QUERY)),
-);
+export const getCareersPage = cache(async () => {
+    const doc: CareersPageContent | null = await client.fetch(CAREERS_PAGE_QUERY);
+
+    return toCareersPage(doc?.title ? doc : null);
+});

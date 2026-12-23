@@ -26,11 +26,13 @@ export const CONTACT_PAGE_QUERY = `*[_id == "contactPage"][0]{
 
 // Today's content stands in until the Contact Page document has its text.
 export function toContactPage(doc: ContactPageContent | null): ContactPage {
-    const content = doc?.title ? doc : (defaults as ContactPageContent);
+    const content = doc ?? (defaults as ContactPageContent);
 
     return { ...content, image: resolveImage(content.image, 1600) };
 }
 
-export const getContactPage = cache(async () =>
-    toContactPage(await client.fetch(CONTACT_PAGE_QUERY)),
-);
+export const getContactPage = cache(async () => {
+    const doc: ContactPageContent | null = await client.fetch(CONTACT_PAGE_QUERY);
+
+    return toContactPage(doc?.title ? doc : null);
+});

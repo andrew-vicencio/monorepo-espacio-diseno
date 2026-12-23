@@ -42,7 +42,7 @@ export const SERVICES_PAGE_QUERY = `*[_id == "servicesPage"][0]{
 
 // Today's content stands in until the Services Page document has its text.
 export function toServicesPage(doc: ServicesPageContent | null): ServicesPage {
-    const content = doc?.title ? doc : (defaults as ServicesPageContent);
+    const content = doc ?? (defaults as ServicesPageContent);
     const { heroImage, advantages } = content;
 
     // Icons are looked up here, so the page's browser code doesn't carry all of Font Awesome.
@@ -57,6 +57,8 @@ export function toServicesPage(doc: ServicesPageContent | null): ServicesPage {
     };
 }
 
-export const getServicesPage = cache(async () =>
-    toServicesPage(await client.fetch(SERVICES_PAGE_QUERY)),
-);
+export const getServicesPage = cache(async () => {
+    const doc: ServicesPageContent | null = await client.fetch(SERVICES_PAGE_QUERY);
+
+    return toServicesPage(doc?.title ? doc : null);
+});

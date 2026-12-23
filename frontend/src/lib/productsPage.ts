@@ -15,9 +15,11 @@ export const PRODUCTS_PAGE_QUERY = `*[_id == "productsPage"][0]{
 
 // Today's content stands in until the Products Page document has its text.
 export function toProductsPage(doc: ProductsPage | null): ProductsPage {
-    return doc?.title ? doc : (defaults as ProductsPage);
+    return doc ?? (defaults as ProductsPage);
 }
 
-export const getProductsPage = cache(async () =>
-    toProductsPage(await client.fetch(PRODUCTS_PAGE_QUERY)),
-);
+export const getProductsPage = cache(async () => {
+    const doc: ProductsPage | null = await client.fetch(PRODUCTS_PAGE_QUERY);
+
+    return toProductsPage(doc?.title ? doc : null);
+});

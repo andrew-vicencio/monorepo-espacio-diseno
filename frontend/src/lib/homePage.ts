@@ -76,7 +76,7 @@ export const HOME_PAGE_QUERY = `*[_id == "homePage"][0]{
 
 // Today's content stands in until the Home Page document has its text.
 export function toHomePage(doc: HomePageContent | null): HomePage {
-    const content = doc?.hero ? doc : (defaults as HomePageContent);
+    const content = doc ?? (defaults as HomePageContent);
     const serviceSlots = content.servicesSection.allServices.showAsCard ? 4 : 5;
 
     return {
@@ -93,4 +93,8 @@ export function toHomePage(doc: HomePageContent | null): HomePage {
     };
 }
 
-export const getHomePage = cache(async () => toHomePage(await client.fetch(HOME_PAGE_QUERY)));
+export const getHomePage = cache(async () => {
+    const doc: HomePageContent | null = await client.fetch(HOME_PAGE_QUERY);
+
+    return toHomePage(doc?.hero ? doc : null);
+});

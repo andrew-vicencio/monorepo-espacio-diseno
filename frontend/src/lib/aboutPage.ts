@@ -83,7 +83,7 @@ const STRIP_WIDTH = 2400;
 
 // Today's content stands in until the About Page document has its text.
 export function toAboutPage(doc: AboutPageContent | null): AboutPage {
-    const content = doc?.title ? doc : (defaults as AboutPageContent);
+    const content = doc ?? (defaults as AboutPageContent);
 
     return {
         ...content,
@@ -110,4 +110,8 @@ export function toAboutPage(doc: AboutPageContent | null): AboutPage {
     };
 }
 
-export const getAboutPage = cache(async () => toAboutPage(await client.fetch(ABOUT_PAGE_QUERY)));
+export const getAboutPage = cache(async () => {
+    const doc: AboutPageContent | null = await client.fetch(ABOUT_PAGE_QUERY);
+
+    return toAboutPage(doc?.title ? doc : null);
+});

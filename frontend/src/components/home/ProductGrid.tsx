@@ -2,15 +2,15 @@
 
 import React, { useId } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import type { SanityImageSource } from "@sanity/image-url";
+import { usePublicPathname } from "@/lib/previewPaths";
 import { urlFor } from "@/lib/sanityImage";
 import type { ProductsHeading } from "@/lib/homePage";
 import { useColumnCount } from "@/utils/useColumnCount";
 import { onTouch, revealFrom } from "@/components/animations/animations";
 
-type SanityProductCategory = {
+export type SanityProductCategory = {
     _id: string;
     title: string;
     slug: { current: string };
@@ -41,7 +41,7 @@ const ProductGrid = ({ heading, categories, compact = false }: ProductGridProps)
     const headingId = useId();
 
     // No link to all products when this is that page.
-    const onAllProducts = usePathname()?.replace(/\/$/, "") === "/products";
+    const onAllProducts = usePublicPathname() === "/products";
 
     const items =
         categories && categories.length > 0
