@@ -1,7 +1,13 @@
 import { cache } from "react";
 import defaults from "@/content/homePage.json";
 import { client } from "./sanity";
-import { resolveImage, type ContentImage, type ResolvedImage } from "./sanityImage";
+import {
+    resolveImage,
+    withAlt,
+    type BareImage,
+    type ContentImage,
+    type ResolvedImage,
+} from "./sanityImage";
 import type { Seo } from "./seo";
 
 export type PageLink = { label: string; href: string };
@@ -15,6 +21,7 @@ export type HomeHero = TextBlock & {
     primaryButton: PageLink;
     secondaryButton?: PageLink;
     videoUrl: string;
+    poster: string;
 };
 
 export type HomeServicesSection = SectionHeading & {
@@ -24,7 +31,7 @@ export type HomeServicesSection = SectionHeading & {
 export type HomeService = { title: string; image: ResolvedImage | null };
 
 export interface HomePageContent {
-    hero: HomeHero;
+    hero: Omit<HomeHero, "poster"> & { poster?: BareImage | null };
     intro: TextBlock & { primaryButton: PageLink; secondaryButton?: PageLink };
     breakImage1: ContentImage;
     servicesSection: HomeServicesSection;
@@ -43,8 +50,9 @@ export interface HomePageContent {
 
 export type HomePage = Omit<
     HomePageContent,
-    "breakImage1" | "breakImage2" | "services" | "renders" | "testimonialsSection"
+    "hero" | "breakImage1" | "breakImage2" | "services" | "renders" | "testimonialsSection"
 > & {
+    hero: HomeHero;
     breakImage1: ResolvedImage;
     breakImage2: ResolvedImage;
     services: HomeService[];
@@ -54,7 +62,7 @@ export type HomePage = Omit<
 
 // Images without a file are left out, so the page never asks for a missing one.
 export const HOME_PAGE_QUERY = `*[_id == "homePage"][0]{
-  hero,
+  hero{ ..., "poster": select(defined(poster.asset) => poster) },
   intro,
   breakImage1,
   servicesSection,
@@ -81,6 +89,11 @@ export function toHomePage(doc: HomePageContent | null): HomePage {
 
     return {
         ...content,
+        hero: {
+            ...content.hero,
+            poster: resolveImage(withAlt(content.hero.poster ?? defaults.hero.poster, ""), 1920)
+                .src,
+        },
         breakImage1: resolveImage(content.breakImage1, 1200),
         breakImage2: resolveImage(content.breakImage2, 1200),
         services: content.services.slice(0, serviceSlots).map(({ title, image }) => ({

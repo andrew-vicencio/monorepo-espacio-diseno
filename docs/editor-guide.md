@@ -55,6 +55,7 @@ Most fields have a short note under them saying where they appear.
 - **Size:** about 2,000 pixels wide is plenty. Most photos are shrunk automatically, but page banners and backgrounds are shown as uploaded, so a very large file there slows the page down.
 - **Site icon:** the small logo in browser tabs, Google results and phone home screens is in Site Settings → **Search & sharing**. Use a square PNG, at least 512 × 512 pixels, with a solid background. Browsers can keep showing the old icon for a while after you change it.
 - **Focus point:** banners, cards and the round testimonial photos are cut to fit their shape. To choose what stays in view, open the photo's crop tool in Studio and drag the circle onto what matters, such as a face; the frame around the photo trims its edges. Without a focus point, the site uses its usual position.
+- **Home page video:** when the video changes, change its **Video still image** too.
 
 ## Things to leave as they are
 

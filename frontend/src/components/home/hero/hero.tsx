@@ -7,7 +7,7 @@ import PauseButton from "@/components/General/PauseButton";
 import type { HomeHero } from "@/lib/homePage";
 
 const HeroComponent = ({ hero }: { hero: HomeHero }) => {
-    const { eyebrow, heading, text, primaryButton, secondaryButton, videoUrl } = hero;
+    const { eyebrow, heading, text, primaryButton, secondaryButton, videoUrl, poster } = hero;
 
     const video = React.useRef<HTMLVideoElement>(null);
     const [paused, setPaused] = React.useState(true);
@@ -31,16 +31,12 @@ const HeroComponent = ({ hero }: { hero: HomeHero }) => {
                     muted
                     playsInline
                     aria-hidden
-                    poster="/images/hero-poster.webp"
+                    poster={poster}
                     onPlay={() => setPaused(false)}
                     onPause={() => setPaused(true)}
                     className="w-full h-full object-cover"
                 >
-                    <source
-                        src={videoUrl}
-                        type="video/webm"
-                        media="(prefers-reduced-motion: no-preference)"
-                    />
+                    <source src={videoUrl} media="(prefers-reduced-motion: no-preference)" />
                 </video>
 
                 {/* Dark gradient overlay for text contrast */}

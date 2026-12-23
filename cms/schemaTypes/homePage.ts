@@ -51,8 +51,15 @@ export const homePage = defineType({
                     name: "videoUrl",
                     title: "Background video",
                     type: "url",
-                    description: "Web address of the .webm video file.",
+                    description: "Web address of the video file, ideally an .mp4.",
                     validation: (R) => R.required(),
+                }),
+                defineField({
+                    name: "poster",
+                    title: "Video still image",
+                    type: "image",
+                    description:
+                        "Shown while the video loads, and to visitors who prefer less motion. Use the video's first frame.",
                 }),
             ],
             validation: (R) => R.required(),
