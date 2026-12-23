@@ -99,7 +99,7 @@ const ServiceRow = ({ service, index }: { service: ResolvedService; index: numbe
             {hasBand && (
                 <motion.div
                     aria-hidden
-                    className="absolute inset-0 -z-10 bg-nude shadow-[0_0_48px_-4px_rgba(236,32,39,0.3),0_0_16px_-2px_rgba(0,0,0,0.12)]"
+                    className="absolute inset-0 -z-10 bg-nude shadow-[0_0_48px_-4px_rgba(236,32,39,0.3),0_0_16px_-2px_rgba(0,0,0,0.12)] dark:border-y dark:border-line dark:shadow-[0_0_32px_rgba(0,0,0,0.6)]"
                     variants={FadeIn}
                 />
             )}
@@ -123,7 +123,7 @@ const ServiceRow = ({ service, index }: { service: ResolvedService; index: numbe
                 {service.description.length > 0 && (
                     <ExpandableText
                         paragraphs={service.description}
-                        fadeClassName={hasBand ? "from-nude" : "from-white"}
+                        fadeClassName={hasBand ? "from-nude" : "from-background"}
                     />
                 )}
             </motion.div>

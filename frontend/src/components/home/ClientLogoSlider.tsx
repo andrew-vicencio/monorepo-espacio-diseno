@@ -71,7 +71,7 @@ const ClientLogoSlider = ({ items, className }: ClientLogoSliderProps) => {
                                             src={img}
                                             alt={name}
                                             loading="lazy"
-                                            className="h-full max-w-full object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+                                            className="h-full max-w-full object-contain client-logo"
                                         />
                                     )}
                                 </div>

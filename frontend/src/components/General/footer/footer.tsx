@@ -14,6 +14,7 @@ import {
     faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import Link from "next/link";
+import SiteLogo from "@/components/General/SiteLogo";
 import type { SiteSettings, SocialPlatform } from "@/lib/siteSettings";
 
 const socialIcons: Record<SocialPlatform, { icon: IconDefinition; label: string }> = {
@@ -70,11 +71,7 @@ const Footer = ({
                     {/* Logo + tagline */}
                     <div className="flex flex-col gap-4 xl:col-span-1">
                         <Link href="/" aria-label="Espacio Diseño home" className="self-center">
-                            <img
-                                src="/logo.png"
-                                alt="Espacio Diseño"
-                                className="h-10 w-auto object-contain"
-                            />
+                            <SiteLogo alt="Espacio Diseño" className="h-10" />
                         </Link>
                         <p className="font-source-sans text-slate-400 text-sm leading-relaxed font-light text-center">
                             {footerText}

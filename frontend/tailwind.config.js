@@ -9,15 +9,21 @@ module.exports = {
                 "source-sans": ["var(--font-source-sans)", "sans-serif"],
             },
             colors: {
-                "espacio-red": "#ec2027",
-                "espacio-black": "#000",
+                "espacio-red": "rgb(var(--espacio-red) / <alpha-value>)",
+                cta: "rgb(var(--cta) / <alpha-value>)",
+                "espacio-black": "rgb(var(--espacio-black) / <alpha-value>)",
                 "espacio-green": "#68be5e",
-                "mid-grey": "#737373",
+                "mid-grey": "rgb(var(--mid-grey) / <alpha-value>)",
                 "light-grey": "#999",
-                "dark-grey": "#666",
-                charcoal: "#333",
-                "iced-green": "#edf5eb",
-                nude: "#f9efe9",
+                "dark-grey": "rgb(var(--dark-grey) / <alpha-value>)",
+                charcoal: "rgb(var(--charcoal) / <alpha-value>)",
+                "iced-green": "rgb(var(--iced-green) / <alpha-value>)",
+                nude: "rgb(var(--nude) / <alpha-value>)",
+                nav: "rgb(var(--nav) / <alpha-value>)",
+                line: {
+                    DEFAULT: "rgb(var(--line) / <alpha-value>)",
+                    strong: "rgb(var(--line-strong) / <alpha-value>)",
+                },
                 background: "hsl(var(--background))",
                 foreground: "hsl(var(--foreground))",
                 card: {
@@ -58,6 +64,13 @@ module.exports = {
                     4: "hsl(var(--chart-4))",
                     5: "hsl(var(--chart-5))",
                 },
+            },
+            // Dark mode needs a deeper green for fills.
+            backgroundColor: {
+                "espacio-green": "rgb(var(--espacio-green-fill) / <alpha-value>)",
+            },
+            ringOffsetColor: {
+                DEFAULT: "hsl(var(--background))",
             },
             borderRadius: {
                 lg: "var(--radius)",

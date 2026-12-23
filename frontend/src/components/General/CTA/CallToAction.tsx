@@ -32,7 +32,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
     return (
         <>
             <motion.section
-                className="bg-espacio-red py-16 px-6 md:py-20 md:px-12 xl:px-24 2xl:px-36 lg:py-20"
+                className="bg-cta py-16 px-6 md:py-20 md:px-12 xl:px-24 2xl:px-36 lg:py-20"
                 aria-label="Book a consultation"
                 initial="hidden"
                 whileInView="visible"
@@ -61,7 +61,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
                         )}
                         <div className="flex flex-col sm:flex-row gap-4 pt-2">
                             <button
-                                className="font-source-sans font-semibold uppercase tracking-wider text-sm text-espacio-red bg-white rounded-md px-7 py-4 border-2 border-white hover:bg-transparent hover:text-white transition-colors duration-200"
+                                className="font-source-sans font-semibold uppercase tracking-wider text-sm text-cta bg-white rounded-md px-7 py-4 border-2 border-white hover:bg-transparent hover:text-white transition-colors duration-200"
                                 onClick={() => setIsOpen(true)}
                             >
                                 {buttonLabel}
@@ -86,7 +86,7 @@ const CallToAction = ({ consultation }: { consultation: Consultation }) => {
             <Dialog open={open} onClose={() => setIsOpen(false)} className="relative z-50">
                 {/* Full screen on phones; from tablets up, a card that scrolls inside itself on short screens. */}
                 <div className="fixed inset-0 flex md:items-center md:justify-center md:p-6 bg-black/60 backdrop-blur-sm">
-                    <DialogPanel className="w-full h-full overflow-y-auto overscroll-contain space-y-6 bg-espacio-red p-6 pt-8 text-white shadow-2xl md:h-auto md:max-h-full md:max-w-2xl md:p-12 md:rounded-2xl">
+                    <DialogPanel className="w-full h-full overflow-y-auto overscroll-contain space-y-6 bg-espacio-red dark:bg-card dark:bg-[linear-gradient(rgb(var(--espacio-red)),rgb(var(--espacio-red)))] dark:bg-[length:100%_4px] dark:bg-no-repeat dark:border-x dark:border-b dark:border-line p-6 pt-8 text-white shadow-2xl md:h-auto md:max-h-full md:max-w-2xl md:p-12 md:rounded-2xl">
                         <div className="flex justify-between items-start">
                             <div>
                                 <DialogTitle className="font-montserrat font-bold text-2xl md:text-4xl uppercase">

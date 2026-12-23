@@ -39,7 +39,7 @@ const Testimonial = ({
                     </div>
                 )}
                 <div>
-                    <p className="font-montserrat font-medium text-black text-sm md:text-base">
+                    <p className="font-montserrat font-medium text-espacio-black text-sm md:text-base">
                         {name}
                     </p>
                     <p className="font-source-sans text-dark-grey text-xs md:text-sm font-light">

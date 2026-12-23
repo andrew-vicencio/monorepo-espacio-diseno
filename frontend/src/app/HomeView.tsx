@@ -96,14 +96,14 @@ export default function HomeView({
                         >
                             <Link
                                 href={intro.primaryButton.href}
-                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
+                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-background hover:text-espacio-red transition-colors duration-200"
                             >
                                 {intro.primaryButton.label}
                             </Link>
                             {intro.secondaryButton && (
                                 <Link
                                     href={intro.secondaryButton.href}
-                                    className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-black rounded-md px-8 py-4 border-2 border-black hover:bg-black hover:text-white transition-colors duration-200"
+                                    className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-espacio-black rounded-md px-8 py-4 border-2 border-espacio-black hover:bg-espacio-black hover:text-background transition-colors duration-200"
                                 >
                                     {intro.secondaryButton.label}
                                 </Link>
@@ -128,7 +128,7 @@ export default function HomeView({
                 <ServicesCarousel section={content.servicesSection} services={content.services} />
 
                 {/* 3D Render gallery */}
-                <section className="pb-20 bg-white" aria-label="Design renders">
+                <section className="pb-20 bg-background" aria-label="Design renders">
                     <div className="px-6 md:px-12 xl:px-24 2xl:px-36 mb-10">
                         {rendersSection.eyebrow && (
                             <p className="font-source-sans text-espacio-red uppercase tracking-[0.2em] text-sm font-semibold mb-2">
@@ -168,7 +168,7 @@ export default function HomeView({
                         <motion.div variants={slowSlideUp}>
                             <Link
                                 href={commitment.button.href}
-                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-white hover:text-espacio-red transition-colors duration-200"
+                                className="inline-block text-center font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red rounded-md px-8 py-4 border-2 border-espacio-red hover:bg-background hover:text-espacio-red transition-colors duration-200"
                             >
                                 {commitment.button.label}
                             </Link>

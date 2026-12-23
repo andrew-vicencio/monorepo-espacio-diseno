@@ -174,7 +174,7 @@ const components: PortableTextComponents = {
             <div className="my-2">
                 <SmartLink
                     href={value.href}
-                    className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-white hover:text-espacio-red transition-colors duration-200"
+                    className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-background hover:text-espacio-red transition-colors duration-200"
                 >
                     {value.label}
                 </SmartLink>
