@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { enableVisualEditing, type HistoryAdapterNavigate } from "@sanity/visual-editing";
+import { moveMarkersToAttributes } from "@/lib/previewMarkers";
 import { isPreviewPath, previewAddress } from "@/lib/previewPaths";
 import { previewClient, useLiveMode } from "@/lib/previewStore";
 import PreviewMessage from "./PreviewMessage";
@@ -41,6 +42,8 @@ function StudioConnection({ onLiveQueries, onOverlay }: StudioConnectionProps) {
             }),
         [router],
     );
+
+    useEffect(moveMarkersToAttributes, []);
 
     useEffect(() => {
         const handleMessage = ({ data }: MessageEvent) => {
