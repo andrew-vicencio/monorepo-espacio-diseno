@@ -102,7 +102,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                 <motion.div variants={SlideUp}>
                     <Link
                         href={careersBand.button.href}
-                        className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-white hover:text-espacio-red transition-colors duration-200"
+                        className="inline-block font-source-sans font-semibold uppercase tracking-wider text-sm text-white bg-espacio-red border-2 border-espacio-red rounded-md px-6 py-3 hover:bg-background hover:text-espacio-red transition-colors duration-200"
                     >
                         {careersBand.button.label}
                     </Link>
@@ -122,7 +122,7 @@ const AboutView = ({ content }: { content: AboutPage }) => {
                     className={clsx(
                         "px-6 py-10",
                         "flex flex-col gap-3 lg:gap-4",
-                        "text-espacio-black bg-white/85 backdrop-blur-sm",
+                        "text-espacio-black bg-background/85 backdrop-blur-sm",
                         "lg:absolute lg:bottom-[15%] lg:left-24 xl:left-36 lg:w-1/2 lg:px-12 lg:py-10",
                         "lg:rounded-tr-xl lg:rounded-tl-[90px] lg:rounded-bl-xl lg:rounded-br-[90px]",
                     )}

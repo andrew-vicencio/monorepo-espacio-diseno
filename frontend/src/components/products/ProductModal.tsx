@@ -28,7 +28,7 @@ const ProductModal = ({ product, open, onClose }: ProductModalProps) => {
             <div className="fixed inset-0 flex items-center justify-center p-4 md:p-8">
                 <DialogPanel
                     transition
-                    className="relative w-full max-w-5xl max-h-full overflow-y-auto flex flex-col md:flex-row bg-white rounded-2xl shadow-2xl transition duration-200 ease-out data-[closed]:opacity-0 data-[closed]:scale-95"
+                    className="relative w-full max-w-5xl max-h-full overflow-y-auto flex flex-col md:flex-row bg-card rounded-2xl shadow-2xl transition duration-200 ease-out data-[closed]:opacity-0 data-[closed]:scale-95"
                 >
                     {product && (
                         <>
@@ -37,7 +37,7 @@ const ProductModal = ({ product, open, onClose }: ProductModalProps) => {
                                     <img
                                         src={product.fullImage}
                                         alt={product.alt}
-                                        className="max-w-full max-h-[50svh] md:max-h-[75svh] object-contain rounded-lg"
+                                        className="max-w-full max-h-[50svh] md:max-h-[75svh] object-contain rounded-lg dark:bg-white"
                                     />
                                 )}
                             </div>

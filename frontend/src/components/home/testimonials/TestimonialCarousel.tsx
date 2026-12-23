@@ -80,7 +80,7 @@ const TestimonialCarousel = ({
                         paused={!playing}
                         onToggle={togglePlaying}
                         label="testimonials"
-                        className="w-10 h-10 border border-slate-300"
+                        className="w-10 h-10 border border-line-strong"
                     />
                 )}
             </motion.div>

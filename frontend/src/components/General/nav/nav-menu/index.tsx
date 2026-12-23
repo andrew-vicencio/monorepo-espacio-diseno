@@ -37,7 +37,7 @@ const useMenuState = ({ url, submenus = [] }: IMenu) => {
 const menuClass = (active: boolean) =>
     clsx(
         "transition-colors duration-150",
-        active ? "text-espacio-red font-medium" : "text-dark-grey hover:text-black",
+        active ? "text-espacio-red font-medium" : "text-dark-grey hover:text-espacio-black",
     );
 
 const submenuClass = (current: boolean) =>
@@ -86,7 +86,7 @@ const NavMenu = ({ menu }: { menu: IMenu }) => {
             <PopoverPanel
                 anchor={{ to: "bottom", gap: "0.5em" }}
                 className={clsx(
-                    "z-50 border border-slate-100 drop-shadow-xl bg-white py-6 px-5 rounded-md min-w-[160px]",
+                    "z-50 border border-nav dark:border-line drop-shadow-xl bg-popover py-6 px-5 rounded-md min-w-[160px]",
                     "text-dark-grey capitalize font-montserrat font-light tracking-widest",
                 )}
             >

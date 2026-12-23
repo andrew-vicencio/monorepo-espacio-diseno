@@ -7,6 +7,7 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "@/lib/sanityImage";
 import type { SectionHeading } from "@/lib/homePage";
 import PauseButton from "@/components/General/PauseButton";
+import ClientLogoSlider from "./ClientLogoSlider";
 
 type SanityClient = {
     _id: string;
@@ -70,21 +71,30 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
                         paused={paused}
                         onToggle={() => setPaused(!paused)}
                         label="client logos"
-                        className="w-10 h-10 border border-slate-300"
+                        className="w-10 h-10 border border-line-strong"
                     />
                 </motion.div>
-                <motion.div variants={SlideLeft} className="relative overflow-hidden">
+                <motion.div
+                    variants={SlideLeft}
+                    className="relative overflow-hidden motion-reduce:hidden"
+                >
                     <div
                         className="pointer-events-none absolute inset-y-0 left-0 w-16 z-10"
-                        style={{ background: "linear-gradient(to right, white, transparent)" }}
+                        style={{
+                            background:
+                                "linear-gradient(to right, hsl(var(--background)), transparent)",
+                        }}
                     />
                     <div
                         className="pointer-events-none absolute inset-y-0 right-0 w-16 z-10"
-                        style={{ background: "linear-gradient(to left, white, transparent)" }}
+                        style={{
+                            background:
+                                "linear-gradient(to left, hsl(var(--background)), transparent)",
+                        }}
                     />
                     {/* Two copies of the logos; the loop scrolls by one copy (-50%) */}
                     <div
-                        className="flex w-max items-center animate-marquee md:[animation-duration:60s] motion-reduce:animate-none"
+                        className="flex w-max items-center animate-marquee md:[animation-duration:60s]"
                         style={{ animationPlayState: paused ? "paused" : "running" }}
                     >
                         {[0, 1].map((copy) =>
@@ -99,7 +109,7 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
                                             src={img}
                                             alt={name}
                                             loading="lazy"
-                                            className="h-8 md:h-10 w-auto grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+                                            className="h-8 md:h-10 w-auto client-logo"
                                         />
                                     )}
                                 </div>
@@ -107,6 +117,8 @@ const ClientCarousel = ({ heading, clients }: ClientCarouselProps) => {
                         )}
                     </div>
                 </motion.div>
+                {/* Replaces the moving row when animations are turned off */}
+                <ClientLogoSlider items={items} className="hidden motion-reduce:flex" />
             </div>
         </motion.section>
     );

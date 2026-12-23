@@ -69,7 +69,7 @@ const ProductImage = ({ src, alt, position }: { src?: string; alt: string; posit
 
     return (
         <div
-            className={`relative aspect-square md:aspect-auto md:flex-1 md:min-h-0 rounded-xl overflow-hidden shadow-md group-hover:shadow-xl transition-shadow duration-300 mb-2 ${loaded ? "" : "bg-light-grey/20 animate-pulse"}`}
+            className={`relative aspect-square md:aspect-auto md:flex-1 md:min-h-0 rounded-xl overflow-hidden shadow-md group-hover:shadow-xl transition-shadow duration-300 mb-2 ${loaded ? "dark:bg-white" : "bg-light-grey/20 animate-pulse"}`}
         >
             {src && (
                 <img

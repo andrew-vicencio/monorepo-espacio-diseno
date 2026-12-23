@@ -9,7 +9,7 @@ const ContactView = ({ content, addressLines, phone }: ContactViewProps) => {
     return (
         <div className="min-h-screen flex flex-col lg:flex-row">
             {/* Form side */}
-            <div className="flex-1 flex flex-col justify-center px-6 py-16 md:px-12 lg:px-20 xl:px-28 bg-white">
+            <div className="flex-1 flex flex-col justify-center px-6 py-16 md:px-12 lg:px-20 xl:px-28 bg-background">
                 <div className="max-w-xl w-full mx-auto lg:mx-0 flex flex-col gap-10">
                     <div className="flex flex-col gap-4">
                         {content.eyebrow && (
@@ -41,7 +41,7 @@ const ContactView = ({ content, addressLines, phone }: ContactViewProps) => {
                             </span>
                             <a
                                 href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-                                className="text-black underline decoration-espacio-green decoration-2 underline-offset-4 hover:text-dark-grey"
+                                className="text-espacio-black underline decoration-espacio-green decoration-2 underline-offset-4 hover:text-dark-grey"
                             >
                                 {phone}
                             </a>

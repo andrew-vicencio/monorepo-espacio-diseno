@@ -22,6 +22,19 @@ body {
         font-family: var(--font-source-sans), sans-serif;
     }
     :root {
+        --espacio-red: 236 32 39;
+        --cta: 236 32 39;
+        --espacio-green-fill: 104 190 94;
+        --espacio-black: 0 0 0;
+        --charcoal: 51 51 51;
+        --dark-grey: 102 102 102;
+        --mid-grey: 115 115 115;
+        --iced-green: 237 245 235;
+        --nude: 249 239 233;
+        --nav: 241 245 249;
+        --line: 226 232 240;
+        --line-strong: 203 213 225;
+
         --background: 0 0% 100%;
         --foreground: 0 0% 3.9%;
         --card: 0 0% 100%;
@@ -49,11 +62,25 @@ body {
         --radius: 0.5rem;
     }
     .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
+        --espacio-red: 217 72 76;
+        --cta: 98 34 37;
+        --espacio-green-fill: 36 80 33;
+        --espacio-black: 245 245 245;
+        --charcoal: 245 245 245;
+        --dark-grey: 186 186 186;
+        --mid-grey: 156 156 156;
+        --iced-green: 26 37 26;
+        --nude: 26 37 26;
+        --nav: 26 26 26;
+        --line: 51 51 51;
+        --line-strong: 85 85 85;
+
+        /* Client logos rely on this exact shade; see .client-logo. */
+        --background: 0 0% 7.84%;
+        --foreground: 0 0% 96%;
+        --card: 0 0% 12.2%;
         --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
+        --popover: 0 0% 12.2%;
         --popover-foreground: 0 0% 98%;
         --primary: 0 0% 98%;
         --primary-foreground: 0 0% 9%;
@@ -65,8 +92,8 @@ body {
         --accent-foreground: 0 0% 98%;
         --destructive: 0 62.8% 30.6%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
+        --border: 0 0% 22%;
+        --input: 0 0% 22%;
         --ring: 0 0% 83.1%;
         --chart-1: 220 70% 50%;
         --chart-2: 160 60% 45%;
@@ -83,9 +110,21 @@ body {
     body {
         @apply bg-background text-foreground;
     }
+    /* Browsers can draw a dark outline here; :where keeps outline-none working. */
+    :where(.dark) :focus-visible {
+        outline-color: hsl(var(--ring));
+    }
 }
 
 @layer components {
+    .client-logo {
+        @apply grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300;
+    }
+    /* Inverts white to exactly the dark --background, so logos saved on white boxes blend in. */
+    .dark .client-logo {
+        @apply grayscale invert-[.9216] opacity-75 hover:opacity-100;
+    }
+
     /* Article body: a reading column, with room either side for wide and full-width blocks. */
     .article-grid {
         display: grid;

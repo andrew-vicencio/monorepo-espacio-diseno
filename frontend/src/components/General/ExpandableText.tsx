@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 // Long text is capped with a Read more toggle; fadeClassName must match the background.
 const ExpandableText = ({
     paragraphs,
-    fadeClassName = "from-white",
+    fadeClassName = "from-background",
 }: {
     paragraphs: string[];
     fadeClassName?: string;

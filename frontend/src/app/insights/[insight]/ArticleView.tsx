@@ -48,7 +48,7 @@ const ArticleView = ({ post, related, articlePages, consultation }: ArticleViewP
                 </header>
 
                 <div className="article-grid py-12 lg:py-16">
-                    <div className="flex flex-col gap-3 pb-8 border-b border-slate-200">
+                    <div className="flex flex-col gap-3 pb-8 border-b border-line">
                         <PostDate date={post.publishedAt} />
                         {post.excerpt && (
                             <p className="font-montserrat text-xl font-light leading-relaxed text-espacio-black">
@@ -67,7 +67,7 @@ const ArticleView = ({ post, related, articlePages, consultation }: ArticleViewP
                 >
                     <h2
                         id="more-insights"
-                        className="border-t border-slate-200 pt-12 font-montserrat text-2xl lg:text-3xl font-light"
+                        className="border-t border-line pt-12 font-montserrat text-2xl lg:text-3xl font-light"
                     >
                         {articlePages.relatedHeading}
                     </h2>
