@@ -1,8 +1,13 @@
 # Old WordPress addresses
+/about /about-us/ 301
 /about/* /about-us/ 301
+/findus /contact-us/ 301
 /findus/* /contact-us/ 301
+/inquiry /contact-us/ 301
 /inquiry/* /contact-us/ 301
+/blogs /insights/ 301
 /blogs/* /insights/ 301
+/projects /portfolio/ 301
 /projects/* /portfolio/ 301
 
 /portfolio/bhr-living-area/ /portfolio/ 301
