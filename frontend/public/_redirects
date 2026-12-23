@@ -1,0 +1,21 @@
+# Old WordPress addresses
+/about/* /about-us/ 301
+/findus/* /contact-us/ 301
+/inquiry/* /contact-us/ 301
+/blogs/* /insights/ 301
+/projects/* /portfolio/ 301
+
+/portfolio/bhr-living-area/ /portfolio/ 301
+/portfolio/eco-green-interior/ /portfolio/ 301
+/portfolio/grand-eastwood-palazzo/ /portfolio/ 301
+
+/services/integrated-facilities-management-and-project-management/ /services/ 301
+/services/interior-architecture/ /services/ 301
+/services/interior-fit-out-construction/ /services/ 301
+/services/modular-and-ergonomic-furniture/ /services/ 301
+
+/product-category/desking-furniture/* /products/desking/ 301
+/product-category/seating-products/* /products/seating/ 301
+/product-category/storage/* /products/storage/ 301
+/product-category/* /products/ 301
+/product/* /products/ 301
