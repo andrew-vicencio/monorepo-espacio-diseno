@@ -11,7 +11,7 @@ import {
 } from "./sanityImage";
 import type { Seo } from "./seo";
 
-interface PortfolioPageContent {
+export interface PortfolioPageContent {
     title: string;
     heroImage: BareImage;
     intro?: PortableTextBlock[];
@@ -25,7 +25,7 @@ export type PortfolioPage = Omit<PortfolioPageContent, "heroImage"> & {
     heroImage: ResolvedImage;
 };
 
-const PORTFOLIO_PAGE_QUERY = `*[_id == "portfolioPage"][0]{
+export const PORTFOLIO_PAGE_QUERY = `*[_id == "portfolioPage"][0]{
   title,
   heroImage,
   intro,
@@ -36,10 +36,15 @@ const PORTFOLIO_PAGE_QUERY = `*[_id == "portfolioPage"][0]{
 }`;
 
 // Today's content stands in until the Portfolio Page document has its text.
-export const getPortfolioPage = cache(async (): Promise<PortfolioPage> => {
-    const doc: PortfolioPageContent | null = await client.fetch(PORTFOLIO_PAGE_QUERY);
-    const content = doc?.title ? doc : (defaults as PortfolioPageContent);
+export function toPortfolioPage(doc: PortfolioPageContent | null): PortfolioPage {
+    const content = doc ?? (defaults as PortfolioPageContent);
 
     // The photo sits behind the heading, so screen readers skip it.
     return { ...content, heroImage: resolveImage(withAlt(content.heroImage, ""), BANNER_WIDTH) };
+}
+
+export const getPortfolioPage = cache(async () => {
+    const doc: PortfolioPageContent | null = await client.fetch(PORTFOLIO_PAGE_QUERY);
+
+    return toPortfolioPage(doc?.title ? doc : null);
 });

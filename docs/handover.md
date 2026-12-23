@@ -35,4 +35,5 @@ Share `docs/editor-guide.md` and go through one real edit together: change a lin
 
 ## Later
 
+- When the site moves to espaciodiseno.com.ph, change `SANITY_STUDIO_PREVIEW_URL` in the Cloudflare `cms` project's Production settings to the new address and redeploy the Studio. Otherwise its previews keep loading the old one.
 - Replace the hero video with a lighter format.

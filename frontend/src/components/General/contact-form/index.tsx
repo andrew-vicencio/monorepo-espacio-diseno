@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Input, Field, Label, Textarea, Fieldset, Button, Select } from "@headlessui/react";
 import clsx from "clsx";
+import { isPreviewPath } from "@/lib/previewPaths";
 import { slugify } from "@/utils/utils";
 import { useContactFormText } from "./ContactFormText";
 
@@ -67,6 +68,13 @@ const ContactForm: React.FC<ContactFormProps> = ({
             referral: (data.get("referral") as string) ?? "",
             comments: (data.get("comments") as string) ?? "",
         };
+
+        // Previews show the thank-you message without sending anything.
+        if (isPreviewPath(window.location.pathname)) {
+            setSubmitState(onSent ? "idle" : "success");
+            onSent?.();
+            return;
+        }
 
         try {
             const res = await fetch(

@@ -10,7 +10,7 @@ import {
 } from "./sanityImage";
 import type { Seo } from "./seo";
 
-interface InsightsPageContent {
+export interface InsightsPageContent {
     banner: BareImage;
     title: string;
     articlePages: { backLabel: string; relatedHeading: string };
@@ -19,7 +19,7 @@ interface InsightsPageContent {
 
 export type InsightsPage = Omit<InsightsPageContent, "banner"> & { banner: ResolvedImage };
 
-const INSIGHTS_PAGE_QUERY = `*[_id == "insightsPage"][0]{
+export const INSIGHTS_PAGE_QUERY = `*[_id == "insightsPage"][0]{
   banner,
   title,
   articlePages,
@@ -27,10 +27,15 @@ const INSIGHTS_PAGE_QUERY = `*[_id == "insightsPage"][0]{
 }`;
 
 // Today's content stands in until the Insights Page document has its text.
-export const getInsightsPage = cache(async (): Promise<InsightsPage> => {
-    const doc: InsightsPageContent | null = await client.fetch(INSIGHTS_PAGE_QUERY);
-    const content = doc?.title ? doc : (defaults as InsightsPageContent);
+export function toInsightsPage(doc: InsightsPageContent | null): InsightsPage {
+    const content = doc ?? (defaults as InsightsPageContent);
 
     // The banner sits behind the heading, so screen readers skip it.
     return { ...content, banner: resolveImage(withAlt(content.banner, ""), BANNER_WIDTH) };
+}
+
+export const getInsightsPage = cache(async () => {
+    const doc: InsightsPageContent | null = await client.fetch(INSIGHTS_PAGE_QUERY);
+
+    return toInsightsPage(doc?.title ? doc : null);
 });

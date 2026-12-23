@@ -17,7 +17,7 @@ export type CulturePoint = { title: string; description?: string };
 export type Benefit = { title: string; details?: string[] };
 export type Job = { _key: string; title: string; department?: string; url: string };
 
-interface CareersPageContent {
+export interface CareersPageContent {
     title: string;
     heroImage: BareImage;
     team: { title: string; items: TestimonialContent[] };
@@ -34,7 +34,7 @@ export type CareersPage = Omit<CareersPageContent, "heroImage" | "team" | "posit
     positions: { title: string; jobs: Job[]; emptyText: string };
 };
 
-const CAREERS_PAGE_QUERY = `*[_id == "careersPage"][0]{
+export const CAREERS_PAGE_QUERY = `*[_id == "careersPage"][0]{
   title,
   heroImage,
   team{ title, items[]{ name, position, "photo": select(defined(photo.asset) => photo), quote } },
@@ -46,9 +46,8 @@ const CAREERS_PAGE_QUERY = `*[_id == "careersPage"][0]{
 }`;
 
 // Today's content stands in until the Careers Page document has its text.
-export const getCareersPage = cache(async (): Promise<CareersPage> => {
-    const doc: CareersPageContent | null = await client.fetch(CAREERS_PAGE_QUERY);
-    const content = doc?.title ? doc : (defaults as CareersPageContent);
+export function toCareersPage(doc: CareersPageContent | null): CareersPage {
+    const content = doc ?? (defaults as CareersPageContent);
 
     return {
         ...content,
@@ -57,4 +56,10 @@ export const getCareersPage = cache(async (): Promise<CareersPage> => {
         team: { ...content.team, items: content.team.items.map(toTestimonial) },
         positions: { ...content.positions, jobs: content.positions.jobs ?? [] },
     };
+}
+
+export const getCareersPage = cache(async () => {
+    const doc: CareersPageContent | null = await client.fetch(CAREERS_PAGE_QUERY);
+
+    return toCareersPage(doc?.title ? doc : null);
 });

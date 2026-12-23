@@ -4,10 +4,15 @@ import { client } from "./sanity";
 
 export type NotFoundPage = { title: string; text?: string; buttonLabel: string };
 
-const NOT_FOUND_PAGE_QUERY = `*[_id == "notFoundPage"][0]{ title, text, buttonLabel }`;
+export const NOT_FOUND_PAGE_QUERY = `*[_id == "notFoundPage"][0]{ title, text, buttonLabel }`;
 
 // Today's content stands in until the Page Not Found document has its text.
-export const getNotFoundPage = cache(async (): Promise<NotFoundPage> => {
+export function toNotFoundPage(doc: NotFoundPage | null): NotFoundPage {
+    return doc ?? defaults;
+}
+
+export const getNotFoundPage = cache(async () => {
     const doc: NotFoundPage | null = await client.fetch(NOT_FOUND_PAGE_QUERY);
-    return doc?.title ? doc : defaults;
+
+    return toNotFoundPage(doc?.title ? doc : null);
 });

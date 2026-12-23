@@ -4,7 +4,7 @@ import { client } from "./sanity";
 import { resolveImage, type ContentImage, type ResolvedImage } from "./sanityImage";
 import type { Seo } from "./seo";
 
-interface ContactPageContent {
+export interface ContactPageContent {
     eyebrow?: string;
     title: string;
     text?: string;
@@ -15,7 +15,7 @@ interface ContactPageContent {
 
 export type ContactPage = Omit<ContactPageContent, "image"> & { image: ResolvedImage };
 
-const CONTACT_PAGE_QUERY = `*[_id == "contactPage"][0]{
+export const CONTACT_PAGE_QUERY = `*[_id == "contactPage"][0]{
   eyebrow,
   title,
   text,
@@ -25,9 +25,14 @@ const CONTACT_PAGE_QUERY = `*[_id == "contactPage"][0]{
 }`;
 
 // Today's content stands in until the Contact Page document has its text.
-export const getContactPage = cache(async (): Promise<ContactPage> => {
-    const doc: ContactPageContent | null = await client.fetch(CONTACT_PAGE_QUERY);
-    const content = doc?.title ? doc : (defaults as ContactPageContent);
+export function toContactPage(doc: ContactPageContent | null): ContactPage {
+    const content = doc ?? (defaults as ContactPageContent);
 
     return { ...content, image: resolveImage(content.image, 1600) };
+}
+
+export const getContactPage = cache(async () => {
+    const doc: ContactPageContent | null = await client.fetch(CONTACT_PAGE_QUERY);
+
+    return toContactPage(doc?.title ? doc : null);
 });

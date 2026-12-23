@@ -9,7 +9,7 @@ import { focusPosition, urlFor } from "@/lib/sanityImage";
 import type { Seo } from "@/lib/seo";
 import { capitalize } from "@/utils/utils";
 
-type SanityProduct = {
+export type SanityProduct = {
     _id: string;
     name: string;
     tags?: string[];
@@ -18,24 +18,26 @@ type SanityProduct = {
     category?: { title: string; slug: { current: string } };
 };
 
-type SanityCategory = { slug: { current: string } };
+export type SanityCategory = { slug: { current: string } };
 
 export type CategoryPage = { slug: string; title: string; seo?: Seo | null };
 
-const CATEGORY_PAGES_QUERY = `*[_type == "productCategory" && defined(slug.current)] | order(_createdAt asc){
+export const CATEGORY_PAGES_QUERY = `*[_type == "productCategory" && defined(slug.current)] | order(_createdAt asc){
   "slug": slug.current,
   title,
   "seo": select(defined(seo.title) => seo{ ..., "shareImage": select(defined(shareImage.asset) => shareImage) })
 }`;
 
 // One page per category; the local product list's categories stand in when Sanity has none.
-export const getCategoryPages = cache(async (): Promise<CategoryPage[]> => {
-    const categories: CategoryPage[] = await client.fetch(CATEGORY_PAGES_QUERY);
-
+export function toCategoryPages(categories: CategoryPage[]): CategoryPage[] {
     return categories.length > 0
         ? categories
         : Object.keys(productsData).map((slug) => ({ slug, title: capitalize(slug) }));
-});
+}
+
+export const getCategoryPages = cache(async () =>
+    toCategoryPages(await client.fetch(CATEGORY_PAGES_QUERY)),
+);
 
 // Takes one product from each category in turn, so the fallback list is mixed.
 function interleavedLocalProducts(): ProductCard[] {
@@ -77,8 +79,7 @@ function filterGroups(products: ProductCard[], categoryOrder: string[]): FilterG
 }
 
 // Every product (newest first from Sanity, else mixed from the local data) and its filters.
-export const getProductCatalogue = cache(async () => {
-    const sanityProducts: SanityProduct[] = await getProducts();
+export function toProductCatalogue(sanityProducts: SanityProduct[], categories: SanityCategory[]) {
     const useSanity = sanityProducts.length > 0;
 
     const products: ProductCard[] = useSanity
@@ -103,8 +104,23 @@ export const getProductCatalogue = cache(async () => {
         : interleavedLocalProducts();
 
     const categoryOrder = useSanity
-        ? ((await getProductCategories()) as SanityCategory[]).map((c) => c.slug.current)
+        ? categories.map((c) => c.slug.current)
         : Object.keys(productsData);
 
     return { products, groups: filterGroups(products, categoryOrder) };
+}
+
+export const getProductCatalogue = cache(async () => {
+    const [products, categories] = await Promise.all([getProducts(), getProductCategories()]);
+
+    return toProductCatalogue(products, categories);
+});
+
+// One category's part of the catalogue.
+export const inCategory = (
+    { products, groups }: ReturnType<typeof toProductCatalogue>,
+    slug: string,
+) => ({
+    products: products.filter((p) => p.categorySlug === slug),
+    groups: groups.filter((g) => g.slug === slug),
 });

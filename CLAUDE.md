@@ -68,6 +68,18 @@ Sanity-backed components accept their data as props **with static fallbacks** (e
 
 Because the site is a static export, content edited in Sanity Studio only appears on the live site after a new build/deploy.
 
+### Page previews (`/preview`)
+
+Studio's Preview tab (Sanity's Presentation tool, set up in `cms/previewConfig.ts`) shows drafts in `frontend/src/app/preview/`, static pages that load their content in the browser. Studio runs the queries with the editor's login, so previews need no token or server, and opened outside Studio they only show a message.
+
+- Each preview is a client page that gives `PreviewPage` the same GROQ queries as the public page and renders the same `*View`. **A new page also needs a preview page**, plus an entry in `pages` in `cms/previewConfig.ts`; a new document type needs one in `locations`.
+- Content helpers in `lib/` therefore come in three parts: the query, `toX(doc)`, which tidies a document (fallback content only when it's `null`), and `getX()`, which fetches at build time.
+- Articles and product categories use `?slug=` (`/preview/insights/article/?slug=…`), because a static export can't make a page for a slug that isn't published yet. Studio can't match those to a document, so it lists the page's documents instead.
+- Code that depends on the current address uses `usePublicPathname()` from `lib/previewPaths.ts`, which leaves out `/preview`. Links to public pages are sent to their previews by `StudioPreview`.
+- Click-to-edit adds hidden characters to preview text (`stega` in `lib/previewStore.ts`). A Sanity text field that code compares, looks up or uses as an option must be added to `unmarkedFields` there, or the preview breaks.
+- `lib/solidIcon.ts` loads Font Awesome with `require()` on purpose: an `import` puts every icon in the public pages' shared scripts.
+- After upgrading Studio or any `@sanity/*` package, open a few previews, including an article: `StudioPreview` waits for an undocumented Studio message (`handshake/ack`), and Sanity has no guide for previews on a static Next export.
+
 ### Static export constraints
 
 `next.config.ts` sets `output: "export"`, `images.unoptimized: true` (plain `<img>`, no Image Optimization) and `trailingSlash: true`. There is no SSR and there are no API routes. Dynamic routes (`products/[product]`, `insights/[insight]`) must define `generateStaticParams()`. Metadata routes (`robots.ts`, `sitemap.ts`) need `export const dynamic = "force-static"` or the export build fails.
@@ -99,6 +111,8 @@ None are committed; the root `.gitignore` ignores `.env*` everywhere (except `.e
 | `frontend/`      | `NEXT_PUBLIC_FORMSPREE_ID`                                    | Contact form endpoint                                                                   |
 | `cms/`           | `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET`           | See `cms/.env.example`                                                                  |
 | repo root `.env` | `SANITY_TOKEN`                                                | Editor token for `scripts/upload-to-sanity.mjs`                                         |
+
+`cms/` also has `SANITY_STUDIO_PREVIEW_URL`, the site its previews load (`http://localhost:3000` when unset). In Cloudflare it is set on the `cms` project, separately for Preview and Production.
 
 ## Deployment
 
