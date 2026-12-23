@@ -6,7 +6,7 @@ import { focusPosition, urlFor } from "@/lib/sanityImage";
 
 const PLACEHOLDER_COVER = "/images/posts/placeholder.jpg";
 
-type SanityPost = Omit<Post, "image" | "thumbnail" | "body"> & {
+export type SanityPost = Omit<Post, "image" | "thumbnail" | "body"> & {
     coverImage: SanityImageSource | null;
     body: Post["body"] | null;
 };
@@ -14,9 +14,7 @@ type SanityPost = Omit<Post, "image" | "thumbnail" | "body"> & {
 const newestFirst = (a: Post, b: Post) => b.publishedAt.localeCompare(a.publishedAt);
 
 // Every insight, newest first: from Sanity, else the local placeholder posts.
-export async function getInsights(): Promise<Post[]> {
-    const posts: SanityPost[] = (await getPosts()) ?? [];
-
+export function toInsights(posts: SanityPost[]): Post[] {
     if (posts.length === 0) {
         return (postsData as LocalPost[])
             .map((post) => ({ ...post, thumbnail: post.image }))
@@ -39,4 +37,8 @@ export async function getInsights(): Promise<Post[]> {
                 : PLACEHOLDER_COVER,
         };
     });
+}
+
+export async function getInsights() {
+    return toInsights((await getPosts()) ?? []);
 }

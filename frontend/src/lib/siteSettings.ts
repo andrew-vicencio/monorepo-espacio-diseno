@@ -30,7 +30,7 @@ export type ContactFormText = {
     thankYouText?: string;
 };
 
-interface SiteSettingsContent {
+export interface SiteSettingsContent {
     address: string;
     phone: string;
     email: string;
@@ -57,7 +57,7 @@ export type SiteSettings = Omit<
     keywords: string[];
 };
 
-const SITE_SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
+export const SITE_SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
   address,
   phone,
   email,
@@ -73,9 +73,8 @@ const SITE_SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
 }`;
 
 // Today's content stands in until the Site Settings document exists.
-export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
-    const content: SiteSettingsContent =
-        (await client.fetch(SITE_SETTINGS_QUERY)) ?? (defaults as SiteSettingsContent);
+export function toSiteSettings(doc: SiteSettingsContent | null): SiteSettings {
+    const content = doc ?? (defaults as SiteSettingsContent);
 
     return {
         ...content,
@@ -92,4 +91,8 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
         shareImage: resolveShareImage(content.shareImage),
         keywords: content.keywords ?? [],
     };
-});
+}
+
+export const getSiteSettings = cache(async () =>
+    toSiteSettings(await client.fetch(SITE_SETTINGS_QUERY)),
+);

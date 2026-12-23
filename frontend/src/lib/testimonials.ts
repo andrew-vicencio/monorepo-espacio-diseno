@@ -32,7 +32,7 @@ export const toTestimonial = ({ name, position, company, photo, quote }: Testimo
     } satisfies ITestimonial;
 };
 
-const TESTIMONIALS_QUERY = `*[_type == "testimonial" && defined(name) && defined(quote)] | order(order asc, _createdAt asc){
+export const TESTIMONIALS_QUERY = `*[_type == "testimonial" && defined(name) && defined(quote)] | order(order asc, _createdAt asc){
   name,
   position,
   company,
@@ -41,7 +41,10 @@ const TESTIMONIALS_QUERY = `*[_type == "testimonial" && defined(name) && defined
 }`;
 
 // Today's client testimonials stand in until there are some in Sanity.
-export const getTestimonials = cache(async (): Promise<ITestimonial[]> => {
-    const docs: TestimonialContent[] = await client.fetch(TESTIMONIALS_QUERY);
+export function toTestimonials(docs: TestimonialContent[]): ITestimonial[] {
     return (docs.length > 0 ? docs : (defaults as TestimonialContent[])).map(toTestimonial);
-});
+}
+
+export const getTestimonials = cache(async () =>
+    toTestimonials(await client.fetch(TESTIMONIALS_QUERY)),
+);

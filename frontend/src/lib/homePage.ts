@@ -23,7 +23,7 @@ export type HomeServicesSection = SectionHeading & {
 
 export type HomeService = { title: string; image: ResolvedImage | null };
 
-interface HomePageContent {
+export interface HomePageContent {
     hero: HomeHero;
     intro: TextBlock & { primaryButton: PageLink; secondaryButton?: PageLink };
     breakImage1: ContentImage;
@@ -53,7 +53,7 @@ export type HomePage = Omit<
 };
 
 // Images without a file are left out, so the page never asks for a missing one.
-const HOME_PAGE_QUERY = `*[_id == "homePage"][0]{
+export const HOME_PAGE_QUERY = `*[_id == "homePage"][0]{
   hero,
   intro,
   breakImage1,
@@ -75,8 +75,7 @@ const HOME_PAGE_QUERY = `*[_id == "homePage"][0]{
 }`;
 
 // Today's content stands in until the Home Page document has its text.
-export const getHomePage = cache(async (): Promise<HomePage> => {
-    const doc: HomePageContent | null = await client.fetch(HOME_PAGE_QUERY);
+export function toHomePage(doc: HomePageContent | null): HomePage {
     const content = doc?.hero ? doc : (defaults as HomePageContent);
     const serviceSlots = content.servicesSection.allServices.showAsCard ? 4 : 5;
 
@@ -92,4 +91,6 @@ export const getHomePage = cache(async (): Promise<HomePage> => {
         // Added after the Home Page was first published, so older documents lack it.
         testimonialsSection: content.testimonialsSection ?? defaults.testimonialsSection,
     };
-});
+}
+
+export const getHomePage = cache(async () => toHomePage(await client.fetch(HOME_PAGE_QUERY)));
