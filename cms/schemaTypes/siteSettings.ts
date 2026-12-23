@@ -171,6 +171,25 @@ export const siteSettings = defineType({
             description: "Shown when a page is shared on social media.",
         }),
         defineField({
+            name: "siteIcon",
+            title: "Site icon",
+            type: "image",
+            group: "search",
+            options: { accept: "image/png" },
+            description:
+                "The small logo in browser tabs, Google results and phone home screens. A square PNG, at least 512 × 512 pixels, with a solid background.",
+            validation: (R) =>
+                R.custom((value) => {
+                    const [, width, height] = value?.asset?._ref.match(/-(\d+)x(\d+)-/) ?? [];
+                    if (!width) return true;
+
+                    return (
+                        (width === height && Number(width) >= 512) ||
+                        "Use a square image, at least 512 × 512 pixels."
+                    );
+                }),
+        }),
+        defineField({
             name: "keywords",
             type: "array",
             group: "search",

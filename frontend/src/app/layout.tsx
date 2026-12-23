@@ -33,7 +33,7 @@ const sourceSans = Source_Sans_3({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-    const { siteTitle, siteDescription, keywords, shareImage } = await getSiteSettings();
+    const { siteTitle, siteDescription, keywords, shareImage, siteIcon } = await getSiteSettings();
 
     return {
         metadataBase: new URL("https://espaciodiseno.com.ph"),
@@ -47,8 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
         creator: "Espacio Diseño, Inc.",
         publisher: "Espacio Diseño, Inc.",
         icons: {
-            icon: "/icon.png",
-            apple: "/apple-icon.png",
+            icon: siteIcon.tab,
+            apple: siteIcon.apple,
         },
         openGraph: {
             ...OPEN_GRAPH_BASE,
@@ -74,6 +74,7 @@ const localBusinessJsonLd = ({
     email,
     socialLinks,
     shareImage,
+    siteIcon,
 }: SiteSettings) => ({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -83,7 +84,7 @@ const localBusinessJsonLd = ({
     description:
         "A homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
     url: "https://espaciodiseno.com.ph",
-    logo: "https://espaciodiseno.com.ph/icon.png",
+    logo: new URL(siteIcon.tab, "https://espaciodiseno.com.ph").href,
     image: new URL(shareImage.src, "https://espaciodiseno.com.ph").href,
     // Search engines want the country code: 0956… becomes +63956…
     telephone: phone.replace(/[^\d+]/g, "").replace(/^0/, "+63"),

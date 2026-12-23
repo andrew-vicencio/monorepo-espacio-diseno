@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
 
 export default async function ArticlePage({ params }: InsightPageProps) {
     const { insight } = await params;
-    const [{ post, related }, { consultation }, { articlePages }] = await Promise.all([
+    const [{ post, related }, { consultation, siteIcon }, { articlePages }] = await Promise.all([
         getData(insight),
         getSiteSettings(),
         getInsightsPage(),
@@ -85,7 +85,7 @@ export default async function ArticlePage({ params }: InsightPageProps) {
             url: SITE_URL,
             logo: {
                 "@type": "ImageObject",
-                url: `${SITE_URL}/icon.png`,
+                url: new URL(siteIcon.tab, SITE_URL).href,
             },
         },
         mainEntityOfPage: {

@@ -4,6 +4,8 @@ import { client } from "./sanity";
 import {
     resolveImage,
     resolveShareImage,
+    urlFor,
+    type BareImage,
     type ContentImage,
     type ResolvedImage,
 } from "./sanityImage";
@@ -42,18 +44,26 @@ export interface SiteSettingsContent {
     siteTitle: string;
     siteDescription: string;
     shareImage: ContentImage;
+    siteIcon?: BareImage | null;
     keywords?: string[];
 }
 
 export type SiteSettings = Omit<
     SiteSettingsContent,
-    "address" | "socialLinks" | "contactForm" | "consultation" | "shareImage" | "keywords"
+    | "address"
+    | "socialLinks"
+    | "contactForm"
+    | "consultation"
+    | "shareImage"
+    | "siteIcon"
+    | "keywords"
 > & {
     addressLines: string[];
     socialLinks: SocialLink[];
     contactForm: ContactFormText;
     consultation: Consultation;
     shareImage: ResolvedImage;
+    siteIcon: { tab: string; apple: string };
     keywords: string[];
 };
 
@@ -69,8 +79,12 @@ export const SITE_SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
   siteTitle,
   siteDescription,
   shareImage,
+  siteIcon,
   keywords
 }`;
+
+const iconUrl = (image: BareImage, size: number) =>
+    "src" in image ? image.src : urlFor(image).width(size).height(size).format("png").url();
 
 // Today's content stands in until the Site Settings document exists.
 export function toSiteSettings(doc: SiteSettingsContent | null): SiteSettings {
@@ -89,6 +103,9 @@ export function toSiteSettings(doc: SiteSettingsContent | null): SiteSettings {
             image: resolveImage(content.consultation.image, 900),
         },
         shareImage: resolveShareImage(content.shareImage),
+        siteIcon: content.siteIcon
+            ? { tab: iconUrl(content.siteIcon, 512), apple: iconUrl(content.siteIcon, 180) }
+            : { tab: "/icon.png", apple: "/apple-icon.png" },
         keywords: content.keywords ?? [],
     };
 }
