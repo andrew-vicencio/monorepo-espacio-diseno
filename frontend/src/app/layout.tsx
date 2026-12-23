@@ -48,6 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
         publisher: "Espacio Diseño, Inc.",
         icons: {
             icon: "/icon.png",
+            apple: "/apple-icon.png",
         },
         openGraph: {
             ...OPEN_GRAPH_BASE,
@@ -82,7 +83,7 @@ const localBusinessJsonLd = ({
     description:
         "A homegrown Filipino interior design and fit-out contractor specializing in corporate offices, commercial spaces, and retail environments across the Philippines.",
     url: "https://espaciodiseno.com.ph",
-    logo: "https://espaciodiseno.com.ph/logo.png",
+    logo: "https://espaciodiseno.com.ph/icon.png",
     image: new URL(shareImage.src, "https://espaciodiseno.com.ph").href,
     // Search engines want the country code: 0956… becomes +63956…
     telephone: phone.replace(/[^\d+]/g, "").replace(/^0/, "+63"),
@@ -98,6 +99,7 @@ const localBusinessJsonLd = ({
         { "@type": "Country", name: "Philippines" },
         { "@type": "City", name: "Manila" },
         { "@type": "City", name: "Makati" },
+        { "@type": "City", name: "Mandaluyong" },
         { "@type": "City", name: "Taguig" },
         { "@type": "City", name: "Pasig" },
         { "@type": "City", name: "Quezon City" },

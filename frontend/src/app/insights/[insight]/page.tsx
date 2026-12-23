@@ -96,12 +96,12 @@ export default async function ArticlePage({ params }: InsightPageProps) {
             url: SITE_URL,
             logo: {
                 "@type": "ImageObject",
-                url: `${SITE_URL}/logo.png`,
+                url: `${SITE_URL}/icon.png`,
             },
         },
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": `${SITE_URL}/insights/${post.slug.current}`,
+            "@id": `${SITE_URL}/insights/${post.slug.current}/`,
         },
     };
 
