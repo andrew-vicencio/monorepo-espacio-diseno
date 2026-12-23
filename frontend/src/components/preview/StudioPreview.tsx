@@ -73,8 +73,9 @@ function StudioConnection({ onLiveQueries, onOverlay }: StudioConnectionProps) {
             router.push(previewAddress(url));
         };
 
-        window.addEventListener("click", stayInPreview, true);
-        return () => window.removeEventListener("click", stayInPreview, true);
+        // On body, so a click that opens a field never gets here, and Next only sees it afterwards.
+        document.body.addEventListener("click", stayInPreview);
+        return () => document.body.removeEventListener("click", stayInPreview);
     }, [router]);
 
     return null;

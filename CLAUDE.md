@@ -76,6 +76,7 @@ Studio's Preview tab (Sanity's Presentation tool, set up in `cms/previewConfig.t
 - Content helpers in `lib/` therefore come in three parts: the query, `toX(doc)`, which tidies a document (fallback content only when it's `null`), and `getX()`, which fetches at build time.
 - Articles and product categories use `?slug=` (`/preview/insights/article/?slug=…`), because a static export can't make a page for a slug that isn't published yet. Studio can't match those to a document, so it lists the page's documents instead.
 - Code that depends on the current address uses `usePublicPathname()` from `lib/previewPaths.ts`, which leaves out `/preview`. Links to public pages are sent to their previews by `StudioPreview`.
+- Click-to-edit adds hidden characters to preview text (`stega` in `lib/previewStore.ts`). A Sanity text field that code compares, looks up or uses as an option must be added to `unmarkedFields` there, or the preview breaks.
 - `lib/solidIcon.ts` loads Font Awesome with `require()` on purpose: an `import` puts every icon in the public pages' shared scripts.
 - After upgrading Studio or any `@sanity/*` package, open a few previews, including an article: `StudioPreview` waits for an undocumented Studio message (`handshake/ack`), and Sanity has no guide for previews on a static Next export.
 

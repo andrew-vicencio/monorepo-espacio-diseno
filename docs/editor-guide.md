@@ -18,8 +18,10 @@ Each document keeps a history (the clock icon at the top right), so earlier vers
 
 Click **Preview** at the top of Studio. The website is on the left, with your drafts in it, and the document you're editing is on the right. The preview updates as you type.
 
+- **To edit some text,** click it in the preview and its field opens on the right. If it doesn't, click again. Clicking a photo opens its alt text, just below the photo itself; some, such as page banners and product photos, can't be clicked.
+- **To use a button or link instead of editing it,** turn off **Edit** at the top left. The menu works either way.
 - **To go to another page,** use the menu and links in the preview, or open a document and click a page under **Used on** at its top.
-- **To edit something else on the page,** close the document on the right to see the list of documents on this page. Articles and product categories don't open by themselves, so pick them from that list or use their **Used on** links.
+- **To edit something else on the page,** close the document on the right to see the list of documents on this page. Articles and product categories don't open by themselves, so click their text or pick them from that list.
 - **"Showing the last version that worked"** means a required photo or text is empty. Fill it in and the preview catches up.
 - **The menu and footer** show what's published, not your drafts.
 - **The contact form** shows its thank-you message in the preview but doesn't send anything.
