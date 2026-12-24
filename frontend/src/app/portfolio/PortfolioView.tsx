@@ -13,6 +13,7 @@ import {
 import type { SanityImageSource } from "@sanity/image-url";
 import { focusPosition, urlFor } from "@/lib/sanityImage";
 import ProjectSlideshow, { type Slide } from "@/components/portfolio/ProjectSlideshow";
+import ProjectVideo from "@/components/portfolio/ProjectVideo";
 import ExpandableText from "@/components/General/ExpandableText";
 import PageHero from "@/components/General/PageHero";
 import SimpleText from "@/components/General/SimpleText";
@@ -206,15 +207,11 @@ const PortfolioView = ({
                                         variants={i % 2 ? SlideLeft : SlideRight}
                                     >
                                         {mediaSrc ? (
-                                            <video
-                                                controls
-                                                playsInline
+                                            <ProjectVideo
+                                                url={mediaSrc}
+                                                title={project.title}
                                                 poster={imgSrc ?? undefined}
-                                                aria-label={project.title}
-                                                className="w-full h-full object-cover"
-                                            >
-                                                <source src={mediaSrc} />
-                                            </video>
+                                            />
                                         ) : imgSrc ? (
                                             <img
                                                 src={imgSrc}
@@ -278,13 +275,7 @@ const PortfolioView = ({
                             >
                                 <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-md dark:bg-white">
                                     {proj.videoUrl ? (
-                                        <video
-                                            controls
-                                            aria-label={proj.title}
-                                            className="w-full h-full object-cover"
-                                        >
-                                            <source src={proj.videoUrl} />
-                                        </video>
+                                        <ProjectVideo url={proj.videoUrl} title={proj.title} />
                                     ) : (
                                         <ProjectSlideshow slides={projectSlides(proj, 800)} />
                                     )}

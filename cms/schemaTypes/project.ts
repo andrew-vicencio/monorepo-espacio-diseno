@@ -55,7 +55,7 @@ export const project = defineType({
             title: "Video URL",
             type: "url",
             description:
-                "External video link (e.g. Cloudflare R2, Vimeo). Used in the portfolio gallery.",
+                "Upload the video to YouTube and paste its link here. It replaces the project's photos.",
         }),
         defineField({
             name: "body",
