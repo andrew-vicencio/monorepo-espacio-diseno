@@ -9,6 +9,9 @@ import { urlFor } from "@/lib/sanityImage";
 type Size = "column" | "wide" | "full";
 type SanityImage = SanityImageSource & { alt?: string };
 
+// Editors can add an image block without choosing a file.
+const hasFile = (image?: SanityImage) => Boolean(image && "asset" in image && image.asset);
+
 const sizeClass = (size?: Size) =>
     size === "full" ? "article-full" : size === "wide" ? "article-wide" : undefined;
 
@@ -99,23 +102,25 @@ const components: PortableTextComponents = {
         ),
     },
     types: {
-        imageBlock: ({ value }: { value: SanityImage & { caption?: string; size?: Size } }) => (
-            <figure className={clsx("flex flex-col gap-3 my-2", sizeClass(value.size))}>
-                <img
-                    src={imageUrl(value, sizeWidth(value.size))}
-                    alt={value.alt ?? ""}
-                    loading="lazy"
-                    className={clsx("w-full", value.size !== "full" && "rounded-xl")}
-                />
-                {value.caption && (
-                    <figcaption className="px-6 font-source-sans text-sm text-mid-grey text-center">
-                        {value.caption}
-                    </figcaption>
-                )}
-            </figure>
-        ),
+        imageBlock: ({ value }: { value: SanityImage & { caption?: string; size?: Size } }) =>
+            hasFile(value) ? (
+                <figure className={clsx("flex flex-col gap-3 my-2", sizeClass(value.size))}>
+                    <img
+                        src={imageUrl(value, sizeWidth(value.size))}
+                        alt={value.alt ?? ""}
+                        loading="lazy"
+                        className={clsx("w-full", value.size !== "full" && "rounded-xl")}
+                    />
+                    {value.caption && (
+                        <figcaption className="px-6 font-source-sans text-sm text-mid-grey text-center">
+                            {value.caption}
+                        </figcaption>
+                    )}
+                </figure>
+            ) : null,
         galleryBlock: ({ value }: { value: { images?: SanityImage[]; size?: Size } }) => {
-            const images = value.images ?? [];
+            const images = (value.images ?? []).filter(hasFile);
+            if (images.length === 0) return null;
 
             return (
                 <div
@@ -154,7 +159,7 @@ const components: PortableTextComponents = {
             value: { image?: SanityImage; imageSide?: "left" | "right"; text?: Post["body"] };
         }) => (
             <div className="article-wide grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center my-2">
-                {value.image && (
+                {value.image && hasFile(value.image) && (
                     <img
                         src={imageUrl(value.image, 1000)}
                         alt={value.image.alt ?? ""}

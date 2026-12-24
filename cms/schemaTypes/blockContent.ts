@@ -52,6 +52,7 @@ export const blockContent = defineType({
             title: "Image",
             options: { hotspot: true },
             fields: [altField, { name: "caption", type: "string", title: "Caption" }, sizeField],
+            validation: (R) => R.assetRequired(),
         }),
         defineArrayMember({
             name: "galleryBlock",
@@ -67,6 +68,7 @@ export const blockContent = defineType({
                             type: "image",
                             options: { hotspot: true },
                             fields: [{ name: "alt", type: "string", title: "Alt text" }],
+                            validation: (R) => R.assetRequired(),
                         },
                     ],
                 },
@@ -112,7 +114,7 @@ export const blockContent = defineType({
                     title: "Image",
                     options: { hotspot: true },
                     fields: [altField],
-                    validation: (R) => R.required(),
+                    validation: (R) => R.required().assetRequired(),
                 },
                 {
                     name: "imageSide",

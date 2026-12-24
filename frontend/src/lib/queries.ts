@@ -1,16 +1,18 @@
 import { client } from "./sanity";
 
+// Images without a file are left out, because one would stop the whole build.
+
 export const CLIENTS_QUERY = `*[_type == "client"] | order(_createdAt asc) {
   _id,
   name,
-  logo
+  "logo": select(defined(logo.asset) => logo)
 }`;
 
 export const PRODUCT_CATEGORIES_QUERY = `*[_type == "productCategory"] | order(_createdAt asc) {
   _id,
   title,
   slug,
-  image{ ..., "alt": alt }
+  "image": select(defined(image.asset) => image{ ..., "alt": alt })
 }`;
 
 export async function getClients() {
@@ -25,7 +27,7 @@ export const SERVICES_QUERY = `*[_type == "service"] | order(order asc, _created
   _id,
   title,
   description,
-  image{ ..., "alt": alt }
+  "image": select(defined(image.asset) => image{ ..., "alt": alt })
 }`;
 
 export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc) {
@@ -33,8 +35,8 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc) {
   title,
   client,
   featured,
-  coverImage{ ..., "alt": alt },
-  images[]{ ..., "alt": alt },
+  "coverImage": select(defined(coverImage.asset) => coverImage{ ..., "alt": alt }),
+  "images": images[defined(asset)]{ ..., "alt": alt },
   videoUrl,
   body
 }`;
@@ -45,7 +47,7 @@ export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc, _i
   name,
   tags,
   description,
-  image{ ..., "alt": alt },
+  "image": select(defined(image.asset) => image{ ..., "alt": alt }),
   "category": category->{ title, slug }
 }`;
 
