@@ -12,7 +12,7 @@ Open the Studio at https://cms-6mz.pages.dev and sign in with the account your i
 2. **Publish.** Press **Publish** (bottom right) when you're happy. To undo unpublished edits instead, use **Discard changes** in the menu next to it.
 3. **Wait a few minutes.** Publishing starts a rebuild of the website. Your change is live a few minutes later, so refresh the page after that.
 
-Each document keeps a history (the clock icon at the top right), so earlier versions can be restored.
+Each document keeps a history, so earlier versions can be restored: click **Published** at the top of the form, then open the **•••** menu at the top right and choose **History**.
 
 ## Seeing your changes before you publish
 
