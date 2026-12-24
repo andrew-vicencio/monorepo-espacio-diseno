@@ -92,7 +92,7 @@
             }
             .cell {
                 display: block;
-                width: 58mm;
+                width: 42mm;
                 border: 1px solid #ccc;
                 margin-top: 2mm;
             }
@@ -164,6 +164,20 @@
             .note {
                 break-inside: avoid;
             }
+            h1.part {
+                break-before: page;
+                margin-top: 0;
+            }
+            tbody tr:first-child {
+                break-after: avoid;
+            }
+            tbody tr:last-child,
+            ol > li:nth-last-child(2),
+            ol + p,
+            ul + p,
+            .side + p {
+                break-before: avoid;
+            }
             .lead {
                 font-size: 12pt;
                 color: #444;
@@ -181,6 +195,10 @@
             }
             .warn {
                 background: #fdeced;
+            }
+            #know {
+                background: none;
+                border: 1px solid #999;
             }
             .note p:last-child {
                 margin: 0;
@@ -219,7 +237,7 @@
                 text-decoration-color: #e3a5a7;
                 text-underline-offset: 2px;
             }
-            .toc tr.part {
+            #toc-appendix {
                 break-before: column;
             }
             .toc tr.part td {
@@ -233,8 +251,8 @@
                 padding-left: 6mm;
             }
             .toc td {
-                padding-top: 0.4mm;
-                padding-bottom: 0.4mm;
+                padding-top: 0.15mm;
+                padding-bottom: 0.15mm;
             }
             figure {
                 margin: 3mm 0 5mm;
@@ -305,12 +323,18 @@
                 white-space: nowrap;
             }
             .where td:first-child {
-                width: 70mm;
+                width: 54mm;
             }
             h3 {
                 font-weight: 600;
                 font-size: 10.5pt;
                 margin: 4mm 0 1.5mm;
+            }
+            .faq td:first-child {
+                width: 78mm;
+            }
+            .faq ul {
+                margin: 0;
             }
         </style>
     </head>
@@ -333,7 +357,7 @@
             </p>
         </section>
 
-        <h1 class="toc-title">What do you want to do?</h1>
+        <h1 class="toc-title">Contents</h1>
         <table class="toc">
             <tbody>
                 <tr class="ch">
@@ -345,11 +369,15 @@
                     <td>3</td>
                 </tr>
                 <tr class="sub">
+                    <td><a href="#studio">The parts of the studio</a></td>
+                    <td>3</td>
+                </tr>
+                <tr class="sub">
                     <td><a href="#around">Where to find things</a></td>
                     <td>3</td>
                 </tr>
                 <tr class="ch">
-                    <td><a href="#live">Make your first changes</a></td>
+                    <td><a href="#live">Editing and publishing</a></td>
                     <td>4</td>
                 </tr>
                 <tr class="sub">
@@ -357,19 +385,23 @@
                     <td>4</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#terms">What draft, published and unpublished mean</a></td>
+                    <td><a href="#terms">Draft, published and unpublished</a></td>
                     <td>4</td>
                 </tr>
                 <tr class="sub">
                     <td><a href="#form">The parts of a form</a></td>
-                    <td>4</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#example-project">Walkthrough: add a new project</a></td>
                     <td>5</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#example-about">Walkthrough: edit the About page</a></td>
+                    <td><a href="#example-project">Example: add a project</a></td>
+                    <td>5</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#know">Slugs and alt text</a></td>
+                    <td>6</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#example-about">Example: edit the About page</a></td>
                     <td>6</td>
                 </tr>
                 <tr class="ch">
@@ -386,30 +418,34 @@
                 </tr>
                 <tr class="sub">
                     <td><a href="#unpublish">Unpublish something</a></td>
-                    <td>8</td>
+                    <td>7</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#delete">Delete something for good</a></td>
+                    <td><a href="#delete">Delete something</a></td>
                     <td>8</td>
                 </tr>
                 <tr class="ch">
-                    <td><a href="#preview">Previewing your changes</a></td>
+                    <td><a href="#preview">Previewing and editing on the page</a></td>
                     <td>8</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#preview-page">Edit a page in Preview</a></td>
+                    <td><a href="#preview-item">Preview an item you're editing</a></td>
                     <td>8</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#preview-item">Preview something you're already editing</a></td>
-                    <td>9</td>
+                    <td><a href="#preview-page">Browse the website in Preview</a></td>
+                    <td>8</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#preview-odd">If something looks odd in Preview</a></td>
+                    <td><a href="#visual">Edit from the preview</a></td>
+                    <td>8</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#visual-list">Edit something you can't click</a></td>
                     <td>9</td>
                 </tr>
                 <tr class="ch">
-                    <td><a href="#fields">Photos, slugs and lists</a></td>
+                    <td><a href="#fields">Photos</a></td>
                     <td>9</td>
                 </tr>
                 <tr class="sub">
@@ -422,255 +458,211 @@
                 </tr>
                 <tr class="sub">
                     <td><a href="#photo-replace">Replace or remove a photo</a></td>
+                    <td>9</td>
+                </tr>
+                <tr id="toc-appendix" class="part">
+                    <td><a href="#appendix">Appendix A: steps by type</a></td>
                     <td>10</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#slugs">Understand slugs</a></td>
+                    <td><a href="#projects">Projects</a></td>
                     <td>10</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#lists">Add, reorder or remove items in a list</a></td>
-                    <td>10</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#visual">Another way: edit from the preview</a></td>
+                    <td><a href="#products">Categories, products and tags</a></td>
                     <td>10</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#visual-text">Change text from the preview</a></td>
+                    <td><a href="#posts">Articles (blog posts)</a></td>
                     <td>11</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#visual-photo">Change a photo from the preview</a></td>
-                    <td>11</td>
-                </tr>
-                <tr class="sub">
-                    <td>
-                        <a href="#visual-item"
-                            >Edit a project, product or service from the preview</a
-                        >
-                    </td>
-                    <td>11</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#visual-article">Edit an article from the preview</a></td>
-                    <td>11</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#visual-new">Add something new and watch it take shape</a></td>
-                    <td>11</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#visual-list">Edit something you can't click</a></td>
-                    <td>11</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#help">If something goes wrong</a></td>
+                    <td><a href="#services">Services</a></td>
                     <td>12</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#good">Good to know</a></td>
-                    <td>12</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#developer">What needs a web developer</a></td>
+                    <td><a href="#clients">Client logos</a></td>
                     <td>13</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#testimonials">Client testimonials</a></td>
+                    <td>13</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#careers">Jobs and staff testimonials</a></td>
+                    <td>13</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#pages">Text and photos on each page</a></td>
+                    <td>13</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#settings">Contact details, footer and forms</a></td>
+                    <td>14</td>
                 </tr>
                 <tr class="part">
-                    <td><a href="#appendix">Appendix: each job in detail</a></td>
-                    <td>13</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#projects">Projects</a></td>
-                    <td>13</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#project-featured">Add a featured project</a></td>
-                    <td>13</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#project-gallery">Add a gallery project</a></td>
-                    <td>14</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#project-edit">Edit a project</a></td>
-                    <td>14</td>
-                </tr>
-                <tr class="sub">
-                    <td>
-                        <a href="#project-move">Move a project between featured and the gallery</a>
-                    </td>
-                    <td>14</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#project-video">Use a video for a project</a></td>
-                    <td>14</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#products">Products</a></td>
-                    <td>14</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#product-add">Add a product</a></td>
-                    <td>14</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#product-edit">Edit a product</a></td>
+                    <td><a href="#appendix-b">Appendix B: common questions</a></td>
                     <td>15</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#product-copy">Copy a product to make a similar one</a></td>
+                    <td><a href="#faq-editing">Saving and publishing</a></td>
                     <td>15</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#product-filter">Remove a filter</a></td>
+                    <td><a href="#faq-preview">Preview</a></td>
                     <td>15</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#category-edit">Change a category's name or photo</a></td>
+                    <td><a href="#faq-projects">Projects and photos</a></td>
+                    <td>15</td>
+                </tr>
+                <tr class="sub">
+                    <td><a href="#faq-products">Products and articles</a></td>
                     <td>16</td>
                 </tr>
                 <tr class="sub">
-                    <td><a href="#category-add">Add a category</a></td>
+                    <td><a href="#faq-developer">Your web developer</a></td>
                     <td>16</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#posts">Articles (blog posts)</a></td>
-                    <td>16</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#post-add">Write an article</a></td>
-                    <td>16</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#post-body">Format the text of an article</a></td>
-                    <td>16</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#post-link">Add a link to an article</a></td>
-                    <td>17</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#post-blocks">Add photos, galleries and other blocks</a></td>
-                    <td>17</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#post-edit">Edit an article</a></td>
-                    <td>17</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#post-move">Change where an article appears</a></td>
-                    <td>18</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#services">Services, clients and testimonials</a></td>
-                    <td>18</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#service-add">Add a service</a></td>
-                    <td>18</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#service-edit">Edit a service</a></td>
-                    <td>18</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#service-home">Show a service on the Home page</a></td>
-                    <td>18</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#clients">Add a client logo</a></td>
-                    <td>18</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#client-remove">Remove a client logo</a></td>
-                    <td>19</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#testimonials">Add a client testimonial</a></td>
-                    <td>19</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#testimonial-edit">Edit a client testimonial</a></td>
-                    <td>19</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#careers">Jobs and staff testimonials</a></td>
-                    <td>19</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#job-add">Add a job opening</a></td>
-                    <td>19</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#job-remove">Remove a filled job</a></td>
-                    <td>19</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#staff">Add a staff testimonial</a></td>
-                    <td>20</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#pages">Text and photos on each page</a></td>
-                    <td>20</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#video">Change the Home page video</a></td>
-                    <td>21</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#icons">Change an icon on the Services page</a></td>
-                    <td>21</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#icon-other">Use an icon that isn't in the grid</a></td>
-                    <td>21</td>
-                </tr>
-                <tr class="sub">
-                    <td><a href="#seo">Change how a page looks in Google or when shared</a></td>
-                    <td>21</td>
-                </tr>
-                <tr class="ch">
-                    <td><a href="#settings">Contact details, footer and forms</a></td>
-                    <td>21</td>
                 </tr>
             </tbody>
         </table>
 
         <h1 id="basics" data-toc="Start here">Start here</h1>
-        <p class="lead">
-            You change the website in your studio, an editor provided through Sanity.
-        </p>
+        <p class="lead">You edit the website in your studio, provided through Sanity.</p>
         <div class="note">
             <p>
                 <b>Your website's address for now:</b>
                 <a href="https://monorepo-espacio-diseno.pages.dev"
                     >monorepo-espacio-diseno.pages.dev</a
-                >. Look for your changes there. espaciodiseno.com.ph still shows the old website
-                until the domain is moved to the new one.
+                >. espaciodiseno.com.ph shows the old website until the domain is moved.
             </p>
         </div>
-        <h2 id="signin" data-toc="Sign in">Sign in</h2>
-        <ol>
-            <li>The first time, open the invitation email from Sanity and accept it.</li>
-            <li>
-                After that, go to <b>cms-6mz.pages.dev</b> (bookmark it) and sign in the same way as
-                the first time.
-            </li>
-        </ol>
+        <section>
+            <h2 id="signin" data-toc="Sign in">Sign in</h2>
+            <ol>
+                <li>Accept the invitation email from Sanity.</li>
+                <li>From then on, sign in the same way at <b>cms-6mz.pages.dev</b>.</li>
+            </ol>
+        </section>
+        <section>
+            <h2 id="studio" data-toc="The parts of the studio">The parts of the studio</h2>
+            <figure class="shot" style="border: 1px solid #ccc; margin: 2mm 0 3mm">
+                <svg
+                    viewBox="0 0 1616 483"
+                    role="img"
+                    aria-label="The studio with five numbered parts: Structure, Preview, Drafts, the plus button and Search list"
+                >
+                    <image href="editor-manual-images/overview.png" width="1616" height="483" />
+                    <rect
+                        x="670"
+                        y="12"
+                        width="122"
+                        height="50"
+                        rx="8"
+                        fill="none"
+                        stroke="#ec2027"
+                        stroke-width="4"
+                    />
+                    <circle cx="731" cy="88" r="18" fill="#ec2027" />
+                    <text
+                        x="731"
+                        y="96"
+                        text-anchor="middle"
+                        style="font-size: 23px; font-weight: 600; fill: #fff"
+                    >
+                        1
+                    </text>
+                    <rect
+                        x="798"
+                        y="12"
+                        width="92"
+                        height="50"
+                        rx="8"
+                        fill="none"
+                        stroke="#ec2027"
+                        stroke-width="4"
+                    />
+                    <circle cx="844" cy="88" r="18" fill="#ec2027" />
+                    <text
+                        x="844"
+                        y="96"
+                        text-anchor="middle"
+                        style="font-size: 23px; font-weight: 600; fill: #fff"
+                    >
+                        2
+                    </text>
+                    <rect
+                        x="1236"
+                        y="8"
+                        width="184"
+                        height="58"
+                        rx="8"
+                        fill="none"
+                        stroke="#ec2027"
+                        stroke-width="4"
+                    />
+                    <circle cx="1328" cy="92" r="18" fill="#ec2027" />
+                    <text
+                        x="1328"
+                        y="100"
+                        text-anchor="middle"
+                        style="font-size: 23px; font-weight: 600; fill: #fff"
+                    >
+                        3
+                    </text>
+                    <rect
+                        x="1502"
+                        y="92"
+                        width="40"
+                        height="44"
+                        rx="8"
+                        fill="none"
+                        stroke="#ec2027"
+                        stroke-width="4"
+                    />
+                    <circle cx="1478" cy="114" r="18" fill="#ec2027" />
+                    <text
+                        x="1478"
+                        y="122"
+                        text-anchor="middle"
+                        style="font-size: 23px; font-weight: 600; fill: #fff"
+                    >
+                        4
+                    </text>
+                    <rect
+                        x="1092"
+                        y="146"
+                        width="430"
+                        height="48"
+                        rx="8"
+                        fill="none"
+                        stroke="#ec2027"
+                        stroke-width="4"
+                    />
+                    <circle cx="1496" cy="170" r="18" fill="#ec2027" />
+                    <text
+                        x="1496"
+                        y="178"
+                        text-anchor="middle"
+                        style="font-size: 23px; font-weight: 600; fill: #fff"
+                    >
+                        5
+                    </text>
+                </svg>
+            </figure>
+            <ol>
+                <li><b>Structure</b> holds everything on the website, in folders.</li>
+                <li>
+                    <b>Preview</b> shows the website with your drafts in it.
+                    <a href="#preview">See Preview</a>.
+                </li>
+                <li>Keep this on <b>Drafts</b>. You can't edit while it's on <b>Published</b>.</li>
+                <li><b>+</b> adds an item to the list below it.</li>
+                <li><b>Search list</b> finds an item by name.</li>
+            </ol>
+        </section>
         <h2 id="around" data-toc="Where to find things">Where to find things</h2>
-        <p>
-            Everything is sorted into folders. Click an item to edit it, or <b>+</b> to add a new
-            one.
-        </p>
-        <figure class="shot" style="width: 104mm">
-            <img
-                src="editor-manual-images/overview.png"
-                alt="The studio with the Catalogue folder and its list of products open"
-            />
-            <figcaption>The products, inside the Catalogue folder.</figcaption>
-        </figure>
-
+        <p>Click an item to edit it.</p>
         <table class="where">
             <thead>
                 <tr>
@@ -682,16 +674,51 @@
                 <tr>
                     <td><a href="#settings">Site Settings</a></td>
                     <td>
-                        Contact details, social links, footer, consultation banner and contact form
+                        Contact details, social links, footer, consultation banner, contact form
                     </td>
                 </tr>
                 <tr>
-                    <td><a href="#pages">Pages</a></td>
+                    <td><a href="#pages">Pages → Home Page</a></td>
                     <td>
-                        The headings, text and photos on each page: Home, About, Services,
-                        Portfolio, Products, Insights, Careers, Contact and Page Not Found. Job
-                        openings and staff testimonials are in Careers Page.
+                        The opening heading, video and buttons; the Why Espacio Diseño, Our
+                        Services, 3D renders, Our Commitment, Furniture, Our Clients and
+                        Testimonials sections; the closing statement
                     </td>
+                </tr>
+                <tr>
+                    <td><a href="#pages">Pages → About Page</a></td>
+                    <td>
+                        Banner, tagline, company story, company values (also shown on Careers),
+                        careers band, community events and engagements, affiliations
+                    </td>
+                </tr>
+                <tr>
+                    <td><a href="#pages">Pages → Services Page</a></td>
+                    <td>Heading, background photo, introduction and advantages</td>
+                </tr>
+                <tr>
+                    <td><a href="#pages">Pages → Portfolio Page</a></td>
+                    <td>Heading, background photo, introduction and section headings</td>
+                </tr>
+                <tr>
+                    <td><a href="#pages">Pages → Products Page</a></td>
+                    <td>The heading above the products</td>
+                </tr>
+                <tr>
+                    <td><a href="#pages">Pages → Insights Page</a></td>
+                    <td>Banner, heading and the labels used around every article</td>
+                </tr>
+                <tr>
+                    <td><a href="#careers">Pages → Careers Page</a></td>
+                    <td>Banner, team testimonials, culture, benefits and open positions</td>
+                </tr>
+                <tr>
+                    <td><a href="#pages">Pages → Contact Page</a></td>
+                    <td>Heading, text, side photo and the quote on it</td>
+                </tr>
+                <tr>
+                    <td><a href="#pages">Pages → Page Not Found</a></td>
+                    <td>The message people see when an address doesn't exist</td>
                 </tr>
                 <tr>
                     <td><a href="#posts">Editorial → Posts</a></td>
@@ -702,18 +729,20 @@
                     <td>Projects on the Portfolio page</td>
                 </tr>
                 <tr>
-                    <td><a href="#products">Catalogue → Products</a></td>
+                    <td><a href="#product-add">Catalogue → Products</a></td>
                     <td>Every product, with its photo, description, category and tags</td>
                 </tr>
                 <tr>
-                    <td><a href="#category-edit">Catalogue → Categories</a></td>
+                    <td><a href="#products">Catalogue → Categories</a></td>
                     <td>The groups products belong to, such as Seating and Storage</td>
                 </tr>
                 <tr>
-                    <td><a href="#service-add">Catalogue → Services</a></td>
-                    <td>
-                        The services on the Services page, and which ones also show on the Home page
-                    </td>
+                    <td><a href="#tags">Catalogue → Tags</a></td>
+                    <td>Labels visitors use to narrow down products</td>
+                </tr>
+                <tr>
+                    <td><a href="#services">Catalogue → Services</a></td>
+                    <td>The services on the Services page, some also on the Home page</td>
                 </tr>
                 <tr>
                     <td><a href="#clients">Clients &amp; Testimonials → Clients</a></td>
@@ -728,1421 +757,988 @@
             </tbody>
         </table>
         <p>
-            Would you rather click on the website itself? See
-            <a href="#visual">Another way: edit from the preview</a>.
+            You can also edit by clicking on the page itself. See
+            <a href="#visual">Edit from the preview</a>. For problems, see
+            <a href="#appendix-b">Appendix B</a>.
         </p>
 
-        <h1 id="live" data-toc="Make your first changes">Make your first changes</h1>
+        <h1 id="live" data-toc="Editing and publishing">Editing and publishing</h1>
         <p class="lead">
-            The best way to learn the studio is to add something and publish it. This chapter walks
-            through two real jobs: adding a project and editing the About page.
+            How publishing works, with two examples: adding a project and editing the About page.
         </p>
-        <h2 id="publish" data-toc="How a change reaches the website">
-            How a change reaches the website
-        </h2>
-        <p>
-            Every change follows the same path. Nothing you type reaches the website until you press
-            <b>Publish</b>, so it's safe to try things.
-        </p>
-        <figure>
-            <svg
-                viewBox="0 0 680 88"
-                role="img"
-                aria-label="Edit saves a draft, Publish sends it to the website, and it is live a few minutes later"
-            >
-                <rect x="0" width="190" height="88" fill="#f3f3f3" />
-                <text x="14" y="28" class="b">1. Edit</text>
-                <text x="14" y="50">Saves by itself</text>
-                <text x="14" y="66">as a draft</text>
-                <rect x="245" width="190" height="88" fill="#ec2027" />
-                <text x="259" y="28" class="b w">2. Publish</text>
-                <text x="259" y="50" class="w">Sends your change</text>
-                <text x="259" y="66" class="w">to the website</text>
-                <rect x="490" width="190" height="88" fill="#f3f3f3" />
-                <text x="504" y="28" class="b">3. Live</text>
-                <text x="504" y="50">A few minutes later;</text>
-                <text x="504" y="66">refresh the page</text>
-                <path
-                    d="M205 44H229M450 44H474M224 39L229 44L224 49M469 39L474 44L469 49"
-                    stroke="#333"
-                    stroke-width="1.5"
-                    fill="none"
-                />
-            </svg>
-        </figure>
-        <h2 id="terms" data-toc="What draft, published and unpublished mean">
-            Draft, published and unpublished
-        </h2>
-        <p>You'll see these words throughout the studio.</p>
-        <table>
-            <thead>
-                <tr>
-                    <th>Word</th>
-                    <th>What it means</th>
-                    <th>Can visitors see it?</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Draft</td>
-                    <td>
-                        Something new, or a change you've made, that you haven't published yet. The
-                        studio saves it for you.
-                    </td>
-                    <td>No</td>
-                </tr>
-                <tr>
-                    <td>Published</td>
-                    <td>The version that's on the website.</td>
-                    <td>Yes</td>
-                </tr>
-                <tr>
-                    <td>Unpublished</td>
-                    <td>
-                        Something you've taken off the website. It stays in the studio as a draft,
-                        so you can publish it again later.
-                    </td>
-                    <td>No</td>
-                </tr>
-            </tbody>
-        </table>
-        <p>
-            When you edit something that's already published, visitors keep seeing the published
-            version until you press <b>Publish</b> again.
-        </p>
-        <h2 id="form" data-toc="The parts of a form">The parts of a form</h2>
-        <p>Every item opens as a form like this one.</p>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>
-                        <b>Published</b> and <b>Draft</b> switch between versions. Yellow means
-                        there are changes you haven't published.
-                    </li>
-                    <li>
-                        This <b>•••</b> menu holds <b>History</b>, for bringing back an older
-                        version.
-                    </li>
-                    <li>
-                        <b>Used on</b> lists the pages where the item appears. Click one to preview
-                        it there.
-                    </li>
-                    <li>
-                        <b>Publish</b> sends your changes to the website. It's grey if there's
-                        nothing to publish or something required is missing.
-                    </li>
-                    <li>
-                        This <b>•••</b> menu is for discarding changes, duplicating, unpublishing
-                        and deleting. Page forms and Site Settings only show it when there's
-                        something to discard.
-                    </li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 66mm">
-                <img
-                    src="editor-manual-images/form-parts.png"
-                    alt="A project's form with its five main parts numbered"
-                />
+        <section>
+            <h2 id="publish" data-toc="How a change reaches the website">
+                How a change reaches the website
+            </h2>
+            <p>Nothing reaches the website until you press <b>Publish</b>.</p>
+            <figure>
+                <svg
+                    viewBox="0 0 680 88"
+                    role="img"
+                    aria-label="Edit saves a draft, Publish sends it to the website, and it is live a few minutes later"
+                >
+                    <rect x="0" width="190" height="88" fill="#f3f3f3" />
+                    <text x="14" y="28" class="b">1. Edit</text>
+                    <text x="14" y="50">Saves by itself</text>
+                    <text x="14" y="66">as a draft</text>
+                    <rect x="245" width="190" height="88" fill="#ec2027" />
+                    <text x="259" y="28" class="b w">2. Publish</text>
+                    <text x="259" y="50" class="w">Sends your change</text>
+                    <text x="259" y="66" class="w">to the website</text>
+                    <rect x="490" width="190" height="88" fill="#f3f3f3" />
+                    <text x="504" y="28" class="b">3. Live</text>
+                    <text x="504" y="50">A few minutes later;</text>
+                    <text x="504" y="66">refresh the page</text>
+                    <path
+                        d="M205 44H229M450 44H474M224 39L229 44L224 49M469 39L474 44L469 49"
+                        stroke="#333"
+                        stroke-width="1.5"
+                        fill="none"
+                    />
+                </svg>
             </figure>
-        </div>
-        <h2 id="example-project" data-toc="Walkthrough: add a new project">
-            Walkthrough: add a new project
-        </h2>
-        <p>
-            Say you've finished an office fit-out and want to feature it on the Portfolio page. The
-            details here are made up, so use a real project of your own.
-        </p>
-        <h3 id="example-project-19">Fill it in</h3>
-        <div class="side">
-            <div>
-                <ol start="1">
-                    <li>
-                        Go to <b>Editorial → Projects</b> and click <b>+</b>. An empty form opens.
-                    </li>
-                    <li>Fill it in like this:</li>
-                </ol>
+        </section>
+        <section>
+            <h2 id="terms" data-toc="Draft, published and unpublished">
+                Draft, published and unpublished
+            </h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Word</th>
+                        <th>What it means</th>
+                        <th>Can visitors see it?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Draft</td>
+                        <td>Unpublished work. It saves automatically.</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>Published</td>
+                        <td>On the website. Later edits stay hidden until you publish again.</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Unpublished</td>
+                        <td>Taken off the website but kept in the studio as a draft.</td>
+                        <td>No</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2 id="form" data-toc="The parts of a form">The parts of a form</h2>
+
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>
+                            <b>Published</b> and <b>Draft</b> switch between versions. Yellow means
+                            there are changes you haven't published.
+                        </li>
+                        <li><b>•••</b> at the top holds <b>History</b>, with older versions.</li>
+                        <li>
+                            <b>Used on</b> lists the pages showing the item. Click one to preview
+                            it.
+                        </li>
+                        <li>
+                            <b>Publish</b> is grey if nothing has changed or a required field is
+                            empty.
+                        </li>
+                        <li>
+                            <b>•••</b> next to Publish has Discard changes, Duplicate, Unpublish and
+                            Delete. Pages and Site Settings only have Discard changes.
+                        </li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 60mm">
+                    <img
+                        src="editor-manual-images/form-parts.png"
+                        alt="A project's form with its five main parts numbered"
+                    />
+                </figure>
             </div>
-            <figure class="shot" style="width: 62mm">
-                <img
-                    src="editor-manual-images/list-add.png"
-                    alt="The Projects list with its + button marked"
-                />
-                <figcaption>
-                    The <b>+</b> button. A green dot means published. An orange dot means there are
-                    changes you haven't published.
-                </figcaption>
-            </figure>
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Field</th>
-                    <th>What to enter</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Title</td>
-                    <td>Makati Office Fit-Out</td>
-                </tr>
-                <tr>
-                    <td>Slug</td>
-                    <td>Click <b>Generate</b>. It becomes “makati-office-fit-out”.</td>
-                </tr>
-                <tr>
-                    <td>Client</td>
-                    <td>Santos Shared Services</td>
-                </tr>
-                <tr>
-                    <td>Featured</td>
-                    <td>On</td>
-                </tr>
-                <tr>
-                    <td>Cover image</td>
-                    <td>
-                        Upload your best photo. For <b>Alt text</b>, describe it: “Open-plan office
-                        with long white desks and green panels”.
-                    </td>
-                </tr>
-                <tr>
-                    <td>Images</td>
-                    <td>Leave empty. Featured projects don't show these.</td>
-                </tr>
-                <tr>
-                    <td>Video URL</td>
-                    <td>Leave empty, unless you have a video.</td>
-                </tr>
-                <tr>
-                    <td>Body</td>
-                    <td>
-                        “A full-floor fit-out for a growing team of 80. We planned the layout,
-                        supplied the desks and chairs, and finished in six weeks.”
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <div class="note">
+        </section>
+        <section>
+            <h2 id="example-project" data-toc="Example: add a project">Example: add a project</h2>
             <p>
-                <b>What's happening:</b> the studio saves the project as a <b>draft</b> while you
-                type. You can close it and come back later. Visitors can't see it.
+                Say you've finished an office fit-out and want to feature it on the Portfolio page.
+                The details below are samples.
             </p>
-        </div>
-        <h3 id="example-project-17">Check it</h3>
-        <div class="side">
-            <div>
-                <ol start="3">
-                    <li>
-                        Open <b>Used on</b> at the top of the form and click <b>Portfolio page</b>.
-                        Your project is the first featured project.
-                    </li>
-                    <li>
-                        Check the photo. If it's cut badly, click its crop icon and move the circle.
-                    </li>
-                </ol>
+            <h3 id="example-project-19">Fill it in</h3>
+            <div class="side">
+                <div>
+                    <ol start="1">
+                        <li>Go to <b>Editorial → Projects</b> and click <b>+</b>.</li>
+                        <li>Fill in the fields in the table.</li>
+                    </ol>
+                    <p>
+                        In the list, a green dot means published and an orange dot means unpublished
+                        changes.
+                    </p>
+                </div>
+                <figure class="shot" style="width: 44mm">
+                    <img
+                        src="editor-manual-images/list-add.png"
+                        alt="The Projects list with its + button marked"
+                    />
+                </figure>
             </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>What to enter</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Title</td>
+                        <td>Makati Office Fit-Out</td>
+                    </tr>
+                    <tr>
+                        <td>Slug</td>
+                        <td>Click <b>Generate</b>. It becomes “makati-office-fit-out”.</td>
+                    </tr>
+                    <tr>
+                        <td>Client</td>
+                        <td>Santos Shared Services</td>
+                    </tr>
+                    <tr>
+                        <td>Featured</td>
+                        <td>On</td>
+                    </tr>
+                    <tr>
+                        <td>Cover image</td>
+                        <td>
+                            Upload a photo. <b>Alt text</b>: “Open-plan office with long white desks
+                            and green panels”.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Images</td>
+                        <td>Leave empty. Only gallery projects show these.</td>
+                    </tr>
+                    <tr>
+                        <td>Video URL</td>
+                        <td>Optional</td>
+                    </tr>
+                    <tr>
+                        <td>Body</td>
+                        <td>
+                            “A full-floor fit-out for a growing team of 80. We planned the layout,
+                            supplied the desks and chairs, and finished in six weeks.”
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="note">
+                <p>The project saves as a <b>draft</b> as you type. Visitors can't see it yet.</p>
+            </div>
+        </section>
+        <section>
+            <h3 id="example-project-17">Check it</h3>
+            <div class="side">
+                <div>
+                    <ol start="3">
+                        <li>
+                            Open <b>Used on</b> at the top of the form and click
+                            <b>Portfolio page</b> to preview it.
+                        </li>
+                        <li>
+                            If the photo is cropped badly, click its crop icon and move the circle.
+                        </li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 56mm">
+                    <img
+                        src="editor-manual-images/used-on.png"
+                        alt="Used on, opened to show the Portfolio page"
+                    />
+                </figure>
+            </div>
+        </section>
+        <section>
+            <h3>Publish it</h3>
+            <ol start="5">
+                <li>Press <b>Publish</b>.</li>
+                <li>Refresh the Portfolio page after a few minutes. The project is live.</li>
+            </ol>
+
+            <div class="note" id="know" data-toc="Slugs and alt text">
+                <p id="slug">
+                    <b>Slug:</b> the end of a page's web address, such as “choosing-office-chairs”.
+                    Changing it after publishing breaks existing links.
+                </p>
+                <p id="alt">
+                    <b>Alt text:</b> a short description of a photo, important for accessibility
+                    (screen readers) and SEO (Google). Videos have no alt text field, so give the
+                    project and the YouTube video clear titles.
+                </p>
+            </div>
+        </section>
+        <section>
+            <h2 id="example-about" data-toc="Example: edit the About page">
+                Example: edit the About page
+            </h2>
+            <p>
+                Say you want to reword the sentence under the main heading and add a company value.
+            </p>
+            <h3 id="example-about-26">Make your changes</h3>
+            <div class="side">
+                <div>
+                    <ol start="1">
+                        <li>Go to <b>Pages → About Page</b>.</li>
+                        <li>
+                            On the <b>Top of page</b> tab, find <b>Tagline</b> and change its
+                            <b>Text</b>.
+                        </li>
+                        <li>Open the <b>Story &amp; values</b> tab.</li>
+                        <li>Under <b>Company values</b>, click <b>Add item</b> below the list.</li>
+                        <li>Fill in <b>Value</b> and <b>Description</b>, then close the pop-up.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 62mm">
+                    <img
+                        src="editor-manual-images/page-tabs.png"
+                        alt="The About Page form with its tabs marked"
+                    />
+                </figure>
+            </div>
+            <div class="note">
+                <p>Both changes are in your <b>draft</b>. The live page hasn't changed.</p>
+            </div>
+        </section>
+        <section>
+            <h3>Check and publish</h3>
+            <ol start="6">
+                <li>
+                    Open <b>Used on</b> at the top of the form and click <b>About page</b> to
+                    preview it.
+                </li>
+                <li>Press <b>Publish</b>. Both changes go live together.</li>
+                <li>Refresh the About page after a few minutes.</li>
+            </ol>
+            <p>Company values also appear on the Careers page.</p>
+        </section>
+        <h1 id="undo" data-toc="Undo, unpublish or delete">Undo, unpublish or delete</h1>
+
+        <section>
+            <h2 id="discard" data-toc="Discard changes you haven't published">
+                Discard changes you haven't published
+            </h2>
+            <p>
+                Returns the item to its published version. If it was never published,
+                <a href="#delete">delete</a> it instead.
+            </p>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Open the item.</li>
+                        <li>
+                            Open the <b>•••</b> menu next to Publish and choose
+                            <b>Discard changes</b>.
+                        </li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 56mm">
+                    <img
+                        src="editor-manual-images/publish-draft.png"
+                        alt="The menu of an item with changes that haven't been published: Discard changes, Duplicate and Delete"
+                    />
+                </figure>
+            </div>
+        </section>
+        <section>
+            <h2 id="restore" data-toc="Bring back an older version">Bring back an older version</h2>
+
+            <ol>
+                <li>
+                    Open the item and click <b>Published</b> at the top of its form. The bar across
+                    the top turns green.
+                </li>
+                <li>
+                    Open the <b>•••</b> menu at the top right of the form and choose <b>History</b>.
+                </li>
+                <li>Click an earlier version to view it.</li>
+                <li>Click <b>Revert to revision</b> at the bottom and confirm.</li>
+                <li>Click <b>Draft</b> at the top and check the item.</li>
+                <li>Press <b>Publish</b>.</li>
+            </ol>
             <figure class="shot" style="width: 64mm">
                 <img
-                    src="editor-manual-images/used-on.png"
-                    alt="Used on, opened to show the Portfolio page"
+                    src="editor-manual-images/history.png"
+                    alt="The Home Page with Published selected, the History list on the right and the Revert to revision button at the bottom"
                 />
-                <figcaption><b>Used on</b>, opened. Click the page to preview it.</figcaption>
+                <figcaption>History, with an earlier version of the Home Page selected.</figcaption>
             </figure>
-        </div>
-        <div class="note">
+        </section>
+        <section>
+            <h2 id="unpublish" data-toc="Unpublish something">Unpublish something</h2>
             <p>
-                <b>What's happening:</b> this is a preview of the website with your draft in it.
-                Only people using the studio can see it.
+                Takes an item off the website but keeps it in the studio, so you can publish it
+                again.
             </p>
-        </div>
-        <h3>Publish it</h3>
-        <ol start="5">
-            <li>Press <b>Publish</b>.</li>
-            <li>Wait a few minutes, then refresh the Portfolio page on the website.</li>
-        </ol>
-        <div class="note">
-            <p>
-                <b>What's happening:</b> the project is now <b>published</b>, and the website is
-                updating itself to include it. Once that's done, everyone can see it.
-            </p>
-        </div>
-        <h2 id="example-about" data-toc="Walkthrough: edit the About page">
-            Walkthrough: edit the About page
-        </h2>
-        <p>
-            This time you're changing something that's already on the website. Say you want to
-            reword the sentence under the big heading and add a new company value.
-        </p>
-        <h3 id="example-about-26">Make your changes</h3>
-        <div class="side">
-            <div>
-                <ol start="1">
-                    <li>
-                        Click <b>Preview</b> at the top of the studio and check that <b>Edit</b> at
-                        the top left is on.
-                    </li>
-                    <li>In the website's menu, open <b>About</b> and choose <b>About us</b>.</li>
-                    <li>
-                        Click the sentence under the big heading. Its field opens on the right. If
-                        it doesn't, click again.
-                    </li>
-                    <li>
-                        Type the new sentence, such as “We design workspaces that people enjoy
-                        coming to.” The page updates as you type.
-                    </li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 76mm">
-                <img
-                    src="editor-manual-images/click-text.png"
-                    alt="The About page in Preview with Edit switched on. The clicked sentence is outlined and its field is open on the right"
-                />
-                <figcaption>
-                    Click the sentence on the left and its field opens on the right.
-                </figcaption>
-            </figure>
-        </div>
-        <ol start="5">
-            <li>
-                Scroll down the page and click the heading <b>Our Company Values</b>. The list of
-                values opens on the right.
-            </li>
-            <li>
-                Scroll to the end of that list and click <b>Add item</b> (<a href="#lists"
-                    >see what that looks like</a
-                >).
-            </li>
-            <li>
-                In <b>Value</b>, enter “Sustainability”. In <b>Description</b>, enter “We choose
-                materials that last.”
-            </li>
-            <li>Close the pop-up and look at the page. The new value comes last.</li>
-        </ol>
-        <div class="note">
-            <p>
-                <b>What's happening:</b> the About page now has two versions. The
-                <b>published</b> one is still on the website, unchanged. Your <b>draft</b> has the
-                new sentence and value, and only shows in the studio.
-            </p>
-        </div>
-        <h3>Publish them</h3>
-        <ol start="9">
-            <li>Read both changes once more, then press <b>Publish</b>.</li>
-            <li>Wait a few minutes, then refresh the About page on the website.</li>
-        </ol>
-        <div class="note">
-            <p>
-                <b>What's happening:</b> your draft has replaced the published version, and both
-                changes go live together. The studio keeps the old version in case you want it back.
-            </p>
-        </div>
-        <p>Company values also show on the Careers page, so the new one appears there too.</p>
-        <p>
-            Changed your mind about any of this? The next chapter covers undoing, unpublishing and
-            deleting.
-        </p>
-
-        <h1 id="undo" data-toc="Undo, unpublish or delete">Undo, unpublish or delete</h1>
-        <p class="lead">Which one you need depends on whether you've already published.</p>
-        <h2 id="discard" data-toc="Discard changes you haven't published">
-            Discard changes you haven't published
-        </h2>
-        <p>
-            Say you've reworded the About page but don't like it, and you haven't published yet.
-            This puts the item back to its published version. If you've never published the item,
-            <a href="#delete">delete</a> it instead.
-        </p>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>Open the item.</li>
-                    <li>
-                        Open the <b>•••</b> menu next to Publish and choose <b>Discard changes</b>.
-                    </li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 56mm">
-                <img
-                    src="editor-manual-images/publish-draft.png"
-                    alt="The menu of an item with changes that haven't been published: Discard changes, Duplicate and Delete"
-                />
-                <figcaption>The menu of an item with changes you haven't published.</figcaption>
-            </figure>
-        </div>
-        <h2 id="restore" data-toc="Bring back an older version">Bring back an older version</h2>
-        <p>Say you've published the new About page and want the old one back.</p>
-        <ol>
-            <li>
-                Open the item and click <b>Published</b> at the top of its form. The bar across the
-                top turns green.
-            </li>
-            <li>
-                Open the <b>•••</b> menu at the top right of the form and choose <b>History</b>.
-            </li>
-            <li>Click an earlier version. The form shows how the item looked then.</li>
-            <li>Click <b>Revert to revision</b> at the bottom and confirm.</li>
-            <li>Click <b>Draft</b> at the top and check the item.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <figure class="shot" style="width: 92mm">
-            <img
-                src="editor-manual-images/history.png"
-                alt="The Home Page with Published selected, the History list on the right and the Revert to revision button at the bottom"
-            />
-            <figcaption>History, with an earlier version of the Home Page selected.</figcaption>
-        </figure>
-        <p>
-            If the studio says it <b>couldn't find the document revision</b>, click
-            <b>Published</b> at the top and pick the version again.
-        </p>
-        <h2 id="unpublish" data-toc="Unpublish something">Unpublish something</h2>
-        <p>
-            Say a client asks you to take their project down for now. Unpublishing takes an item off
-            the website but keeps it in the studio, so you can publish it again later.
-        </p>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>Open the item.</li>
-                    <li>
-                        If you've made changes you haven't published, click <b>Published</b> at the
-                        top of the form. Otherwise Unpublish won't be in the menu.
-                    </li>
-                    <li>
-                        Open the <b>•••</b> menu next to Publish and choose <b>Unpublish</b>, then
-                        confirm.
-                    </li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 56mm">
-                <img
-                    src="editor-manual-images/publish-published.png"
-                    alt="The menu of a published item: Unpublish, Duplicate and Delete"
-                />
-                <figcaption>The menu of a published item.</figcaption>
-            </figure>
-        </div>
-        <h2 id="delete" data-toc="Delete something for good">Delete something for good</h2>
-        <p>
-            This removes an item from the website and the studio. If you might want it back,
-            unpublish it instead.
-        </p>
-        <ol>
-            <li>Open the item.</li>
-            <li>
-                Open the <b>•••</b> menu next to Publish and choose <b>Delete</b>, then confirm.
-            </li>
-        </ol>
-        <p>
-            If the studio warns that other items refer to this one, cancel and change those items
-            first. For example, move a category's products to another category before deleting it.
-        </p>
-        <h1 id="preview" data-toc="Previewing your changes">Previewing your changes</h1>
-        <p class="lead">
-            Preview shows the website with your drafts in it. Only people using the studio can see
-            it. You don't have to use it, but it's a good way to check your work before publishing.
-        </p>
-        <h2 id="preview-page" data-toc="Edit a page in Preview">Edit a page in Preview</h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>
-                        Click <b>Preview</b> at the top of the studio. The website appears on the
-                        left.
-                    </li>
-                    <li>Use the website's own menu to go to the page you want.</li>
-                    <li>
-                        Click the text you want to change. Its form opens on the right. If it
-                        doesn't, click again.
-                    </li>
-                    <li>Make your change. The page updates as you type.</li>
-                    <li>
-                        Happy with it? Press <b>Publish</b>. If not, keep editing, or leave it as a
-                        draft.
-                    </li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 92mm">
-                <img
-                    src="editor-manual-images/preview.png"
-                    alt="The Services page in Preview, with its form on the right. The Preview tab and the Edit switch are marked"
-                />
-                <figcaption>
-                    The Services page in Preview, with its form on the right. In a narrow window,
-                    <b>Preview</b> is in the menu at the top left.
-                </figcaption>
-            </figure>
-        </div>
-        <h2 id="preview-item" data-toc="Preview something you're already editing">
-            Preview something you're already editing
-        </h2>
-        <ol>
-            <li>Open <b>Used on</b> at the top of its form.</li>
-            <li>Click a page in the list to see your draft there.</li>
-        </ol>
-        <h2 id="preview-odd" data-toc="If something looks odd in Preview">
-            If something looks odd in Preview
-        </h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>What you see</th>
-                    <th>What to know</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Clicking a button or link opens its form</td>
-                    <td>
-                        Preview is set up for editing, so a click selects the text. To use buttons
-                        and links normally, turn off <b>Edit</b> at the top left.
-                    </td>
-                </tr>
-                <tr>
-                    <td>The menu or footer doesn't show your change</td>
-                    <td>
-                        They only show what's already published. Your change will appear there after
-                        you publish.
-                    </td>
-                </tr>
-                <tr>
-                    <td>“Showing the last version that worked”</td>
-                    <td>A required photo or text is empty. Fill it in and the page catches up.</td>
-                </tr>
-                <tr>
-                    <td>The contact form doesn't send</td>
-                    <td>It's switched off in Preview, so you can't send a message by accident.</td>
-                </tr>
-            </tbody>
-        </table>
-        <h1 id="fields" data-toc="Photos, slugs and lists">Photos, slugs and lists</h1>
-        <p class="lead">These work the same way everywhere in the studio.</p>
-
-        <h2 id="photos" data-toc="Add a photo">Add a photo</h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>
-                        Drag a photo onto the image field, or click <b>Upload</b>. To reuse one
-                        that's already in the studio, click <b>Select</b>.
-                    </li>
-                    <li>
-                        Fill in <b>Alt text</b>, which describes the photo for people who can't see
-                        it, such as “Open-plan office with green acoustic panels”. Don't start with
-                        “Image of”.
-                    </li>
-                    <li>Press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 66mm">
-                <img
-                    src="editor-manual-images/upload.png"
-                    alt="An empty image field with its Upload and Select buttons marked, and the Alt text field below"
-                />
-                <figcaption>An empty image field, with <b>Alt text</b> below it.</figcaption>
-            </figure>
-        </div>
-        <p>
-            About 2,000 pixels wide is plenty. Avoid very large files for page banners and
-            backgrounds, which are shown as uploaded.
-        </p>
-        <h2 id="crop" data-toc="Choose which part of a photo shows">
-            Choose which part of a photo shows
-        </h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>Click the crop icon on the photo.</li>
-                    <li>Drag the circle onto what matters most.</li>
-                    <li>Drag the edges of the frame if you want to trim the photo.</li>
-                    <li>Press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 50mm">
-                <img
-                    src="editor-manual-images/crop.png"
-                    alt="The crop tool, with a circle around an orange chair and handles at the edges of the photo"
-                />
-                <figcaption>Drag the circle or the edges.</figcaption>
-            </figure>
-        </div>
-        <h2 id="photo-replace" data-toc="Replace or remove a photo">Replace or remove a photo</h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>Open the <b>•••</b> menu on the photo.</li>
-                    <li>
-                        To replace it, choose <b>Upload</b> or <b>Select</b>. To remove it, choose
-                        <b>Clear field</b>.
-                    </li>
-                    <li>If you replaced it, check that the alt text still fits.</li>
-                    <li>Press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 72mm">
-                <img
-                    src="editor-manual-images/photo-menu.png"
-                    alt="The menu on a photo: Upload, Select, Download, Copy URL and Clear field"
-                />
-                <figcaption>The crop icon is to the left of the <b>•••</b> menu.</figcaption>
-            </figure>
-        </div>
-        <h2 id="slugs" data-toc="Understand slugs">Slugs</h2>
-        <div class="side">
-            <div>
-                <p>
-                    A slug is the last part of a page's web address, such as
-                    <b>choosing-office-chairs</b>. Type the title first, then click
-                    <b>Generate</b> next to the Slug field.
-                </p>
-                <div class="note warn">
-                    <p>
-                        <b>Don't change the slug of something already published.</b> Its web address
-                        changes, and links people saved or shared stop working. You can change the
-                        title freely.
-                    </p>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Open the item.</li>
+                        <li>
+                            If it has unpublished changes, click <b>Published</b> at the top of the
+                            form.
+                        </li>
+                        <li>
+                            Open the <b>•••</b> menu next to Publish and choose <b>Unpublish</b>,
+                            then confirm.
+                        </li>
+                    </ol>
                 </div>
+                <figure class="shot" style="width: 56mm">
+                    <img
+                        src="editor-manual-images/publish-published.png"
+                        alt="The menu of a published item: Unpublish, Duplicate and Delete"
+                    />
+                </figure>
             </div>
-            <figure class="shot" style="width: 72mm">
-                <img
-                    src="editor-manual-images/generate.png"
-                    alt="The Title and Slug fields with the Generate button marked"
-                />
-            </figure>
-        </div>
-
-        <h2 id="lists" data-toc="Add, reorder or remove items in a list">Lists inside a form</h2>
-        <p>Jobs, gallery photos and company values are lists inside a larger form.</p>
-        <div class="side">
-            <div>
-                <ul>
-                    <li><b>Add:</b> click <b>Add item</b> under the list.</li>
-                    <li><b>Reorder:</b> drag an item by the dots on its left.</li>
-                    <li>
-                        <b>Remove:</b> open the item's <b>•••</b> menu and choose <b>Remove</b>.
-                    </li>
-                </ul>
-            </div>
-            <figure class="shot" style="width: 70mm">
-                <img
-                    src="editor-manual-images/list-menu.png"
-                    alt="A list of company values. The dots on the left, the menu on the right, Remove and Add item are marked"
-                />
-                <figcaption>The dots, the <b>•••</b> menu and <b>Add item</b>.</figcaption>
-            </figure>
-        </div>
-        <p>Then publish the whole form.</p>
-
-        <h1 id="visual" data-toc="Another way: edit from the preview">
-            Another way: edit from the preview
-        </h1>
-        <p class="lead">
-            If you'd rather point at what you want to change than look through the folders, work
-            from Preview instead. Both ways change the same things.
-        </p>
-        <div class="note">
+        </section>
+        <section>
+            <h2 id="delete" data-toc="Delete something">Delete something</h2>
             <p>
-                <b>To start:</b> click <b>Preview</b> at the top of the studio, check that
-                <b>Edit</b> at the top left is on, and use the website's menu to go to the page you
-                want. Only adding something new starts in the folders.
-                <a href="#preview-page">See what it looks like</a>.
+                Removes an item from the website and the studio. To keep a copy, unpublish it
+                instead.
             </p>
-        </div>
-        <h2 id="visual-text" data-toc="Change text from the preview">
-            Change text from the preview
-        </h2>
-        <ol>
-            <li>
-                Click the text on the page. Its form opens on the right. If it doesn't, click again.
-            </li>
-            <li>Make your change and watch the page update.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="visual-photo" data-toc="Change a photo from the preview">
-            Change a photo from the preview
-        </h2>
-        <ol>
-            <li>Click the photo. Its alt text opens on the right, with the photo just above it.</li>
-            <li>
-                Open the <b>•••</b> menu on the photo and choose <b>Upload</b> or <b>Select</b>.
-            </li>
-            <li>Check that the alt text still fits.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <p>
-            Some photos, such as page banners and product photos, can't be clicked. Click the title
-            or text that goes with the photo instead, then find the photo in the form.
-        </p>
-        <h2 id="visual-item" data-toc="Edit a project, product or service from the preview">
-            Edit a project, product or service from the preview
-        </h2>
-        <ol>
-            <li>Go to the Portfolio, Products or Services page.</li>
-            <li>Click the item's title. Its form opens on the right.</li>
-            <li>Make your changes.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="visual-article" data-toc="Edit an article from the preview">
-            Edit an article from the preview
-        </h2>
-        <ol>
-            <li>
-                Go to the Insights page and click the article's title. Its form opens on the right.
-            </li>
-            <li>
-                Open <b>Used on</b> at the top of the form and click the article to see it in full.
-            </li>
-            <li>Make your changes, but leave the slug as it is.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="visual-new" data-toc="Add something new and watch it take shape">
-            Add something new and watch it take shape
-        </h2>
-        <ol>
-            <li>
-                Click <b>Structure</b> at the top of the studio to go back to the folders. Open the
-                right folder and click <b>+</b>.
-            </li>
-            <li>Enter the title or name. If there's a Slug field, click <b>Generate</b>.</li>
-            <li>
-                Open <b>Used on</b> at the top of the form and click a page. The preview opens with
-                your form beside it.
-            </li>
-            <li>
-                Fill in the rest. The page may not show the new item until its required text and
-                photos are in.
-            </li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="visual-list" data-toc="Edit something you can't click">
-            Edit something you can't click
-        </h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>
-                        Close the form on the right. You'll see a list of everything used on this
-                        page.
-                    </li>
-                    <li>Click the item you want to edit.</li>
-                    <li>Make your changes.</li>
-                    <li>Press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 50mm">
-                <img
-                    src="editor-manual-images/page-items.png"
-                    alt="The Products page in Preview with the list of items on the right"
-                />
-            </figure>
-        </div>
-        <p>
-            The menu and footer only show what's already published. To change the footer, go to
-            <a href="#settings">Site Settings</a>.
-        </p>
-        <h1 id="help" data-toc="If something goes wrong">If something goes wrong</h1>
-        <table>
-            <thead>
-                <tr>
-                    <th>Problem</th>
-                    <th>What to try</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>I published, but the website hasn't changed</td>
-                    <td>
-                        Check that you're on the <a href="#basics">current address</a>, wait ten
-                        minutes, then refresh the page. Check that the item was published and isn't
-                        still a draft. If it's still missing, tell your web developer: the website's
-                        automatic update may have stopped.
-                    </td>
-                </tr>
-                <tr>
-                    <td>I can't press Publish</td>
-                    <td>
-                        Something required is missing or invalid. Look for fields marked in red,
-                        most often <b>Slug</b> or <b>Alt text</b>. If nothing is marked, there may
-                        be no changes to publish.
-                    </td>
-                </tr>
-                <tr>
-                    <td>I can't type in any field, or an item is missing from a list</td>
-                    <td>
-                        If the bar across the top of the studio is green, you're looking at
-                        published versions only. Click the arrow beside <b>Published</b> at the top
-                        right and choose <b>Drafts</b>.<img
-                            class="cell"
-                            src="editor-manual-images/view-switch.png"
-                            alt="The menu at the top right, open, with Drafts marked"
-                        />
-                    </td>
-                </tr>
-                <tr>
-                    <td>The studio says the slug is already in use</td>
-                    <td>
-                        Another item has the same slug, often because this one was duplicated. Click
-                        <b>Generate</b> after changing the title.
-                    </td>
-                </tr>
-                <tr>
-                    <td>The wrong part of a photo is showing</td>
-                    <td>
-                        Use the crop icon to move the circle. See
-                        <a href="#crop">Choose which part of a photo shows</a>.
-                    </td>
-                </tr>
-                <tr>
-                    <td>My project's photos or text don't show</td>
-                    <td>
-                        Check whether <b>Featured</b> is on. Each type shows different things. See
-                        <a href="#projects">Projects</a>.
-                    </td>
-                </tr>
-                <tr>
-                    <td>I published a mistake</td>
-                    <td>
-                        Bring back an earlier version from <b>History</b>. See
-                        <a href="#restore">Bring back an older version</a>.
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h2 id="good" data-toc="Good to know">Good to know</h2>
-        <p>
-            To take anything off the website, see <a href="#unpublish">Unpublish something</a> or
-            <a href="#delete">Delete something for good</a>.
-        </p>
-        <h3>Projects</h3>
-        <ul>
-            <li>
-                The project added to the studio most recently comes first. This can't be rearranged.
-            </li>
-            <li>
-                A featured project doesn't show the photos in Images. A gallery project doesn't show
-                its client or Body text.
-            </li>
-            <li>Long text in a featured project is shortened with a “Read more” button.</li>
-            <li>
-                A video replaces the project's photos. A YouTube video shows its YouTube thumbnail
-                instead of the project's cover image.
-            </li>
-        </ul>
-        <h3>Products</h3>
-        <ul>
-            <li>
-                The product added most recently comes first. Visitors can switch to oldest first.
-            </li>
-            <li>A new category gets its own page and a tile on the Home and Products pages.</li>
-            <li>
-                The five main categories (Desking, Panels, Seating, Storage and Custom) can't be
-                deleted and their slugs are locked, because the site menu links to them.
-            </li>
-        </ul>
-        <h3>Articles</h3>
-        <ul>
-            <li>
-                Each article ends with links to the three newest other articles. The website adds
-                these by itself.
-            </li>
-        </ul>
-        <h2 id="developer" data-toc="What needs a web developer">What needs your web developer</h2>
-        <ul>
-            <li>Adding, removing or reordering links in the site menu</li>
-            <li>The contact form's fields</li>
-            <li>Uploading a new Home page video</li>
-            <li>New kinds of pages or sections, and changes to layout, colours or fonts</li>
-            <li>Giving someone else access to the studio, or removing it</li>
-        </ul>
-        <h1 id="appendix" data-toc="Appendix: each job in detail" class="part">
-            Appendix: each job in detail
+            <ol>
+                <li>Open the item.</li>
+                <li>
+                    Open the <b>•••</b> menu next to Publish and choose <b>Delete</b>, then confirm.
+                </li>
+            </ol>
+            <p>
+                If the studio warns that other items refer to it, cancel and change those first. For
+                example, move a category's products before deleting the category.
+                <a href="#tags">Tags</a> are the exception.
+            </p>
+        </section>
+        <h1 id="preview" data-toc="Previewing and editing on the page">
+            Previewing and editing on the page
         </h1>
         <p class="lead">
-            You've reached the end of the main manual. The rest is for looking things up: find the
-            job you need and follow its steps.
+            Preview shows the website with your drafts in it. Only studio users can see it.
         </p>
-        <h1 id="projects" data-toc="Projects">Projects</h1>
-        <p class="lead">
-            Projects make up the Portfolio page. Decide first whether a project is featured, because
-            that changes what visitors see.
-        </p>
-        <figure style="width: 130mm">
+        <section>
+            <h2 id="preview-item" data-toc="Preview an item you're editing">
+                Preview an item you're editing
+            </h2>
+            <p>Open <b>Used on</b> at the top of its form and click a page.</p>
+        </section>
+        <section>
+            <h2 id="preview-page" data-toc="Browse the website in Preview">
+                Browse the website in Preview
+            </h2>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>
+                            Click <b>Preview</b> at the top of the studio. The website appears on
+                            the left.
+                        </li>
+                        <li>Use the website's menu to go from page to page.</li>
+                        <li>
+                            To use the page's own buttons and links, turn off <b>Edit</b> at the top
+                            left.
+                        </li>
+                    </ol>
+                    <p>To return to the folders, click <b>Structure</b>.</p>
+                </div>
+                <figure class="shot" style="width: 92mm">
+                    <img
+                        src="editor-manual-images/preview.png"
+                        alt="The Services page in Preview, with its form on the right. The Preview tab and the Edit switch are marked"
+                    />
+                    <figcaption>
+                        In a narrow window, <b>Preview</b> is in the menu at the top left.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+        <section>
+            <h2 id="visual" data-toc="Edit from the preview">Edit from the preview</h2>
+            <p>While browsing, you can edit by clicking on the page.</p>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Check that <b>Edit</b> at the top left is on.</li>
+                        <li>
+                            Click the text or photo you want to change. Its form opens on the right.
+                            If it doesn't, click again.
+                        </li>
+                        <li>Make your change. The page updates as you type.</li>
+                        <li>Press <b>Publish</b>, or leave it as a draft.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 60mm">
+                    <img
+                        src="editor-manual-images/click-text.png"
+                        alt="The About page in Preview with Edit switched on. The clicked sentence is outlined and its field is open on the right"
+                    />
+                </figure>
+            </div>
+        </section>
+        <section>
+            <h2 id="visual-list" data-toc="Edit something you can't click">
+                Edit something you can't click
+            </h2>
+            <div class="side">
+                <div>
+                    <ul>
+                        <li>
+                            <b>Page banners and product photos:</b> click the title beside them,
+                            then find the photo in the form.
+                        </li>
+                        <li>
+                            <b>Anything else on the page:</b> close the form on the right to list
+                            everything the page uses, then click an item.
+                        </li>
+                        <li><b>The footer:</b> go to <a href="#settings">Site Settings</a>.</li>
+                    </ul>
+                </div>
+                <figure class="shot" style="width: 42mm">
+                    <img
+                        src="editor-manual-images/page-items.png"
+                        alt="The Products page in Preview with the list of items on the right"
+                    />
+                </figure>
+            </div>
+        </section>
+
+        <h1 id="fields" data-toc="Photos">Photos</h1>
+
+        <section>
+            <h2 id="photos" data-toc="Add a photo">Add a photo</h2>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>
+                            Drag a photo onto the image field, or click <b>Upload</b>. To reuse one
+                            that's already in the studio, click <b>Select</b>.
+                        </li>
+                        <li>
+                            Fill in <a href="#alt">Alt text</a>, such as “Open-plan office with
+                            green acoustic panels”.
+                        </li>
+                        <li>Press <b>Publish</b>.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 66mm">
+                    <img
+                        src="editor-manual-images/upload.png"
+                        alt="An empty image field with its Upload and Select buttons marked, and the Alt text field below"
+                    />
+                </figure>
+            </div>
+            <p>Aim for about 2,000 pixels wide. Very large files slow the page down.</p>
+        </section>
+        <section>
+            <h2 id="crop" data-toc="Choose which part of a photo shows">
+                Choose which part of a photo shows
+            </h2>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Click the crop icon on the photo.</li>
+                        <li>Drag the circle onto the main subject.</li>
+                        <li>Drag the edges to trim the photo.</li>
+                        <li>Press <b>Publish</b>.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 50mm">
+                    <img
+                        src="editor-manual-images/crop.png"
+                        alt="The crop tool, with a circle around an orange chair and handles at the edges of the photo"
+                    />
+                </figure>
+            </div>
+        </section>
+        <section>
+            <h2 id="photo-replace" data-toc="Replace or remove a photo">
+                Replace or remove a photo
+            </h2>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Open the <b>•••</b> menu on the photo.</li>
+                        <li>
+                            To replace it, choose <b>Upload</b> or <b>Select</b>. To remove it,
+                            choose <b>Clear field</b>.
+                        </li>
+                        <li>Update the alt text if you replaced it.</li>
+                        <li>Press <b>Publish</b>.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 72mm">
+                    <img
+                        src="editor-manual-images/photo-menu.png"
+                        alt="The menu on a photo: Upload, Select, Download, Copy URL and Clear field"
+                    />
+                    <figcaption>The crop icon is to the left of the <b>•••</b> menu.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <h1 id="appendix" data-toc="Appendix A: steps by type" class="part">
+            Appendix A: steps by type
+        </h1>
+        <p class="lead">How to add each type of content, and what to know about it.</p>
+        <section>
+            <h2 id="projects" data-toc="Projects">Projects</h2>
+            <p class="path">Editorial → Projects → +</p>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Enter the <b>Title</b>, then click <b>Generate</b> next to Slug.</li>
+                        <li>
+                            Turn <b>Featured</b> on to show the project with text, or leave it off
+                            for a slideshow.
+                        </li>
+                        <li>Add a <b>Cover image</b> with alt text.</li>
+                        <li>
+                            <b>Featured on:</b> fill in <b>Client</b> and <b>Body</b>. Body shows
+                            normal paragraphs only.<br /><b>Featured off:</b> add more photos to
+                            <b>Images</b>.
+                        </li>
+                        <li>
+                            Check it in <a href="#preview">Preview</a>, then press <b>Publish</b>.
+                        </li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 50mm">
+                    <img
+                        src="editor-manual-images/featured.png"
+                        alt="A project's Featured switch and cover image field"
+                    />
+                </figure>
+            </div>
+            <div style="width: 105mm; margin-bottom: 3mm">
+                <svg
+                    viewBox="0 0 680 160"
+                    role="img"
+                    aria-label="A featured project shows a photo beside its client, title and text. A gallery project is a card with a slideshow and title"
+                >
+                    <text x="0" y="14" class="b">Featured on</text>
+                    <text x="440" y="14" class="b">Featured off</text>
+                    <rect x="0" y="26" width="170" height="112" rx="6" fill="#d5dcd2" />
+                    <text x="52" y="86">Cover image</text>
+                    <text x="188" y="44" style="fill: #c9151b; font-weight: 600; font-size: 11px">
+                        CLIENT
+                    </text>
+                    <text x="188" y="64" class="b">Project title</text>
+                    <path
+                        d="M188 82H400M188 96H392M188 110H398M188 124H320"
+                        stroke="#bbb"
+                        stroke-width="4"
+                    />
+                    <rect x="440" y="26" width="150" height="100" rx="6" fill="#d5dcd2" />
+                    <text x="450" y="73">Slideshow: cover</text>
+                    <text x="450" y="89">and other images</text>
+                    <text x="440" y="146" class="b">Project title</text>
+                </svg>
+            </div>
+            <p>If you switch Featured later, fill in the fields the new type shows.</p>
+        </section>
+        <section>
+            <h3>Use a video</h3>
+            <ol>
+                <li>
+                    Upload it to YouTube as <b>Public</b> or <b>Unlisted</b> (only people with the
+                    link can find it). <b>Private</b> videos won't play.
+                </li>
+                <li>On YouTube, click <b>Share</b> and copy the link.</li>
+                <li>Paste it into the project's <b>Video URL</b> and publish.</li>
+            </ol>
+        </section>
+        <section>
+            <h2 id="products" data-toc="Categories, products and tags">
+                Categories, products and tags
+            </h2>
+            <ul>
+                <li>
+                    <b>Category:</b> a group of products with its own page, such as Seating. Each
+                    product belongs to one.
+                </li>
+                <li>
+                    <b>Tag:</b> a short label that describes a product, such as Ergonomic. Visitors
+                    click tags to narrow down the products they see. A product can have several.
+                </li>
+            </ul>
             <svg
-                viewBox="0 0 680 160"
+                viewBox="0 0 640 92"
                 role="img"
-                aria-label="A featured project shows a photo beside its client, title and text. A gallery project is a card with a slideshow and title"
+                aria-label="The Lounge category holds two products, each with its own tags"
             >
-                <text x="0" y="14" class="b">Featured on</text>
-                <text x="440" y="14" class="b">Featured off</text>
-                <rect x="0" y="26" width="170" height="112" rx="6" fill="#d5dcd2" />
-                <text x="52" y="86">Cover image</text>
-                <text x="188" y="44" style="fill: #c9151b; font-weight: 600; font-size: 11px">
-                    CLIENT
-                </text>
-                <text x="188" y="64" class="b">Project title</text>
+                <rect x="0" y="20" width="150" height="52" fill="#ec2027" />
+                <text x="14" y="42" class="b w">Lounge</text>
+                <text x="14" y="59" class="w">Category</text>
                 <path
-                    d="M188 82H400M188 96H392M188 110H398M188 124H320"
-                    stroke="#bbb"
-                    stroke-width="4"
+                    d="M150 46H190M190 20V72M190 20H226M190 72H226"
+                    fill="none"
+                    stroke="#333"
+                    stroke-width="1.3"
                 />
-                <rect x="440" y="26" width="150" height="100" rx="6" fill="#d5dcd2" />
-                <text x="450" y="73">Slideshow: cover</text>
-                <text x="450" y="89">and other images</text>
-                <text x="440" y="146" class="b">Project title</text>
+                <rect x="226" y="0" width="190" height="40" fill="#f1f1f1" />
+                <text x="238" y="17" class="b">Harbour Two-Seater Sofa</text>
+                <text x="238" y="32">Product</text>
+                <rect x="226" y="52" width="190" height="40" fill="#f1f1f1" />
+                <text x="238" y="69" class="b">Harbour Three-Seater Sofa</text>
+                <text x="238" y="84">Product</text>
+                <text x="432" y="24">Tags: Sofa, Two-seater</text>
+                <text x="432" y="76">Tags: Sofa, Three-seater</text>
             </svg>
-        </figure>
-
-        <h2 id="project-featured" data-toc="Add a featured project">Add a featured project</h2>
-        <p class="path">Editorial → Projects → +</p>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>
-                        Enter the <b>Title</b>, then click <b>Generate</b> next to Slug. The studio
-                        requires one, but visitors never see it.
-                    </li>
-                    <li>Enter the <b>Client</b>. It appears above the title.</li>
-                    <li>Turn <b>Featured</b> on.</li>
-                    <li>Add a <b>Cover image</b> with alt text.</li>
-                    <li>
-                        Write the description in <b>Body</b>, using normal paragraphs only.
-                        Headings, quotes and photos there don't show.
-                    </li>
-                    <li>Check it in <a href="#preview">Preview</a>, then press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 58mm">
-                <img
-                    src="editor-manual-images/featured.png"
-                    alt="A project's form with the Featured switch and the Upload and Select buttons marked"
-                />
-                <figcaption>The <b>Featured</b> switch and the cover image.</figcaption>
-            </figure>
-        </div>
-        <h2 id="project-gallery" data-toc="Add a gallery project">Add a gallery project</h2>
-        <p class="path">Editorial → Projects → +</p>
-        <ol>
-            <li>Enter the <b>Title</b>, then click <b>Generate</b> next to Slug.</li>
-            <li>Leave <b>Featured</b> off.</li>
-            <li>Add a <b>Cover image</b> with alt text.</li>
-            <li>Add more photos to <b>Images</b>. Visitors flip through them after the cover.</li>
-            <li>Check it in <a href="#preview">Preview</a>, then press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="project-edit" data-toc="Edit a project">Edit a project</h2>
-        <ol>
-            <li>Go to <b>Editorial → Projects</b> and click the project.</li>
-            <li>Make your changes.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="project-move" data-toc="Move a project between featured and the gallery">
-            Move a project between featured and the gallery
-        </h2>
-        <ol>
-            <li>Open the project and switch <b>Featured</b> on or off.</li>
-            <li>
-                Fill in what the new type shows: <b>Client</b> and <b>Body</b> for a featured
-                project, or <b>Images</b> for a gallery project.
-            </li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="project-video" data-toc="Use a video for a project">Use a video for a project</h2>
-        <ol>
-            <li>
-                Upload the video to YouTube. Set it to <b>Public</b>, or to <b>Unlisted</b> if it
-                should only be seen on your website or by people with the link. A
-                <b>Private</b> video won't play.
-            </li>
-            <li>On YouTube, click <b>Share</b> and copy the link.</li>
-            <li>Open the project and paste the link into <b>Video URL</b>.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <p>See also <a href="#good">Good to know</a>.</p>
-        <h1 id="products" data-toc="Products">Products</h1>
-        <p class="lead">
-            Each product appears on the Products page and on its category's page. Clicking it opens
-            a larger photo and its description.
-        </p>
-
-        <h2 id="product-add" data-toc="Add a product">Add a product</h2>
-        <p class="path" style="overflow: hidden">Catalogue → Products → +</p>
-        <ol>
-            <li>Enter the <b>Name</b>, then click <b>Generate</b> next to Slug.</li>
-            <li>
-                Choose a <b>Category</b>. Without one, the product only shows on the main Products
-                page and its tags don't become filters.
-            </li>
-            <li>
-                Add <b>Tags</b>, pressing Enter after each one. They become the filters visitors can
-                tick, such as Task, Executive or Ergonomic.
-            </li>
-            <li>Write a <b>Description</b> (optional).</li>
-            <li>Add an <b>Image</b> with alt text.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <div class="side">
-            <div>
-                <div class="note" style="overflow: hidden">
-                    <p>
-                        <b>Spell tags the same way every time.</b> “Height-adjustable” and “Height
-                        adjustable” would become two filters. Check a similar product for the tags
-                        it uses.
-                    </p>
+        </section>
+        <section>
+            <h3>Add a category</h3>
+            <p class="path">Catalogue → Categories → +</p>
+            <ol>
+                <li>Enter the <b>Title</b>, then click <b>Generate</b> next to Slug.</li>
+                <li>
+                    Add an <b>Image</b> with alt text. It's the category's tile on the Home and
+                    Products pages.
+                </li>
+                <li>
+                    Press <b>Publish</b>. Do this before publishing its products, which can't go
+                    live while the category is a draft.
+                </li>
+            </ol>
+        </section>
+        <section>
+            <h3>Change a category's name or photo</h3>
+            <ol>
+                <li>Go to <b>Catalogue → Categories</b> and click the category.</li>
+                <li>
+                    Change the <b>Title</b>, which also shows in the site menu, or the <b>Image</b>,
+                    which is its tile.
+                </li>
+                <li>Press <b>Publish</b>.</li>
+            </ol>
+        </section>
+        <section>
+            <h3 id="product-add">Add a product</h3>
+            <p class="path">Catalogue → Products → +</p>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Enter the <b>Name</b>, then click <b>Generate</b> next to Slug.</li>
+                        <li>
+                            Choose a <b>Category</b>. Without one, the product only shows on the
+                            main Products page and visitors can't filter by its tags.
+                        </li>
+                        <li>
+                            Type in <b>Tags</b> and pick a suggestion. If the tag doesn't exist yet,
+                            choose <b>Create</b>.
+                        </li>
+                        <li>
+                            Write a <b>Description</b> (optional). It shows when a visitor opens the
+                            product.
+                        </li>
+                        <li>
+                            Add an <b>Image</b> with alt text. Leave <b>Website</b> empty, as it
+                            isn't shown yet.
+                        </li>
+                        <li>
+                            Check it in <a href="#preview">Preview</a>, then press <b>Publish</b>.
+                        </li>
+                    </ol>
                 </div>
-                <p>
-                    The <b>Website</b> field isn't shown on the site yet, so you can leave it empty.
-                </p>
+                <figure class="shot" style="width: 58mm">
+                    <img
+                        src="editor-manual-images/product.png"
+                        alt="A product's category and tags, with the option to create the tag Stackable"
+                    />
+                </figure>
             </div>
-            <figure class="shot" style="width: 60mm">
-                <img
-                    src="editor-manual-images/product.png"
-                    alt="The top of a product's form, with its name, slug, category and tags"
-                />
-                <figcaption>Tags appear as small labels, and each × removes one.</figcaption>
-            </figure>
-        </div>
-
-        <h2 id="product-edit" data-toc="Edit a product">Edit a product</h2>
-        <ol>
-            <li>Go to <b>Catalogue → Products</b> and type its name in <b>Search list</b>.</li>
-            <li>Click the product and make your changes.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="product-copy" data-toc="Copy a product to make a similar one">
-            Copy a product to make a similar one
-        </h2>
-        <ol>
-            <li>
-                Open the product, then the <b>•••</b> menu next to Publish, and choose
-                <b>Duplicate</b>.
-            </li>
-            <li>In the copy, change the <b>Name</b>, then click <b>Generate</b> for a new slug.</li>
-            <li>Replace the photo and change anything else that's different.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="product-filter" data-toc="Remove a filter">Remove a filter</h2>
-        <ol>
-            <li>Open a product in the category that has the tag.</li>
-            <li>Click the <b>×</b> on the tag.</li>
-            <li>Press <b>Publish</b>.</li>
-            <li>
-                Do the same for every other product in the category with that tag. The filter
-                disappears when none of them use it.
-            </li>
-        </ol>
-        <h2 id="category-edit" data-toc="Change a category's name or photo">
-            Change a category's name or photo
-        </h2>
-        <p class="path">Catalogue → Categories</p>
-        <ol>
-            <li>Click the category.</li>
-            <li>
-                Change the <b>Title</b> or the <b>Image</b>. The title is also its name in the site
-                menu and the heading of its page. The image is the tile visitors click.
-            </li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="category-add" data-toc="Add a category">Add a category</h2>
-        <p class="path">Catalogue → Categories → +</p>
-        <ol>
-            <li>Enter the <b>Title</b>, then click <b>Generate</b> next to Slug.</li>
-            <li>Add an <b>Image</b> with alt text.</li>
-            <li>Press <b>Publish</b>.</li>
-            <li>To have it in the site menu, ask your web developer to add it.</li>
-        </ol>
-        <p>See also <a href="#good">Good to know</a>.</p>
-        <h1 id="posts" data-toc="Articles (blog posts)">Articles (blog posts)</h1>
-        <p class="lead">
-            Articles appear on the Insights page, newest first. The latest one is shown large at the
-            top.
-        </p>
-
-        <h2 id="post-add" data-toc="Write an article">Write an article</h2>
-        <p class="path">Editorial → Posts → +</p>
-        <ol>
-            <li>
-                Enter the <b>Title</b>, then click <b>Generate</b> next to Slug. The slug becomes
-                the article's web address.
-            </li>
-            <li>
-                Set <b>Published at</b>, the date shown on the article. It also decides the order.
-            </li>
-            <li>
-                Add a <b>Cover image</b> with alt text. It's used on the Insights page and behind
-                the article's title.
-            </li>
-            <li>
-                Write an <b>Excerpt</b>: one or two sentences, up to 200 characters. It appears
-                under the title and in search results.
-            </li>
-            <li>Write the article in <b>Body</b>.</li>
-            <li>Check it in <a href="#preview">Preview</a>, then press <b>Publish</b>.</li>
-        </ol>
-        <div class="note">
+        </section>
+        <section>
+            <h3>Move a product to another category</h3>
+            <ol>
+                <li>
+                    Open the product. In <b>Category</b>, open the <b>•••</b> menu, choose
+                    <b>Replace</b> and pick the new one.
+                </li>
+                <li>
+                    Check that its <b>Tags</b> suit the new category. Leave the <b>Slug</b> as it
+                    is.
+                </li>
+                <li>Press <b>Publish</b>.</li>
+            </ol>
+        </section>
+        <section>
+            <h3 id="tags">Rename or delete a tag</h3>
+            <ol>
+                <li>Go to <b>Catalogue → Tags</b> and click the tag.</li>
+                <li>
+                    To rename it, change the <b>Name</b> and publish. Every product that uses it
+                    updates.
+                </li>
+                <li>
+                    To delete it, open the <b>•••</b> menu next to Publish and choose <b>Delete</b>.
+                    If products use it, the studio lists them. Choose <b>Delete anyway</b> to take
+                    the tag off all of them.
+                </li>
+            </ol>
             <p>
-                <b>A future date doesn't schedule an article.</b> It goes live as soon as you
-                publish. To wait, leave it as a draft and publish it on the day.
+                To take a tag off one product, open the product, click the tag's <b>×</b> and
+                publish.
             </p>
-        </div>
-
-        <h2 id="post-body" data-toc="Format the text of an article">
-            Format the text of an article
-        </h2>
-        <ol>
-            <li>Select the words in <b>Body</b>.</li>
-            <li>
-                Use the toolbar above the text to choose a paragraph style, bold, italic or a list.
-            </li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <figure class="shot" style="width: 125mm">
-            <img src="editor-manual-images/post-body.png" alt="The Body field with its toolbar" />
-            <figcaption>
-                The Body toolbar. The arrows at the far right make the text box fill the screen.
-            </figcaption>
-        </figure>
-        <p>
-            Use <b>H2</b> for main headings and <b>H3</b> for headings under them. The article's
-            title is already at the top, so don't repeat it.
-        </p>
-        <h2 id="post-link" data-toc="Add a link to an article">Add a link to an article</h2>
-        <ol>
-            <li>Select the words and click the link icon in the toolbar.</li>
-            <li>
-                Enter the address. For a page on this site, use the short form, such as
-                <b>/products/desking</b>.
-            </li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="post-blocks" data-toc="Add photos, galleries and other blocks">
-            Add photos, galleries and other blocks
-        </h2>
-        <ol>
-            <li>Click in the text where you want the block to go.</li>
-            <li>
-                Choose the block in the toolbar. If you don't see it, open the toolbar's
-                <b>•••</b> menu.
-            </li>
-            <li>Fill in its form and close it.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <table>
-            <thead>
-                <tr>
-                    <th>Block</th>
-                    <th>What it does</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Image</td>
-                    <td>
-                        One photo, with an optional caption. Choose Text width, Wide or Full screen
-                        width.
-                    </td>
-                </tr>
-                <tr>
-                    <td>Gallery</td>
-                    <td>
-                        Several photos in a grid, cut to squares. Counts of 2, 3, 4 or 6 fill their
-                        rows.
-                    </td>
-                </tr>
-                <tr>
-                    <td>Callout box</td>
-                    <td>A green box for a tip or key point.</td>
-                </tr>
-                <tr>
-                    <td>Image beside text</td>
-                    <td>A photo on the left or right with text next to it.</td>
-                </tr>
-                <tr>
-                    <td>Button link</td>
-                    <td>A red button, for example “See our chairs”.</td>
-                </tr>
-            </tbody>
-        </table>
-        <h2 id="post-edit" data-toc="Edit an article">Edit an article</h2>
-        <ol>
-            <li>Go to <b>Editorial → Posts</b> and click the article.</li>
-            <li>Make your changes, but leave the slug as it is.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="post-move" data-toc="Change where an article appears">
-            Change where an article appears
-        </h2>
-        <ol>
-            <li>Open the article.</li>
-            <li>Change the date in <b>Published at</b>. Newer dates come first.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <p>See also <a href="#good">Good to know</a>.</p>
-        <h1 id="services" data-toc="Services, clients and testimonials">
-            Services, clients and testimonials
-        </h1>
-
-        <h2 id="service-add" data-toc="Add a service">Add a service</h2>
-        <p class="path">Catalogue → Services → +</p>
-        <ol>
-            <li>Enter the <b>Title</b>.</li>
-            <li>Write the <b>Description</b>. Each item in the list is a separate paragraph.</li>
-            <li>Add an <b>Image</b> with alt text.</li>
-            <li>Set <b>Display order</b>. The lowest number comes first.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="service-edit" data-toc="Edit a service">Edit a service</h2>
-        <ol>
-            <li>Go to <b>Catalogue → Services</b> and click the service.</li>
-            <li>Make your changes.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="service-home" data-toc="Show a service on the Home page">
-            Show a service on the Home page
-        </h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>Open the service and turn on <b>Highlight on Home page</b>.</li>
-                    <li>
-                        Add a tall <b>Home page image</b>, or leave it empty to use the main one.
-                    </li>
-                    <li>Press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 54mm">
-                <img
-                    src="editor-manual-images/service-home.png"
-                    alt="A service's form with Display order and the Highlight on Home page switch marked"
-                />
-                <figcaption><b>Display order</b> and <b>Highlight on Home page</b>.</figcaption>
-            </figure>
-        </div>
-        <p>
-            The Home page has room for five service cards, or four when the last card links to the
-            Services page. The studio warns you if there are too many.
-        </p>
-        <h2 id="clients" data-toc="Add a client logo">Add a client logo</h2>
-        <p class="path">Clients &amp; Testimonials → Clients → +</p>
-        <ol>
-            <li>Enter the client's <b>Name</b>.</li>
-            <li>
-                Upload the <b>Logo</b>. A PNG with a transparent background, trimmed close to the
-                logo, works best.
-            </li>
-            <li>Press <b>Publish</b>. New logos join the end of the row on the Home page.</li>
-        </ol>
-        <h2 id="client-remove" data-toc="Remove a client logo">Remove a client logo</h2>
-        <ol>
-            <li>Go to <b>Clients &amp; Testimonials → Clients</b> and click the client.</li>
-            <li>
-                <a href="#unpublish">Unpublish</a> it, or <a href="#delete">delete</a> it if you
-                won't need it again.
-            </li>
-        </ol>
-        <h2 id="testimonials" data-toc="Add a client testimonial">Add a client testimonial</h2>
-        <p class="path">Clients &amp; Testimonials → Client Testimonials → +</p>
-        <ol>
-            <li>Enter the person's <b>Name</b>, <b>Position</b> and <b>Company</b>.</li>
-            <li>Enter the <b>Quote</b>. Leave a blank line between paragraphs.</li>
-            <li>Add a <b>Photo</b> if you have one. Their initials show if you don't.</li>
-            <li>Set <b>Display order</b>. The lowest number comes first.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="testimonial-edit" data-toc="Edit a client testimonial">
-            Edit a client testimonial
-        </h2>
-        <ol>
-            <li>
-                Go to <b>Clients &amp; Testimonials → Client Testimonials</b> and click the
-                testimonial.
-            </li>
-            <li>Make your changes.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <p>
-            Quotes from your own staff are on the Careers page. See
-            <a href="#staff">Add a staff testimonial</a>.
-        </p>
-        <h1 id="careers" data-toc="Jobs and staff testimonials">Jobs and staff testimonials</h1>
-        <p class="path">Pages → Careers Page</p>
-
-        <h2 id="job-add" data-toc="Add a job opening">Add a job opening</h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>
-                        Post the job on LinkedIn, JobStreet, Indeed or another site, and copy the
-                        link.
-                    </li>
-                    <li>In the studio, open the <b>Open positions</b> tab.</li>
-                    <li>Under <b>Jobs</b>, click <b>Add item</b>.</li>
-                    <li>
-                        Enter the <b>Job title</b> and <b>Department</b>, and paste the link into
-                        <b>Job listing</b>.
-                    </li>
-                    <li>Close the item and press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 84mm">
-                <img
-                    src="editor-manual-images/jobs.png"
-                    alt="The Jobs list with an Add item button under it"
-                />
-                <figcaption>The Jobs list. Drag the dots to reorder.</figcaption>
-            </figure>
-        </div>
-        <h2 id="job-remove" data-toc="Remove a filled job">Remove a filled job</h2>
-        <ol>
-            <li>Open the <b>Open positions</b> tab.</li>
-            <li>Open the <b>•••</b> menu next to the job and choose <b>Remove</b>.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <p>When the list is empty, the page shows the “no jobs” message from the same tab.</p>
-        <h2 id="staff" data-toc="Add a staff testimonial">Add a staff testimonial</h2>
-        <ol>
-            <li>Open the <b>Team testimonials</b> tab and click <b>Add item</b>.</li>
-            <li>Enter the name, position and quote, and add a photo if you have one.</li>
-            <li>Drag it to where you want it in the list, then press <b>Publish</b>.</li>
-        </ol>
-
-        <h1 id="pages" data-toc="Text and photos on each page">Text and photos on each page</h1>
-        <p class="lead">
-            Each page of the website has one item under <b>Pages</b>, with tabs along the top. In a
-            narrow window or in Preview, the tabs become a drop-down menu. Most fields have a note
-            saying where they appear.
-        </p>
-        <figure class="shot" style="width: 84mm">
-            <img
-                src="editor-manual-images/page-tabs.png"
-                alt="The About Page form with its tabs marked"
-            />
-            <figcaption>The tabs on the About Page.</figcaption>
-        </figure>
-        <p>
-            The quickest way to find a field is to open <b>Preview</b>, go to the page and click the
-            text you want to change.
-        </p>
-        <table>
-            <thead>
-                <tr>
-                    <th>Page</th>
-                    <th>What you can change there</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Home Page</td>
-                    <td>
-                        The opening heading, video and buttons; the Why Espacio Diseño, Our
-                        Services, 3D renders, Our Commitment, Furniture, Our Clients and
-                        Testimonials sections; the closing statement
-                    </td>
-                </tr>
-                <tr>
-                    <td>About Page</td>
-                    <td>
-                        Banner, tagline, company story, company values (also shown on Careers),
-                        careers band, community events and engagements, affiliations
-                    </td>
-                </tr>
-                <tr>
-                    <td>Services Page</td>
-                    <td>
-                        Heading, background photo, introduction and the advantages with their icons
-                    </td>
-                </tr>
-                <tr>
-                    <td>Portfolio Page</td>
-                    <td>Heading, background photo, introduction and section headings</td>
-                </tr>
-                <tr>
-                    <td>Products Page</td>
-                    <td>
-                        The heading above the products. The Furniture heading above the category
-                        tiles is on the Home Page.
-                    </td>
-                </tr>
-                <tr>
-                    <td>Insights Page</td>
-                    <td>Banner, heading and the labels used around every article</td>
-                </tr>
-                <tr>
-                    <td>Careers Page</td>
-                    <td>Banner, team testimonials, culture, benefits and open positions</td>
-                </tr>
-                <tr>
-                    <td>Contact Page</td>
-                    <td>Heading, text, side photo and the quote on it</td>
-                </tr>
-                <tr>
-                    <td>Page Not Found</td>
-                    <td>The message people see when an address doesn't exist</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h2 id="video" data-toc="Change the Home page video">Change the Home page video</h2>
-        <ol>
-            <li>Ask your web developer to upload the video and send you its address.</li>
-            <li>
-                Go to <b>Pages → Home Page → Hero</b> and paste it into <b>Background video</b>.
-            </li>
-            <li>Replace the <b>Video still image</b> with the new video's first frame.</li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-
-        <h2 id="icons" data-toc="Change an icon on the Services page">
-            Change an icon on the Services page
-        </h2>
-        <div class="side">
-            <div>
-                <ol>
-                    <li>Go to <b>Pages → Services Page → Advantages</b> and open the advantage.</li>
-                    <li>Click an icon in the grid.</li>
-                    <li>Press <b>Publish</b>.</li>
-                </ol>
-            </div>
-            <figure class="shot" style="width: 54mm">
-                <img
-                    src="editor-manual-images/icons.png"
-                    alt="The grid of icons in an advantage's form, with one selected"
-                />
-                <figcaption>The icon grid. The blue one is in use.</figcaption>
-            </figure>
-        </div>
-        <h2 id="icon-other" data-toc="Use an icon that isn't in the grid">
-            Use an icon that isn't in the grid
-        </h2>
-        <ol>
-            <li>Go to <b>Pages → Services Page → Advantages</b> and open the advantage.</li>
-            <li>Follow the link under the grid to Font Awesome and find a free solid icon.</li>
-            <li>
-                Type its name in the box, for example <b>couch</b>, and press Enter. If the name
-                isn't recognised, the icon stays as it was.
-            </li>
-            <li>Press <b>Publish</b>.</li>
-        </ol>
-        <h2 id="seo" data-toc="Change how a page looks in Google or when shared">
-            Google results and sharing
-        </h2>
-        <div class="side">
-            <div>
+        </section>
+        <section>
+            <h2 id="posts" data-toc="Articles (blog posts)">Articles (blog posts)</h2>
+            <p class="path">Editorial → Posts → +</p>
+            <ol>
+                <li>Enter the <b>Title</b>, then click <b>Generate</b> next to Slug.</li>
+                <li>
+                    Set <b>Published at</b>, the date on the article. Newest articles come first.
+                </li>
+                <li>Add a <b>Cover image</b> with alt text.</li>
+                <li>
+                    Write an <b>Excerpt</b> of up to 200 characters. It appears under the title and
+                    in search results.
+                </li>
+                <li>
+                    Write the article in <b>Body</b>. Select words to style them with the toolbar.
+                    Use <b>H2</b> for main headings and <b>H3</b> for subheadings.
+                </li>
+                <li>Check it in <a href="#preview">Preview</a>, then press <b>Publish</b>.</li>
+            </ol>
+            <div class="note">
                 <p>
-                    Open the page's <b>Search &amp; sharing</b> tab. The title and description are
-                    what search engines may show. The share image appears when someone posts a link
-                    to the page. Articles use their own title, excerpt and cover image instead.
+                    <b>A future date doesn't schedule an article.</b> It goes live as soon as you
+                    publish, so keep it as a draft until then.
                 </p>
             </div>
-            <figure class="shot" style="width: 66mm">
-                <img
-                    src="editor-manual-images/seo.png"
-                    alt="The About page's form with the Search &amp; sharing tab marked"
-                />
-            </figure>
-        </div>
-
-        <h1 id="settings" data-toc="Contact details, footer and forms">
+        </section>
+        <section>
+            <h3>Add a link</h3>
+            <ol>
+                <li>Select the words and click the link icon in the toolbar.</li>
+                <li>
+                    Enter the address. For a page on this site, use the short form, such as
+                    <b>/products/desking</b>.
+                </li>
+            </ol>
+        </section>
+        <section>
+            <h3>Add photos and other blocks</h3>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Click in the text where you want the block.</li>
+                        <li>Choose it in the toolbar, or in the toolbar's <b>•••</b> menu.</li>
+                        <li>Fill in its form and close it.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 70mm">
+                    <img
+                        src="editor-manual-images/post-body.png"
+                        alt="An article's Body field with its toolbar"
+                    />
+                </figure>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Block</th>
+                        <th>What it does</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Image</td>
+                        <td>
+                            One photo, with an optional caption. Choose Text width, Wide or Full
+                            screen width.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Gallery</td>
+                        <td>
+                            Several photos in a grid, cut to squares. Counts of 2, 3, 4 or 6 fill
+                            their rows.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Callout box</td>
+                        <td>A green box for a tip or key point.</td>
+                    </tr>
+                    <tr>
+                        <td>Image beside text</td>
+                        <td>A photo on the left or right with text next to it.</td>
+                    </tr>
+                    <tr>
+                        <td>Button link</td>
+                        <td>A red button, for example “See our chairs”.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2 id="services" data-toc="Services">Services</h2>
+            <p class="path">Catalogue → Services → +</p>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>
+                            Enter the <b>Title</b> and <b>Description</b>. Each item in the
+                            Description list is a separate paragraph.
+                        </li>
+                        <li>Add an <b>Image</b> with alt text.</li>
+                        <li>Set <b>Display order</b>. The lowest number comes first.</li>
+                        <li>
+                            To show it on the Home page, turn on <b>Highlight on Home page</b>. A
+                            tall <b>Home page image</b> is optional.
+                        </li>
+                        <li>
+                            Check it in <a href="#preview">Preview</a>, then press <b>Publish</b>.
+                        </li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 50mm">
+                    <img
+                        src="editor-manual-images/service-home.png"
+                        alt="A service's display order and its Highlight on Home page switch"
+                    />
+                </figure>
+            </div>
+            <p>
+                The Home page has room for five services, or four when the last card links to the
+                Services page.
+            </p>
+        </section>
+        <section>
+            <h2 id="clients" data-toc="Client logos">Client logos</h2>
+            <p class="path">Clients &amp; Testimonials → Clients → +</p>
+            <ol>
+                <li>Enter the client's <b>Name</b>.</li>
+                <li>
+                    Upload the <b>Logo</b>. A PNG with a transparent background, trimmed close to
+                    the logo, works best.
+                </li>
+                <li>Press <b>Publish</b>. The logo joins the end of the row on the Home page.</li>
+            </ol>
+        </section>
+        <section>
+            <h2 id="testimonials" data-toc="Client testimonials">Client testimonials</h2>
+            <p class="path">Clients &amp; Testimonials → Client Testimonials → +</p>
+            <ol>
+                <li>Enter the person's <b>Name</b>, <b>Position</b> and <b>Company</b>.</li>
+                <li>Enter the <b>Quote</b>, with a blank line between paragraphs.</li>
+                <li>Add a <b>Photo</b> if you have one. Otherwise their initials show.</li>
+                <li>Set <b>Display order</b>. The lowest number comes first.</li>
+                <li>Press <b>Publish</b>.</li>
+            </ol>
+        </section>
+        <section>
+            <h2 id="careers" data-toc="Jobs and staff testimonials">Jobs and staff testimonials</h2>
+            <p class="path">Pages → Careers Page</p>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>
+                            Post the job on a site such as LinkedIn or JobStreet and copy the link.
+                        </li>
+                        <li>
+                            In the <b>Open positions</b> tab, click <b>Add item</b> under
+                            <b>Jobs</b>.
+                        </li>
+                        <li>
+                            Enter the <b>Job title</b> and <b>Department</b>, and paste the link
+                            into <b>Job listing</b>.
+                        </li>
+                        <li>Close the item and press <b>Publish</b>.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 60mm">
+                    <img
+                        src="editor-manual-images/jobs.png"
+                        alt="The Jobs list on the Careers Page"
+                    />
+                </figure>
+            </div>
+            <p>
+                When a job is filled, open its <b>•••</b> menu, choose <b>Remove</b> and publish. An
+                empty list shows the “no jobs” message from the same tab.
+            </p>
+            <p>
+                For a staff testimonial, click <b>Add item</b> in the <b>Team testimonials</b> tab
+                instead.
+            </p>
+        </section>
+        <section>
+            <h2 id="pages" data-toc="Text and photos on each page">Text and photos on each page</h2>
+            <p>
+                Each page has one item under <b>Pages</b>, with tabs along the top. In narrow
+                windows and in Preview, the tabs are a drop-down menu.
+            </p>
+        </section>
+        <section>
+            <h3>Change the Home page video</h3>
+            <ol>
+                <li>Ask your web developer to upload the video and send you its address.</li>
+                <li>
+                    Go to <b>Pages → Home Page → Hero</b> and paste it into <b>Background video</b>.
+                </li>
+                <li>
+                    Replace the <b>Video still image</b> with the video's first frame, then publish.
+                </li>
+            </ol>
+        </section>
+        <section>
+            <h3>Change an icon on the Services page</h3>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>
+                            Go to <b>Pages → Services Page → Advantages</b> and open the advantage.
+                        </li>
+                        <li>
+                            Click an icon in the grid. For any other, follow the link below the
+                            grid, find a free solid icon, type its name and press Enter.
+                        </li>
+                        <li>Press <b>Publish</b>.</li>
+                    </ol>
+                </div>
+                <figure class="shot" style="width: 42mm">
+                    <img
+                        src="editor-manual-images/icons.png"
+                        alt="The icon grid for an advantage on the Services page"
+                    />
+                </figure>
+            </div>
+        </section>
+        <section>
+            <h3>Change how a page looks in Google or when shared</h3>
+            <div class="side">
+                <div>
+                    <ol>
+                        <li>Open the page's <b>Search &amp; sharing</b> tab.</li>
+                        <li>
+                            Change the title and description for search results, or the image that
+                            appears when someone shares a link.
+                        </li>
+                        <li>Press <b>Publish</b>.</li>
+                    </ol>
+                    <p>Articles use their title, excerpt and cover image.</p>
+                </div>
+                <figure class="shot" style="width: 50mm">
+                    <img src="editor-manual-images/seo.png" alt="A page's Search and sharing tab" />
+                </figure>
+            </div>
+        </section>
+        <h2 id="settings" data-toc="Contact details, footer and forms">
             Contact details, footer and forms
-        </h1>
+        </h2>
         <p class="path">Site Settings</p>
         <table>
             <thead>
@@ -2188,16 +1784,173 @@
                 </tr>
             </tbody>
         </table>
-        <figure class="shot" style="width: 84mm">
-            <img
-                src="editor-manual-images/settings-tabs.png"
-                alt="Site Settings with its tabs marked"
-            />
-            <figcaption>The tabs in Site Settings.</figcaption>
-        </figure>
-        <p>
-            Messages people send through the contact form don't appear in the studio. Ask your web
-            developer where they're delivered.
-        </p>
+
+        <h1 id="appendix-b" data-toc="Appendix B: common questions" class="part">
+            Appendix B: common questions
+        </h1>
+        <section>
+            <h2 id="faq-editing" data-toc="Saving and publishing">Saving and publishing</h2>
+            <table class="faq">
+                <tbody>
+                    <tr>
+                        <td>I published. Why hasn't the website changed?</td>
+                        <td>
+                            Check that you're on the <a href="#basics">current address</a>. Wait ten
+                            minutes, refresh, and make sure the item isn't still a draft. If that
+                            doesn't help, contact your web developer.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Why can't I press Publish?</td>
+                        <td>
+                            Check for fields marked in red, most often <b>Slug</b> or
+                            <b>Alt text</b>. If there are none, there's nothing new to publish.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Why can't I type, or find an item in a list?</td>
+                        <td>
+                            You're viewing published versions only. Click the arrow beside
+                            <b>Published</b> at the top right and choose <b>Drafts</b>.<img
+                                class="cell"
+                                src="editor-manual-images/view-switch.png"
+                                alt="The menu at the top right, open, with Drafts marked"
+                            />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Why does the studio say the slug is already in use?</td>
+                        <td>
+                            Another item has it, often the one you duplicated. Change the title,
+                            then click <b>Generate</b>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>How do I undo something I published?</td>
+                        <td>See <a href="#restore">Bring back an older version</a>.</td>
+                    </tr>
+                    <tr>
+                        <td>Why can't it find the document revision?</td>
+                        <td>Click <b>Published</b> at the top and pick the version again.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2 id="faq-preview" data-toc="Preview">Preview</h2>
+            <table class="faq">
+                <tbody>
+                    <tr>
+                        <td>Why does clicking a button or link open its form?</td>
+                        <td>
+                            Turn off <b>Edit</b> at the top left to use buttons and links normally.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Why hasn't the menu or footer changed?</td>
+                        <td>They update after you publish.</td>
+                    </tr>
+                    <tr>
+                        <td>Why does it say “Showing the last version that worked”?</td>
+                        <td>A required photo or text is empty.</td>
+                    </tr>
+                    <tr>
+                        <td>Why doesn't the contact form send?</td>
+                        <td>It's switched off in Preview.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2 id="faq-projects" data-toc="Projects and photos">Projects and photos</h2>
+            <table class="faq">
+                <tbody>
+                    <tr>
+                        <td>Why is the wrong part of a photo showing?</td>
+                        <td>See <a href="#crop">Choose which part of a photo shows</a>.</td>
+                    </tr>
+                    <tr>
+                        <td>Why don't my project's photos or text show?</td>
+                        <td>
+                            It depends on the <b>Featured</b> switch. See
+                            <a href="#projects">Projects</a>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Why did a video replace my project's photos?</td>
+                        <td>
+                            A project shows one or the other. YouTube's thumbnail also replaces the
+                            cover image.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Why does my project have a “Read more” button?</td>
+                        <td>Long text in a featured project is shortened.</td>
+                    </tr>
+                    <tr>
+                        <td>Can I change the order of projects?</td>
+                        <td>No. The newest come first.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2 id="faq-products" data-toc="Products and articles">Products and articles</h2>
+            <table class="faq">
+                <tbody>
+                    <tr>
+                        <td>Can I change the order of products?</td>
+                        <td>No. The newest come first, but visitors can switch to oldest first.</td>
+                    </tr>
+                    <tr>
+                        <td>Where does a new category appear?</td>
+                        <td>
+                            On its own page, with a tile on the Home and Products pages. To add it
+                            to the site menu, contact your web developer.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Why can't I delete some categories or change their slugs?</td>
+                        <td>
+                            The site menu links to Desking, Panels, Seating, Storage and Custom, so
+                            those are locked.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Can I choose the links at the end of an article?</td>
+                        <td>No. They're always the three newest other articles.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2 id="faq-developer" data-toc="Your web developer">Your web developer</h2>
+            <table class="faq">
+                <tbody>
+                    <tr>
+                        <td>What needs my web developer?</td>
+                        <td>
+                            <ul>
+                                <li>Adding, removing or reordering links in the site menu</li>
+                                <li>The contact form's fields</li>
+                                <li>Uploading a new Home page video</li>
+                                <li>
+                                    New kinds of pages or sections, and changes to layout, colours
+                                    or fonts
+                                </li>
+                                <li>Giving someone else access to the studio, or removing it</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Where do contact form messages go?</td>
+                        <td>
+                            They don't appear in the studio. Your web developer can tell you where
+                            they go.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
     </body>
 </html>
