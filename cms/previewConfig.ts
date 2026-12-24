@@ -77,6 +77,7 @@ export const presentationOptions: PresentationPluginOptions = {
                         : [products, home],
                 }),
             }),
+            productTag: { locations: [products] },
             service: defineLocations({
                 select: { showOnHome: "showOnHome" },
                 resolve: (service) => ({

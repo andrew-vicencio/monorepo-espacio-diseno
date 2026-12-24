@@ -61,6 +61,7 @@ export const structure: StructureResolver = (S) =>
             folder(S, "Catalogue", [
                 S.documentTypeListItem("product").title("Products"),
                 S.documentTypeListItem("productCategory").title("Categories"),
+                S.documentTypeListItem("productTag").title("Tags"),
                 S.documentTypeListItem("service").title("Services"),
             ]),
             folder(S, "Clients & Testimonials", [

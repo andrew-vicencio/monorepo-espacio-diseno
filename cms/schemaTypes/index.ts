@@ -12,6 +12,7 @@ import { post } from "./post";
 import { project } from "./project";
 import { productCategory } from "./productCategory";
 import { product } from "./product";
+import { productTag } from "./productTag";
 import { service } from "./service";
 import { testimonial } from "./testimonial";
 import { client } from "./client";
@@ -38,6 +39,7 @@ export const schemaTypes = [
     post,
     project,
     productCategory,
+    productTag,
     product,
     service,
     testimonial,

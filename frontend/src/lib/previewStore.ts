@@ -13,6 +13,7 @@ export const previewClient = client.withConfig({
         enabled: true,
         studioUrl: "/",
         filter: (field) =>
+            field.sourceDocument._type !== "productTag" &&
             !field.sourcePath.some((key) => unmarkedFields.has(String(key))) &&
             field.filterDefault(field),
     },

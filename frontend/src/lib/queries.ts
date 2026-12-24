@@ -45,7 +45,7 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(_createdAt desc) {
 export const PRODUCTS_QUERY = `*[_type == "product"] | order(_createdAt desc, _id asc) {
   _id,
   name,
-  tags,
+  "tags": array::compact(tags[]->title),
   description,
   "image": select(defined(image.asset) => image{ ..., "alt": alt }),
   "category": category->{ title, slug }

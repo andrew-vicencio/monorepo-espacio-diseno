@@ -18,7 +18,7 @@ The site is static, so a publish only shows after a new build. Connect the two:
    - **URL:** the deploy hook URL.
    - **Dataset:** `production`.
    - **Trigger on:** Create, Update and Delete.
-   - **Filter:** `!(_type match "sanity.*") && !(_type match "system.*")`. This stops image uploads and internal records from starting builds.
+   - **Filter:** `!(_id in path("drafts.**")) && !(_type match "sanity.*") && !(_type match "system.*") && !(_type == "productTag" && delta::operation() == "create")`. This stops drafts, image uploads, internal records and new product tags from starting builds. Renaming or deleting a tag still starts one.
    - **Drafts:** leave the drafts option off, so only publishing starts a build.
    - **HTTP method:** POST. No projection or secret is needed.
 3. **Test it:** publish a small change, check that a build starts in Cloudflare, and confirm the change is live a few minutes later.

@@ -1,5 +1,6 @@
 import { PackageIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
+import { TagsInput } from "../components/TagsInput";
 
 export const product = defineType({
     name: "product",
@@ -31,8 +32,10 @@ export const product = defineType({
             name: "tags",
             title: "Tags",
             type: "array",
-            of: [{ type: "string" }],
-            options: { layout: "tags" },
+            // Weak, so a tag can be deleted while products use it.
+            of: [{ type: "reference", to: [{ type: "productTag" }], weak: true }],
+            validation: (R) => R.unique(),
+            components: { input: TagsInput },
             description:
                 "Filters on the products page, listed under this product's category, e.g. Task, Executive.",
         }),
